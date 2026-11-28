@@ -516,7 +516,7 @@ html[dir='rtl'] .menub {
   width: 22px;
   height: 22px;
 }
-/* Le point vert : on reconnaît WhatsApp sans le logo. */
+/* Un point d'or : la bulle suffit à reconnaître WhatsApp, la charte reste bordeaux et or. */
 .fab__wa i {
   position: absolute;
   top: 10px;
@@ -524,7 +524,7 @@ html[dir='rtl'] .menub {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #25d366;
+  background: var(--or);
   box-shadow: 0 0 0 2px var(--bx);
 }
 .fab.onbx .fab__wa i {
@@ -1266,13 +1266,13 @@ html[dir='rtl'] .f input[dir='ltr'] {
   gap: 12px;
   margin-top: 14px;
 }
-/* WhatsApp : le seul vert de la page, en filet seulement, pour qu'on le reconnaisse sans rompre la charte. */
+/* WhatsApp : un point d'or devant le libellé, dans la charte de la maison. */
 .btn.wa::before {
   content: '';
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #25d366;
+  background: var(--or);
 }
 .wa-alt {
   flex-basis: 100%;
@@ -3184,14 +3184,14 @@ html[dir='rtl'] .f__label {
 }
 
 /* ───── Le récit : chapitres ─────
-   Un chapitre est une bande de nuit : une page de titre typographique (sans image : chaque film reste
+   Un chapitre est une bande de velours bordeaux (--lie) : une page de titre typographique (sans image : chaque film reste
    la seule image de son passage, rien ne se montre deux fois), puis ses films.
    Tout est dans le flux : la page défile d'un seul tenant, sur téléphone comme à la souris. */
 /* La couleur claire est posée sur l'ouverture et les films seulement : la flotte et les réalisations,
    sur papier à l'intérieur d'un chapitre, gardent l'encre. */
 .chapitre {
   position: relative;
-  background: var(--noir);
+  background: var(--lie);
 }
 .chapitre__tete {
   position: relative;
@@ -3409,9 +3409,9 @@ html[dir='rtl'] .film--arche .coin {
   pointer-events: none;
   background: linear-gradient(
     0deg,
-    rgba(var(--noir-rgb), 0.88) 0%,
-    rgba(var(--noir-rgb), 0.55) 34%,
-    rgba(var(--noir-rgb), 0) 66%
+    rgba(var(--lie-rgb), 0.88) 0%,
+    rgba(var(--lie-rgb), 0.55) 34%,
+    rgba(var(--lie-rgb), 0) 66%
   );
 }
 .film--large .film__texte {
@@ -3485,9 +3485,9 @@ html[dir='rtl'] .film--arche .coin {
   .film--large .film__cadre::before {
     background: linear-gradient(
       0deg,
-      rgba(var(--noir-rgb), 0.92) 0%,
-      rgba(var(--noir-rgb), 0.72) 42%,
-      rgba(var(--noir-rgb), 0) 78%
+      rgba(var(--lie-rgb), 0.92) 0%,
+      rgba(var(--lie-rgb), 0.72) 42%,
+      rgba(var(--lie-rgb), 0) 78%
     );
   }
   .film--large .film__texte {

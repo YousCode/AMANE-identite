@@ -110,7 +110,7 @@ export function ServicesIndex({ d, lang }: Props) {
 
 /**
  * Un chapitre : une page de titre (le numéro immense filé d'or, le titre, une phrase), sans image :
- * chaque film reste la seule image de son passage. Puis ses films, l'un après l'autre, sur fond de nuit.
+ * chaque film reste la seule image de son passage. Puis ses films, l'un après l'autre, sur le bordeaux profond de la maison.
  * Tout se lit en défilant, rien n'est épinglé.
  */
 export function Chapitre({ d, lang, index, children }: Props & { index: number; children: ReactNode }) {
