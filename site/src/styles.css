@@ -3184,8 +3184,9 @@ html[dir='rtl'] .f__label {
 }
 
 /* ───── Le récit : chapitres ─────
-   Un chapitre est une bande de nuit : son ouverture (l'image de son premier film, voilée, et son titre),
-   puis ses films. Tout est dans le flux : la page défile d'un seul tenant, sur téléphone comme à la souris. */
+   Un chapitre est une bande de nuit : une page de titre typographique (sans image : chaque film reste
+   la seule image de son passage, rien ne se montre deux fois), puis ses films.
+   Tout est dans le flux : la page défile d'un seul tenant, sur téléphone comme à la souris. */
 /* La couleur claire est posée sur l'ouverture et les films seulement : la flotte et les réalisations,
    sur papier à l'intérieur d'un chapitre, gardent l'encre. */
 .chapitre {
@@ -3197,33 +3198,26 @@ html[dir='rtl'] .f__label {
   color: var(--pierre);
   display: grid;
   place-items: center;
-  min-height: 72vh;
-  min-height: 72svh;
-  padding: clamp(110px, 14vw, 180px) var(--gr) clamp(80px, 10vw, 140px) var(--gl);
+  padding: clamp(110px, 13vw, 190px) var(--gr) clamp(40px, 5vw, 80px) var(--gl);
   overflow: hidden;
   text-align: center;
+  border-top: 1px solid rgba(var(--or-rgb), 0.28);
 }
-.chapitre__fond {
+/* Le numéro du chapitre, immense et filé d'or, derrière le titre : un repère, pas une image. */
+.chapitre__num {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: translate3d(0, calc(var(--drift, 0) * 6%), 0) scale(1.14);
-}
-/* Un voile, pour lire le titre ; il se fond dans la nuit des films, en bas */
-.chapitre__tete .voile {
-  position: absolute;
-  inset: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -46%);
+  font-family: 'Bodoni Moda', 'Didot', Georgia, serif;
+  font-size: clamp(170px, 30vw, 460px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(var(--or-rgb), 0.32);
   pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(var(--noir-rgb), 0) 55%, var(--noir) 100%),
-    radial-gradient(
-      ellipse 75% 65% at 50% 50%,
-      rgba(var(--noir-rgb), 0.66) 0%,
-      rgba(var(--noir-rgb), 0.46) 60%,
-      rgba(var(--noir-rgb), 0.3) 100%
-    );
+  user-select: none;
+  white-space: nowrap;
 }
 .chapitre__tete .wrap {
   position: relative;
@@ -3243,7 +3237,6 @@ html[dir='rtl'] .f__label {
 }
 .chapitre__tete h2 {
   color: var(--pierre);
-  text-shadow: 0 2px 40px rgba(var(--noir-rgb), 0.45);
 }
 .chapitre__tete .lead {
   color: rgba(var(--pierre-rgb), 0.84);
@@ -3331,9 +3324,8 @@ html[dir='rtl'] .film h3 {
   .chapitre__tete h2 {
     font-size: clamp(36px, 10.5vw, 52px);
   }
-  .chapitre__tete {
-    min-height: 62vh;
-    min-height: 62svh;
+  .chapitre__num {
+    font-size: clamp(150px, 46vw, 220px);
   }
   /* Un cadre plus haut que large : le film occupe l'écran du téléphone sans le déborder. */
   .film__cadre {
@@ -3350,9 +3342,6 @@ html[dir='rtl'] .film h3 {
 }
 /* Écran bas (téléphone couché, fenêtre réduite) : ouvertures plus courtes, cadres plus larges que hauts. */
 @media (max-height: 520px) {
-  .chapitre__tete {
-    min-height: 0;
-  }
   .chapitre__tete h2 {
     margin-top: 12px;
     max-width: 18ch;
@@ -3453,6 +3442,12 @@ html[dir='rtl'] .film--arche .coin {
 .chapitre__tete.cote h2,
 .chapitre__tete.cote .lead {
   margin-inline: 0;
+}
+/* Le numéro passe alors de l'autre côté, en fin de ligne. */
+.chapitre__tete.cote .chapitre__num {
+  left: auto;
+  inset-inline-end: max(var(--ce), calc((100vw - var(--wrap)) / 2));
+  transform: translateY(-46%);
 }
 
 @media (max-width: 900px) {
@@ -3802,5 +3797,208 @@ html[dir='rtl'] .fil span {
 @media (prefers-reduced-motion: reduce) {
   .grain {
     animation: none;
+  }
+}
+
+/* ───── Vitrine des sites : des fenêtres en relief ─────
+   Chaque site est une fenêtre de navigateur inclinée dans l'espace, deux fenêtres fantômes derrière elle.
+   En défilant, elle se redresse et la page du site défile à l'intérieur. Ce mouvement est lié au défilement
+   du navigateur (animation-timeline : view()) : rien n'est épinglé, rien ne retient le doigt, et le calcul
+   se fait hors du fil principal. Sans cette prise en charge, la fenêtre se redresse à son arrivée dans l'écran.
+   À la souris, --px et --py (de −0,5 à 0,5, src/components/Realisations.tsx) l'inclinent vers le pointeur. */
+.vitrine {
+  display: grid;
+  gap: clamp(80px, 11vw, 170px);
+  margin-top: clamp(48px, 7vw, 110px);
+  list-style: none;
+}
+.vitrine__site {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(32px, 5vw, 96px);
+  align-items: center;
+  --ry0: -18deg;
+  --sens: 1;
+}
+.vitrine__site.flip {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  --ry0: 18deg;
+  --sens: -1;
+}
+.vitrine__site.flip .vitrine__scene {
+  order: 2;
+}
+.vitrine__scene {
+  perspective: 1800px;
+  perspective-origin: 50% 35%;
+}
+/* La scène apparaît en fondu ; le relief, lui, est porté par le plan. */
+.js .vitrine__scene.rv {
+  transform: none;
+}
+.vitrine__plan {
+  transform-style: preserve-3d;
+  transform: rotateX(20deg) rotateY(var(--ry0)) translateZ(-110px) scale(0.9);
+  transition: transform 1.8s var(--ease);
+}
+.vitrine__scene.in .vitrine__plan,
+html:not(.js) .vitrine__plan {
+  transform: rotateX(5deg) rotateY(calc(var(--ry0) * 0.3));
+}
+.vitrine__ecran {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--py, 0) * -7deg)) rotateY(calc(var(--px, 0) * 9deg));
+  transition: transform 0.7s var(--ease);
+}
+.vitrine__fenetre {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--pierre);
+  cursor: pointer;
+  transform: translateZ(40px);
+  box-shadow:
+    0 0 0 1px rgba(var(--or-rgb), 0.5),
+    0 70px 120px -50px rgba(var(--noir-rgb), 0.7),
+    0 30px 60px -34px rgba(var(--bx-rgb), 0.45);
+}
+/* Un reflet qui glisse avec l'inclinaison */
+.vitrine__fenetre::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 38%);
+  transform: translateX(calc(var(--px, 0) * 30%));
+  transition: transform 0.7s var(--ease);
+}
+.vitrine__page {
+  position: absolute;
+  inset: 34px 0 0;
+  overflow: hidden;
+  background: var(--papier);
+}
+.vitrine__page img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+/* Les fenêtres fantômes : d'autres pages derrière, qui donnent la profondeur */
+.vitrine__fantome {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(var(--or-rgb), 0.45);
+  background: rgba(var(--pierre-rgb), 0.55);
+  pointer-events: none;
+}
+.vitrine__fantome:nth-child(1) {
+  transform: translate3d(calc(var(--sens) * 5%), 6%, -50px);
+  opacity: 0.7;
+}
+.vitrine__fantome:nth-child(2) {
+  transform: translate3d(calc(var(--sens) * 10%), 12%, -130px);
+  opacity: 0.4;
+}
+.vitrine__texte .k {
+  color: var(--bx);
+}
+.vitrine__texte h3 {
+  margin-top: 16px;
+  font-size: clamp(36px, 3.8vw, max(60px, 3vw));
+  line-height: 1.05;
+}
+.vitrine__texte .ln {
+  margin-top: 16px;
+  max-width: 38ch;
+  line-height: 1.7;
+}
+.vitrine__roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+  list-style: none;
+}
+.vitrine__roles li {
+  padding: 5px 14px;
+  border: 1px solid var(--filet);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--gris);
+}
+.vitrine__texte .btn {
+  margin-top: 28px;
+}
+
+/* Le relief suit le défilement, là où le navigateur sait le faire sans script. */
+@supports (animation-timeline: view()) {
+  .js .vitrine__plan {
+    transition: none;
+    animation: vitrine-plan linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 55%;
+  }
+  .vitrine__page img {
+    animation: vitrine-defile linear both;
+    animation-timeline: view();
+    animation-range: cover 15% cover 85%;
+  }
+}
+@keyframes vitrine-plan {
+  from {
+    transform: rotateX(24deg) rotateY(var(--ry0)) translateZ(-140px) scale(0.86);
+  }
+  to {
+    transform: rotateX(4deg) rotateY(calc(var(--ry0) * 0.28)) translateZ(0) scale(1);
+  }
+}
+@keyframes vitrine-defile {
+  from {
+    object-position: 50% 0%;
+  }
+  to {
+    object-position: 50% 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .vitrine__site,
+  .vitrine__site.flip {
+    grid-template-columns: minmax(0, 1fr);
+    --ry0: -10deg;
+  }
+  .vitrine__site.flip {
+    --ry0: 10deg;
+  }
+  .vitrine__site.flip .vitrine__scene {
+    order: 0;
+  }
+  .vitrine__scene {
+    perspective: 1100px;
+  }
+  .vitrine__fenetre {
+    border-radius: 8px;
+  }
+  .vitrine__texte .btn {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vitrine__plan,
+  .js .vitrine__plan,
+  .vitrine__ecran,
+  .vitrine__page img {
+    animation: none;
+    transition: none;
+    transform: none;
   }
 }

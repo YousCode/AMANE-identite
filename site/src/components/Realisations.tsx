@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import type { Dict, Lang } from '../i18n';
 import { REALISATIONS, type Realisation } from '../realisations';
 import { asset } from '../config';
@@ -14,9 +14,14 @@ export function Realisations({ d, lang }: { d: Dict; lang: Lang }) {
   const [ouverte, setOuverte] = useState(-1);
   /** La tuile dont les bulles sont dépliées au doigt ou au clavier (au survol, le CSS suffit). */
   const [bulles, setBulles] = useState('');
+  /** Les sites ont leur vitrine en relief ; films et visuels restent dans la grille. */
+  const sites = REALISATIONS.filter((r) => r.kind === 2);
+  const autres = REALISATIONS.filter((r) => r.kind !== 2);
   /** Les filtres n'apparaissent que s'il y a au moins deux sortes de réalisations à trier. */
-  const sortes = new Set(REALISATIONS.map((r) => r.kind)).size;
-  const visibles = REALISATIONS.filter((r) => filtre < 0 || r.kind === filtre);
+  const sortes = new Set(autres.map((r) => r.kind)).size;
+  const visibles = autres.filter((r) => filtre < 0 || r.kind === filtre);
+  /** La visionneuse parcourt la grille, puis les sites. */
+  const tout = [...visibles, ...sites];
   const dialog = useRef<HTMLDialogElement>(null);
   /** La grille est arrivée à l'écran : ses tuiles se dévoilent l'une après l'autre. */
   const [arrivee, setVue] = useState(false);
@@ -59,8 +64,8 @@ export function Realisations({ d, lang }: { d: Dict; lang: Lang }) {
     setOuverte(-1);
     smooth.lenis?.start();
   };
-  const aller = (pas: number) => setOuverte((i) => (i + pas + visibles.length) % visibles.length);
-  const vue: Realisation | undefined = visibles[ouverte];
+  const aller = (pas: number) => setOuverte((i) => (i + pas + tout.length) % tout.length);
+  const vue: Realisation | undefined = tout[ouverte];
 
   return (
     <section className="sec realisations" id="realisations" data-tone="page" aria-labelledby="wt">
@@ -72,19 +77,36 @@ export function Realisations({ d, lang }: { d: Dict; lang: Lang }) {
           </div>
           <p className="lead rv">{d.wp}</p>
         </div>
+        {sites.length > 0 && (
+          <ol className="vitrine">
+            {sites.map((r, j) => (
+              <Vitrine
+                key={r.id}
+                r={r}
+                d={d}
+                lang={lang}
+                rang={j}
+                total={sites.length}
+                onOpen={() => setOuverte(visibles.length + j)}
+              />
+            ))}
+          </ol>
+        )}
         {sortes > 1 && (
           <div className="filtres rv" role="group" aria-label={d.wk}>
-            {d.wFilters.map((label, i) => (
+            {/* Tout, films, visuels : les sites sont dans leur vitrine. */}
+            {d.wFilters.slice(0, 3).map((label, i) => (
               <button type="button" key={label} aria-pressed={filtre === i - 1} onClick={() => filtrer(i - 1)}>
                 {label}
-                <sup>{i === 0 ? REALISATIONS.length : REALISATIONS.filter((r) => r.kind === i - 1).length}</sup>
+                <sup>{i === 0 ? autres.length : autres.filter((r) => r.kind === i - 1).length}</sup>
               </button>
             ))}
           </div>
         )}
         <ul
-          className={`oeuvres${filtre >= 0 ? ' filtre' : ''}${REALISATIONS.length === 1 ? ' seule' : ''}${arrivee ? ' vu' : ''}`}
+          className={`oeuvres${filtre >= 0 ? ' filtre' : ''}${autres.length === 1 ? ' seule' : ''}${arrivee ? ' vu' : ''}`}
           ref={grille}
+          hidden={autres.length === 0}
         >
           {visibles.map((r, i) => (
             <li
@@ -154,7 +176,7 @@ export function Realisations({ d, lang }: { d: Dict; lang: Lang }) {
             <i aria-hidden="true" />
           </button>
           <span aria-hidden="true">
-            {ouverte + 1} / {visibles.length}
+            {ouverte + 1} / {tout.length}
           </span>
           <button type="button" className="suiv" onClick={() => aller(1)} aria-label="→">
             <i aria-hidden="true" />
@@ -165,6 +187,89 @@ export function Realisations({ d, lang }: { d: Dict; lang: Lang }) {
         </button>
       </dialog>
     </section>
+  );
+}
+
+/**
+ * Un site dans la vitrine : une fenêtre de navigateur en relief, avec deux fenêtres fantômes derrière elle.
+ * En défilant, la fenêtre se redresse et la page du site défile à l'intérieur (si la capture est plus haute
+ * que la fenêtre). Le mouvement suit le défilement du navigateur sans jamais le retenir (styles.css,
+ * « Vitrine des sites »). À la souris, la fenêtre suit légèrement le pointeur.
+ */
+function Vitrine({
+  r,
+  d,
+  lang,
+  rang,
+  total,
+  onOpen,
+}: {
+  r: Realisation;
+  d: Dict;
+  lang: Lang;
+  rang: number;
+  total: number;
+  onOpen: () => void;
+}) {
+  const ecran = useRef<HTMLDivElement>(null);
+  const incliner = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const el = ecran.current;
+    if (!el || e.pointerType !== 'mouse' || reducedMotion()) return;
+    const b = el.getBoundingClientRect();
+    el.style.setProperty('--px', ((e.clientX - b.left) / b.width - 0.5).toFixed(3));
+    el.style.setProperty('--py', ((e.clientY - b.top) / b.height - 0.5).toFixed(3));
+  };
+  const lacher = () => {
+    ecran.current?.style.setProperty('--px', '0');
+    ecran.current?.style.setProperty('--py', '0');
+  };
+  const deux = (n: number) => String(n).padStart(2, '0');
+  const roles = [...r.roles.map((k) => d.wRoles[k] ?? k), ...(r.avec ?? []).map((nom) => `${d.wWith} ${nom}`)];
+  return (
+    <li className={`vitrine__site${rang % 2 ? ' flip' : ''}`}>
+      <div className="vitrine__scene rv">
+        <div className="vitrine__plan">
+          <div className="vitrine__ecran" ref={ecran} onPointerMove={incliner} onPointerLeave={lacher}>
+            <span className="vitrine__fantome" aria-hidden="true" />
+            <span className="vitrine__fantome" aria-hidden="true" />
+            <button
+              type="button"
+              className="vitrine__fenetre"
+              onClick={onOpen}
+              aria-haspopup="dialog"
+              aria-label={r.title}
+            >
+              <Barre adresse={r.title} />
+              <span className="vitrine__page">
+                <img src={asset(r.img)} alt="" loading="lazy" decoding="async" />
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div className="vitrine__texte">
+        <p className="k rv">
+          {deux(rang + 1)} / {deux(total)} · {d.wKinds[2]} · {r.year}
+        </p>
+        <h3 className="rv" dir="ltr">
+          {r.title}
+        </h3>
+        {r.note && <p className="ln rv">{r.note[lang] ?? r.note.fr}</p>}
+        <ul className="vitrine__roles rv">
+          <li>
+            {d.wFor} {r.client}
+          </li>
+          {roles.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+        {r.href && (
+          <a className="btn ghost rv" href={r.href} target="_blank" rel="noopener">
+            {d.wVisit}
+          </a>
+        )}
+      </div>
+    </li>
   );
 }
 

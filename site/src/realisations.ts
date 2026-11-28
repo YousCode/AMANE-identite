@@ -6,6 +6,10 @@ import type { Lang } from './i18n';
  * Pour en ajouter une : déposer l'image dans public/realisations/ (JPEG, 1440 px de large),
  * le film éventuel en MP4 dans public/video/, puis ajouter une entrée ci-dessous.
  *
+ * Un site (kind 2) s'affiche dans la vitrine en relief, l'un après l'autre, en alternant les côtés.
+ * Son image peut être une capture de la page entière (1440 px de large, aussi haute que la page,
+ * moins de 600 Ko) : elle défile alors dans la fenêtre pendant que le visiteur descend.
+ *
  *  kind     0 film · 1 visuel · 2 site (les libellés traduits sont dans `wKinds`, src/i18n.ts)
  *  title    le nom de la réalisation, tel qu'il est signé (non traduit)
  *  client   pour qui elle a été faite. Ne citer un client ou un partenaire qu'avec son accord.

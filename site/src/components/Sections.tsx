@@ -109,28 +109,21 @@ export function ServicesIndex({ d, lang }: Props) {
 }
 
 /**
- * Un chapitre : une ouverture sur l'image de son premier film (numéro, titre, une phrase),
- * puis ses films, l'un après l'autre, sur fond de nuit. Tout se lit en défilant, rien n'est épinglé.
+ * Un chapitre : une page de titre (le numéro immense filé d'or, le titre, une phrase), sans image :
+ * chaque film reste la seule image de son passage. Puis ses films, l'un après l'autre, sur fond de nuit.
+ * Tout se lit en défilant, rien n'est épinglé.
  */
 export function Chapitre({ d, lang, index, children }: Props & { index: number; children: ReactNode }) {
   const [title, text] = d.chapters[index];
   const c = CHAPTERS[index];
   const id = `chapitre-${c.id}`;
-  const film = SERVICES.find((s) => s.id === c.services[0])!.film;
-  // Un chapitre sur deux pose son titre en bas, côté début de ligne, plutôt qu'au centre.
+  // Un chapitre sur deux pose son titre au début de la ligne, et son numéro de l'autre côté.
   return (
     <section className="chapitre" id={id} data-tone="dark" aria-labelledby={`${id}-t`}>
-      <header className={`chapitre__tete${index % 2 ? ' cote' : ''}`} data-drift>
-        <img
-          className="chapitre__fond"
-          src={asset(`img/${film}-poster.jpg`)}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          width={1920}
-          height={1080}
-        />
-        <span className="voile" aria-hidden="true" />
+      <header className={`chapitre__tete${index % 2 ? ' cote' : ''}`}>
+        <span className="chapitre__num" aria-hidden="true">
+          {numerals(lang)[index]}
+        </span>
         <div className="wrap">
           <p className="k rv">
             {d.chap} {numerals(lang)[index]}
