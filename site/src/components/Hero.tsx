@@ -1,13 +1,22 @@
 import { useEffect, useRef } from 'react';
 import { SLOGAN, type Dict } from '../i18n';
-import { Rich, Title, reducedMotion, useScrollFrame } from '../ui';
+import { Rich, Title, reducedMotion, refreshFrame, useScrollFrame } from '../ui';
+import { Sequence, cover } from '../sequence';
 import { asset } from '../config';
 
 const FRAMES = 48;
 const frameUrl = (n: number) => asset(`frames/f_${String(n).padStart(3, '0')}.jpg`);
 
-/** Les images de la porte, partagées entre le prologue et l'épilogue : téléchargées une seule fois. */
-const frames: (HTMLImageElement | undefined)[] = [];
+/**
+ * Les images de la porte, partagées entre le prologue et l'épilogue : téléchargées une seule fois,
+ * gardées compressées, décodées d'avance autour de l'image vue (src/sequence.ts).
+ */
+const frames = new Sequence(FRAMES);
+frames.onReady = () => {
+  drawnKey.hero = drawnKey.epilogue = '';
+  refreshFrame();
+};
+const drawnKey = { hero: '', epilogue: '' };
 let requested = false;
 
 function loadFrames() {
@@ -19,17 +28,14 @@ function loadFrames() {
   for (let n = 1; n <= FRAMES; n += step) list.push(n);
   if (list[list.length - 1] !== FRAMES) list.push(FRAMES); // la porte grande ouverte, toujours
   let next = 0;
-  const loadNext = () => {
+  const loadNext = (): unknown => {
     if (next >= list.length) return;
     const n = list[next++];
-    const img = new Image();
-    img.decoding = 'async';
-    img.onload = () => {
-      frames[n - 1] = img;
-      loadNext();
-    };
-    img.onerror = loadNext;
-    img.src = frameUrl(n);
+    return fetch(frameUrl(n))
+      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
+      .then((blob) => frames.set(n - 1, blob))
+      .catch(() => {})
+      .then(loadNext);
   };
   const start = () => {
     for (let k = 0; k < 4; k++) loadNext();
@@ -38,39 +44,38 @@ function loadFrames() {
   else addEventListener('load', start, { once: true });
 }
 
-/** Dessine sur la toile l'image `index`, ou la plus proche déjà chargée en reculant. Renvoie l'image dessinée. */
-function drawFrame(cv: HTMLCanvasElement, index: number, last: number) {
-  let i = index;
-  while (i > 0 && !frames[i]) i--;
-  const img = frames[i];
-  if (!img) return last;
+/**
+ * Dessine sur la toile l'image `index` de la porte, ou la plus proche déjà décodée. Pas de fondu ici :
+ * d'une image à l'autre, les battants bougent trop, deux images mêlées montreraient deux portes.
+ * Tant que rien n'est décodé, l'image fixe posée dessous tient lieu de porte.
+ */
+function drawFrame(cv: HTMLCanvasElement, index: number, cw: number, ch: number, who: 'hero' | 'epilogue') {
+  frames.focus(index);
+  const pair = frames.around(index);
+  if (!pair) return;
+  const { a, A } = pair;
   const dpr = Math.min(devicePixelRatio || 1, 2);
-  const w = Math.round(cv.clientWidth * dpr);
-  const h = Math.round(cv.clientHeight * dpr);
-  if (i === last && cv.width === w && cv.height === h) return last;
+  const w = Math.round(cw * dpr);
+  const h = Math.round(ch * dpr);
+  const key = `${a} ${w} ${h}`;
+  if (key === drawnKey[who]) return;
+  drawnKey[who] = key;
   if (cv.width !== w || cv.height !== h) {
     cv.width = w;
     cv.height = h;
   }
   const ctx = cv.getContext('2d');
-  if (!ctx) return last;
-  const s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
-  ctx.drawImage(
-    img,
-    (w - img.naturalWidth * s) / 2,
-    (h - img.naturalHeight * s) / 2,
-    img.naturalWidth * s,
-    img.naturalHeight * s,
-  );
+  if (!ctx) return;
+  cover(ctx, A, w, h, 1);
   cv.style.opacity = '1';
-  return i;
 }
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 /** Avancement du défilement dans une section épinglée, de 0 à 1 ; null si elle est hors de l'écran. */
 function progress(el: HTMLElement) {
   const r = el.getBoundingClientRect();
-  if (r.bottom < 0 || r.top > innerHeight) return null;
+  // Jusqu'à un écran de distance : les images de la porte se décodent avant qu'elle n'arrive.
+  if (r.bottom < -innerHeight || r.top > innerHeight * 2) return null;
   return clamp(-r.top / Math.max(1, el.offsetHeight - innerHeight));
 }
 
@@ -90,7 +95,7 @@ export function Hero({ d }: { d: Dict }) {
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const copy = useRef<HTMLDivElement>(null);
-  const drawn = useRef(-1);
+  const last = useRef('');
 
   useEffect(loadFrames, []);
 
@@ -100,14 +105,22 @@ export function Hero({ d }: { d: Dict }) {
     if (!el || !cv || reducedMotion()) return;
     const p = progress(el);
     if (p === null) return;
-    const text = clamp((p - 0.22) / 0.28); // le texte s'efface
-    const out = clamp((p - 0.84) / 0.16); // on franchit le seuil
-    el.style.setProperty('--open', p.toFixed(3));
-    el.style.setProperty('--out', out.toFixed(3));
-    // Passé le seuil, la barre de navigation se lit sur fond clair.
-    el.dataset.tone = out > 0.55 ? 'page' : 'dark';
-    fade(copy.current, 1 - text, -text * 40);
-    drawn.current = drawFrame(cv, Math.round(clamp(p / 0.92) * (FRAMES - 1)), drawn.current);
+    const w = cv.clientWidth;
+    const h = cv.clientHeight;
+    return () => {
+      const text = clamp((p - 0.22) / 0.28); // le texte s'efface
+      const out = clamp((p - 0.84) / 0.16); // on franchit le seuil
+      const key = `${p.toFixed(3)} ${out.toFixed(3)}`;
+      if (key !== last.current) {
+        last.current = key;
+        el.style.setProperty('--open', p.toFixed(3));
+        el.style.setProperty('--out', out.toFixed(3));
+        // Passé le seuil, la barre de navigation se lit sur fond clair.
+        el.dataset.tone = out > 0.55 ? 'page' : 'dark';
+        fade(copy.current, 1 - text, -text * 40);
+      }
+      drawFrame(cv, Math.round(clamp(p / 0.92) * (FRAMES - 1)), w, h, 'hero');
+    };
   });
 
   return (
@@ -149,7 +162,7 @@ export function Epilogue({ d }: { d: Dict }) {
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const copy = useRef<HTMLDivElement>(null);
-  const drawn = useRef(-1);
+  const last = useRef('');
 
   useEffect(loadFrames, []);
 
@@ -159,14 +172,22 @@ export function Epilogue({ d }: { d: Dict }) {
     if (!el || !cv || reducedMotion()) return;
     const p = progress(el);
     if (p === null) return;
-    const veil = 1 - clamp(p / 0.16); // le papier se dissipe
-    const closed = clamp((p - 0.08) / 0.68); // la porte se referme
-    const text = clamp((p - 0.6) / 0.24); // la devise apparaît
-    el.style.setProperty('--open', (1 - closed).toFixed(3));
-    el.style.setProperty('--out', veil.toFixed(3));
-    el.dataset.tone = veil > 0.55 ? 'page' : 'dark';
-    fade(copy.current, text, (1 - text) * 30);
-    drawn.current = drawFrame(cv, Math.round((1 - closed) * (FRAMES - 1)), drawn.current);
+    const w = cv.clientWidth;
+    const h = cv.clientHeight;
+    return () => {
+      const veil = 1 - clamp(p / 0.16); // le papier se dissipe
+      const closed = clamp((p - 0.08) / 0.68); // la porte se referme
+      const text = clamp((p - 0.6) / 0.24); // la devise apparaît
+      const key = `${p.toFixed(3)}`;
+      if (key !== last.current) {
+        last.current = key;
+        el.style.setProperty('--open', (1 - closed).toFixed(3));
+        el.style.setProperty('--out', veil.toFixed(3));
+        el.dataset.tone = veil > 0.55 ? 'page' : 'dark';
+        fade(copy.current, text, (1 - text) * 30);
+      }
+      drawFrame(cv, Math.round((1 - closed) * (FRAMES - 1)), w, h, 'epilogue');
+    };
   });
 
   return (

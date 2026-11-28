@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { APERCU, asset } from './config';
-import { reducedMotion, useScrollFrame } from './ui';
+import { reducedMotion, refreshFrame, useScrollFrame } from './ui';
+import { Sequence, cover } from './sequence';
 
 /**
  * Les passages : de courts plans de caméra qui relient un film au suivant, joués au rythme du défilement.
@@ -8,7 +9,8 @@ import { reducedMotion, useScrollFrame } from './ui';
  * Chaque passage est livré en 40 images réunies dans un seul fichier (scripts/passages.sh) :
  * `public/passages/pNN-d.bin` en 16:9, `pNN-m.bin` recadré en 9:16 pour les écrans en hauteur.
  * Entre deux images, la suivante est fondue par-dessus la précédente, au prorata : aucun à-coup,
- * quelle que soit la vitesse du défilement.
+ * quelle que soit la vitesse du défilement. Les images sont décodées d'avance autour de celle qui est vue
+ * (src/sequence.ts) : rien n'est décodé pendant le défilement.
  *
  *  <canvas class="passage" data-passage="p03" data-mode="chapitre">
  *    chapitre  le passage occupe l'arrivée du chapitre ; son titre se lit ensuite sur la dernière image, immobile
@@ -23,7 +25,7 @@ type Item = {
   cv: HTMLCanvasElement;
   scene: HTMLElement;
   mode: 'chapitre' | 'entree';
-  imgs: (HTMLImageElement | undefined)[];
+  seq: Sequence;
   requested: boolean;
   abort?: AbortController;
   /** Change à chaque déchargement : les téléchargements en cours d'un tour précédent s'arrêtent. */
@@ -33,17 +35,25 @@ type Item = {
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 
-/** Découpe le fichier d'un passage en adresses d'images (format décrit dans scripts/paquet-passage.mjs). */
+/** Découpe le fichier d'un passage en images compressées (format décrit dans scripts/paquet-passage.mjs). */
 function split(buf: ArrayBuffer) {
   const view = new DataView(buf);
   const count = view.getUint32(0, true);
   let at = 4 + 4 * count;
   return Array.from({ length: count }, (_, k) => {
     const length = view.getUint32(4 + 4 * k, true);
-    const url = URL.createObjectURL(new Blob([buf.slice(at, at + length)], { type: 'image/webp' }));
+    const blob = new Blob([buf.slice(at, at + length)], { type: 'image/webp' });
     at += length;
-    return url;
+    return blob;
   });
+}
+
+/** Une image de l'aperçu, en base64, rendue à sa forme binaire. */
+function fromBase64(b64: string) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type: 'image/webp' });
 }
 
 /**
@@ -59,24 +69,12 @@ function load(it: Item) {
   it.abort = new AbortController();
   fetch(asset(`passages/${it.cv.dataset.passage}-${size}.${APERCU ? 'json' : 'bin'}`), { signal: it.abort.signal })
     .then((r) => (r.ok ? r : Promise.reject(new Error(String(r.status)))))
-    .then((r): Promise<string[]> =>
-      APERCU
-        ? r.json().then((list: string[]) => list.map((b64) => `data:image/webp;base64,${b64}`))
-        : r.arrayBuffer().then(split),
+    .then((r): Promise<Blob[]> =>
+      APERCU ? r.json().then((list: string[]) => list.map(fromBase64)) : r.arrayBuffer().then(split),
     )
-    .then((urls) => {
-      urls.slice(0, PASSAGE_FRAMES).forEach((url, k) => {
-        const img = new Image();
-        img.decoding = 'async';
-        img.onload = () => {
-          URL.revokeObjectURL(url);
-          if (turn !== it.turn) return;
-          it.imgs[k] = img;
-          it.drawn = '';
-        };
-        img.onerror = () => URL.revokeObjectURL(url);
-        img.src = url;
-      });
+    .then((blobs) => {
+      if (turn !== it.turn) return;
+      blobs.slice(0, PASSAGE_FRAMES).forEach((blob, k) => it.seq.set(k, blob));
     })
     .catch(() => {
       // Pas de passage : l'affiche ou la vidéo reste à l'écran. Nouvel essai quand la scène reviendra à portée.
@@ -90,38 +88,20 @@ function unload(it: Item) {
   it.turn++;
   it.abort?.abort();
   it.requested = false;
-  it.imgs = [];
+  it.seq.clear();
   it.drawn = '';
   it.cv.width = it.cv.height = 0;
 }
 
-function cover(ctx: CanvasRenderingContext2D, img: HTMLImageElement, w: number, h: number, alpha: number) {
-  const s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
-  ctx.globalAlpha = alpha;
-  ctx.drawImage(
-    img,
-    (w - img.naturalWidth * s) / 2,
-    (h - img.naturalHeight * s) / 2,
-    img.naturalWidth * s,
-    img.naturalHeight * s,
-  );
-}
-
-function draw(it: Item, p: number) {
+function draw(it: Item, p: number, cw: number, ch: number) {
   const f = p * (PASSAGE_FRAMES - 1);
-  // L'image chargée la plus proche avant, et la plus proche après.
-  let a = Math.floor(f);
-  while (a > 0 && !it.imgs[a]) a--;
-  let b = Math.ceil(f);
-  while (b < PASSAGE_FRAMES - 1 && !it.imgs[b]) b++;
-  const A = it.imgs[a];
-  const B = it.imgs[b];
-  if (!A) return;
-  const t = B && b > a ? (f - a) / (b - a) : 0;
-
+  it.seq.focus(f);
+  const pair = it.seq.around(f);
+  if (!pair) return;
+  const { a, b, A, B, t } = pair;
   const dpr = Math.min(devicePixelRatio || 1, 1.5);
-  const w = Math.round(it.cv.clientWidth * dpr);
-  const h = Math.round(it.cv.clientHeight * dpr);
+  const w = Math.round(cw * dpr);
+  const h = Math.round(ch * dpr);
   const key = `${a} ${b} ${t.toFixed(3)} ${w} ${h}`;
   if (key === it.drawn) return;
   it.drawn = key;
@@ -145,15 +125,22 @@ export function usePassages() {
     document.querySelectorAll<HTMLCanvasElement>('canvas.passage').forEach((cv) => {
       const scene = cv.closest<HTMLElement>('.scene');
       if (!scene) return;
-      items.push({
+      const seq = new Sequence(PASSAGE_FRAMES);
+      const it: Item = {
         cv,
         scene,
         mode: cv.dataset.mode === 'entree' ? 'entree' : 'chapitre',
-        imgs: [],
+        seq,
         requested: false,
         turn: 0,
         drawn: '',
-      });
+      };
+      // Une image vient d'être décodée : on redessine, même si la page ne défile pas.
+      seq.onReady = () => {
+        it.drawn = '';
+        refreshFrame();
+      };
+      items.push(it);
     });
     // À deux écrans de distance : l'affiche de fond et les images du passage. Au-delà, elles sont rendues.
     const io = new IntersectionObserver(
@@ -175,15 +162,18 @@ export function usePassages() {
   useScrollFrame(() => {
     if (reducedMotion()) return;
     const vh = innerHeight;
+    const todo: [Item, number, number, number][] = [];
     for (const it of ref.current) {
       if (!it.requested) continue;
       const r = it.scene.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) continue;
+      // Juste sous l'écran, on décode déjà les premières images : le passage démarre sans attendre.
+      if (r.bottom < 0 || r.top > vh * 1.5) continue;
       const enter = clamp(1 - r.top / vh);
       // Chapitre : le plan avance pendant l'arrivée, puis s'arrête sur la première image du film
       // suivant. Le titre se lit sur cette image immobile ; le film prend ensuite le relais sans fantôme.
       const p = it.mode === 'chapitre' ? clamp(enter / 0.95) : clamp(enter / 0.92);
-      draw(it, p);
+      todo.push([it, p, it.cv.clientWidth, it.cv.clientHeight]);
     }
+    if (todo.length) return () => todo.forEach(([it, p, w, h]) => draw(it, p, w, h));
   });
 }

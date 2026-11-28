@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { usePassages } from './passages';
 import { CHAPTERS, SERVICES, dict, numerals, type Lang } from './i18n';
 import { CABINETS } from './config';
-import { finePointer, reducedMotion, smooth } from './ui';
+import { finePointer, reducedMotion, setSmoothScroll, smooth } from './ui';
 import { useScenes } from './scenes';
 import { Sprite } from './brand';
 import { Nav } from './components/Nav';
@@ -48,10 +48,14 @@ export function App({ lang }: { lang: Lang }) {
     let dead = false;
     import('lenis').then(({ default: Lenis }) => {
       if (dead) return;
-      smooth.lenis = new Lenis({ autoRaf: true, anchors: true, lerp: 0.09, wheelMultiplier: 0.9 });
+      // La boucle d'images est celle de la page (src/ui.tsx) : Lenis avance, puis la mise en scène suit, dans la même image.
+      const lenis = new Lenis({ autoRaf: false, anchors: true, lerp: 0.1 });
+      smooth.lenis = lenis;
+      setSmoothScroll(lenis);
     });
     return () => {
       dead = true;
+      setSmoothScroll(null);
       smooth.lenis?.destroy();
       smooth.lenis = null;
     };

@@ -3382,6 +3382,14 @@ html[dir='rtl'] .film h3 {
   height: 100dvh;
   overflow: hidden;
 }
+/* Hors de l'écran, ou recouverte par la scène suivante : rien à peindre, rien à animer (src/scenes.ts).
+   Opacité nulle plutôt que « visibility » : ses liens restent dans l'ordre de tabulation. */
+.js .scene.loin > .scene__pin {
+  opacity: 0;
+}
+.scene.loin .grain {
+  animation: none;
+}
 /* La scène qui part recule et s'assombrit */
 .scene__pin::before {
   content: '';
@@ -3521,7 +3529,8 @@ html[dir='rtl'] .nav::after {
 /* Grain de film, léger, sur toutes les images animées */
 .grain {
   position: absolute;
-  inset: -50%;
+  /* Juste assez de marge pour son tremblé (8 % au plus) : un calque de 1,5 écran au lieu de 4. */
+  inset: -12%;
   z-index: 1;
   pointer-events: none;
   background: url(/img/grain.png);

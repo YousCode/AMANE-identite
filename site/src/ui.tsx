@@ -55,18 +55,71 @@ export function Rich({ html }: { html: string }) {
     });
 }
 
-type FrameFn = () => void;
+/**
+ * Un abonné lit (mesures, position du défilement) et renvoie, s'il a quelque chose à changer,
+ * une fonction qui écrit. Toutes les lectures de la page se font avant toutes les écritures :
+ * un seul recalcul de styles par image, jamais de mise en page forcée entre deux abonnés.
+ */
+type Write = () => void;
+type FrameFn = () => Write | void;
 const subs = new Set<FrameFn>();
+
+function run() {
+  const writes: Write[] = [];
+  subs.forEach((f) => {
+    const w = f();
+    if (w) writes.push(w);
+  });
+  writes.forEach((w) => w());
+}
+
+/**
+ * Deux régimes.
+ *  Sans défilement doux (tactile, réduire les animations) : l'événement « scroll » demande une image,
+ *  servie dans la même mise à jour de l'écran.
+ *  Avec Lenis : une seule boucle d'images fait avancer Lenis puis, dans la même image, tous les abonnés.
+ *  Le cadre épinglé et ce que les abonnés écrivent bougent ensemble, sans une image de retard.
+ */
+let lenis: { raf(t: number): void } | null = null;
 let ticking = false;
+let dirty = true;
+let lastY = NaN;
+
 function tick() {
   ticking = false;
-  subs.forEach((f) => f());
+  dirty = false;
+  lastY = scrollY;
+  run();
 }
 function request() {
+  if (lenis) {
+    dirty = true;
+    return;
+  }
   if (ticking) return;
   ticking = true;
   requestAnimationFrame(tick);
 }
+function loop(t: number) {
+  if (!lenis) return;
+  lenis.raf(t);
+  if (dirty || scrollY !== lastY) tick();
+  requestAnimationFrame(loop);
+}
+
+/** Demande une image hors défilement (une image décodée vient d'arriver, par exemple). */
+export const refreshFrame = () => request();
+
+/** Confie la boucle d'images à Lenis (ou la lui reprend, avec null). */
+export function setSmoothScroll(l: { raf(t: number): void } | null) {
+  const had = !!lenis;
+  lenis = l;
+  dirty = true;
+  if (l && !had) requestAnimationFrame(loop);
+  if (!l) request();
+}
+
+let resizeObs: ResizeObserver | undefined;
 
 /** Un seul écouteur de défilement pour toute la page ; chaque abonné est appelé au plus une fois par image. */
 export function useScrollFrame(fn: FrameFn) {
@@ -77,14 +130,18 @@ export function useScrollFrame(fn: FrameFn) {
     if (subs.size === 0) {
       addEventListener('scroll', request, { passive: true });
       addEventListener('resize', request);
+      // La page change de hauteur (polices, images, filtres) sans que l'on défile : on remesure.
+      resizeObs = typeof ResizeObserver === 'function' ? new ResizeObserver(request) : undefined;
+      resizeObs?.observe(document.body);
     }
     subs.add(f);
-    f();
+    request();
     return () => {
       subs.delete(f);
       if (subs.size === 0) {
         removeEventListener('scroll', request);
         removeEventListener('resize', request);
+        resizeObs?.disconnect();
       }
     };
   }, []);
