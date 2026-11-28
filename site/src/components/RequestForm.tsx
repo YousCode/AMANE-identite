@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { REQUEST_IDS, SERVICES, numerals, type Dict, type Lang } from '../i18n';
 import { CONTACT_EMAIL, WHATSAPP } from '../config';
+import { WA_HELLO, waLink } from '../whatsapp';
 import { MarkA, Sceau } from '../brand';
 import { Title } from '../ui';
 
@@ -30,7 +31,8 @@ export function RequestForm({
 }) {
   const [step, setStep] = useState(0);
   const [status, setStatus] = useState<Status>('idle');
-  const [error, setError] = useState<{ text: string; field?: Field } | null>(null);
+  // wa : l'envoi a échoué, la demande peut partir par WhatsApp à la place.
+  const [error, setError] = useState<{ text: string; field?: Field; wa?: boolean } | null>(null);
   const [ack, setAck] = useState(false);
   const [v, setV] = useState({ message: '', date: '', pax: '', nom: '', email: '', tel: '', piege: '' });
   const uid = useId();
@@ -55,6 +57,17 @@ export function RequestForm({
   const dateLabel = v.date
     ? new Date(`${v.date}T12:00`).toLocaleDateString(LOCALE[lang], { weekday: 'long', day: 'numeric', month: 'long' })
     : '';
+
+  /** La demande, rédigée pour WhatsApp : la maison sait tout de suite de quoi il s'agit. */
+  const summary = () => {
+    const sep = lang === 'fr' ? ' : ' : ': ';
+    const lines = [WA_HELLO[lang](options[service] ?? d.other)];
+    if (dateLabel) lines.push(`${d.l2}${sep}${dateLabel}`);
+    if (v.pax) lines.push(d.pax(v.pax));
+    if (v.nom.trim()) lines.push(`${d.l1}${sep}${v.nom.trim()}`);
+    if (v.message.trim()) lines.push('', v.message.trim());
+    return lines.join('\n');
+  };
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -93,14 +106,14 @@ export function RequestForm({
           trop_de_demandes: { text: d.errRate },
         };
         setStatus('idle');
-        return setError(known[j.error] ?? { text: d.errSend });
+        return setError(known[j.error] ?? { text: d.errSend, wa: true });
       }
       moved.current = true;
       setAck(Boolean(j.ack));
       setStatus('ok');
     } catch {
       setStatus('idle');
-      setError({ text: d.errSend });
+      setError({ text: d.errSend, wa: true });
     }
   }
 
@@ -129,14 +142,14 @@ export function RequestForm({
   const sent = status === 'ok';
 
   return (
-    <section className="sec pierre demande" id="demande" data-tone="page" aria-labelledby="at">
+    <section className="sec demande" id="demande" data-tone="dark" aria-labelledby="at">
       <div className="wrap two">
         <div className="demande__cote">
           <p className="k eb rv">{d.ak}</p>
           <Title id="at" html={d.at} />
           <p className="lead rv">{d.ap}</p>
 
-          <div className="rv" aria-hidden="true">
+          <div className="demande__billet rv" aria-hidden="true">
             <div className={`billet${sent ? ' scelle' : ''}`}>
               <div className="billet__plaque">
                 <MarkA />
@@ -156,7 +169,12 @@ export function RequestForm({
           {(WHATSAPP || CONTACT_EMAIL) && (
             <div className="contact rv">
               {WHATSAPP && (
-                <a className="link" href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener">
+                <a
+                  className="btn onbx wa"
+                  href={waLink(WA_HELLO[lang](options[service] ?? d.other))}
+                  target="_blank"
+                  rel="noopener"
+                >
                   {d.wa}
                 </a>
               )}
@@ -177,9 +195,16 @@ export function RequestForm({
                 {d.okP}
               </p>
               {ack && <p>{d.okAck}</p>}
-              <button className="btn ghost" type="button" onClick={again}>
-                {d.again}
-              </button>
+              <div className="done__suite">
+                {WHATSAPP && (
+                  <a className="btn wa" href={waLink(summary())} target="_blank" rel="noopener">
+                    {d.waGo}
+                  </a>
+                )}
+                <button className="btn ghost" type="button" onClick={again}>
+                  {d.again}
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={submit} noValidate>
@@ -315,6 +340,11 @@ export function RequestForm({
                 <p className="err" id={`${uid}-err`} role="alert">
                   {error?.text ?? ''}
                 </p>
+                {error?.wa && WHATSAPP && (
+                  <a className="btn ghost wa wa-alt" href={waLink(summary())} target="_blank" rel="noopener">
+                    {d.waAlt}
+                  </a>
+                )}
               </div>
             </form>
           )}

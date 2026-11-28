@@ -71,16 +71,6 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
 }
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
 body {
   background: var(--papier);
   color: var(--encre);
@@ -486,54 +476,79 @@ html[dir='rtl'] .menub {
   text-decoration: underline;
   text-underline-offset: 6px;
 }
+/* Barre du téléphone : « Faire une demande » et WhatsApp, en bas, à portée de pouce. */
 .fab {
-  white-space: nowrap;
   position: fixed;
   z-index: 44;
   left: 50%;
   bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   transform: translate(-50%, 160%);
-  min-height: 48px;
-  padding: 0 26px;
   opacity: 0;
   display: none;
+  gap: 8px;
+  pointer-events: none;
   transition:
     transform 0.5s var(--ease),
-    opacity 0.4s,
-    background-color 0.45s,
-    color 0.45s,
-    border-color 0.45s;
+    opacity 0.4s;
 }
 .fab.on {
   transform: translate(-50%, 0);
   opacity: 1;
+  pointer-events: auto;
 }
-.fab.onbx {
+.fab .btn {
+  white-space: nowrap;
+  min-height: 48px;
+  padding: 0 26px;
+  box-shadow: 0 12px 30px -14px rgba(var(--noir-rgb), 0.55);
+}
+.fab.onbx .btn {
   background: var(--pierre);
   border-color: var(--pierre);
   color: var(--bx);
 }
+.fab .fab__wa {
+  position: relative;
+  width: 48px;
+  padding: 0;
+}
+.fab__wa svg {
+  width: 22px;
+  height: 22px;
+}
+/* Un point d'or : la bulle suffit à reconnaître WhatsApp, la charte reste bordeaux et or. */
+.fab__wa i {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--or);
+  box-shadow: 0 0 0 2px var(--bx);
+}
+.fab.onbx .fab__wa i {
+  box-shadow: 0 0 0 2px var(--pierre);
+}
 
 /* ───── Ouverture : la porte cochère ───── */
+/* Un seul écran, dans le flux : rien n'est épinglé, le défilement reste celui du navigateur.
+   svh (la plus petite hauteur d'écran) : la page ne saute pas quand la barre du navigateur mobile se replie. */
 .hero {
   position: relative;
-  height: 240vh;
   background: var(--lie);
 }
 .hero .pin {
-  position: sticky;
-  top: 0;
-  /* dvh : quand la barre du navigateur mobile se replie, la scène s'agrandit avec l'écran au lieu de laisser une bande vide. */
-  height: 100vh;
-  height: 100svh;
-  height: 100dvh;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
   text-align: center;
-  padding: 0 var(--gr) calc(max(9vh, 68px) + env(safe-area-inset-bottom, 0px)) var(--gl);
+  padding: calc(var(--navh) + 24px) var(--gr) calc(max(12vh, 100px) + env(safe-area-inset-bottom, 0px)) var(--gl);
 }
 .hero .door {
   position: absolute;
@@ -541,9 +556,8 @@ html[dir='rtl'] .menub {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(calc(1 + var(--open, 0) * 0.1));
+  transform: scale(calc(1 + var(--porte, 0) * 0.06));
   transform-origin: 50% 58%;
-  will-change: transform;
 }
 .hero canvas.door {
   opacity: 0;
@@ -553,7 +567,7 @@ html[dir='rtl'] .menub {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: calc(1 - var(--open, 0) * 0.6);
+  opacity: calc(1 - var(--porte, 0) * 0.3);
   background: linear-gradient(
     0deg,
     rgba(var(--lie-rgb), 0.94) 0%,
@@ -568,7 +582,6 @@ html[dir='rtl'] .menub {
   display: grid;
   justify-items: center;
   color: var(--pierre);
-  will-change: opacity, transform;
 }
 .hero .k {
   color: var(--pierre);
@@ -630,29 +643,34 @@ html[dir='rtl'] .pied__devise {
 .hero .btn {
   margin-top: 28px;
 }
-.hero .hint {
+/* Invitation à descendre : un mot et un fil qui coule, au bas de l'écran. Un clic mène à la suite. */
+.hero .defiler {
   position: absolute;
   z-index: 2;
   left: 50%;
-  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-width: 44px;
+  padding: 4px 8px;
+  font-size: 11px;
+  letter-spacing: var(--track-k);
+  text-transform: uppercase;
+  color: rgba(var(--pierre-rgb), 0.8);
+}
+html[dir='rtl'] .hero .defiler {
+  font-size: 12px;
+}
+.hero .defiler i {
+  position: relative;
   width: 1px;
-  height: 34px;
+  height: 30px;
   background: var(--filet-c);
   overflow: hidden;
 }
-.hero .hint {
-  opacity: calc(1 - var(--open, 0) * 4);
-}
-/* Le seuil : au bout de l'ouverture, la lumière du hall devient le papier de la page */
-.hero .seuil {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background: var(--papier);
-  opacity: var(--out, 0);
-  pointer-events: none;
-}
-.hero .hint::after {
+.hero .defiler i::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -809,12 +827,43 @@ html[dir='rtl'] .index a::before {
   text-align: end;
 }
 
-/* ───── Films plein cadre ───── */
+/* ───── Films : un cadre fileté d'or, le texte à côté ─────
+   Chaque service est une rangée dans le flux de la page : le film à gauche, le texte à droite
+   (l'inverse un film sur deux). Sur téléphone, le film au-dessus, le texte en dessous. */
 .film {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 96px);
+  max-width: calc(var(--wrap) + var(--cl) + var(--cr));
+  margin: 0 auto;
+  padding: clamp(44px, 6vw, 96px) var(--cr) clamp(44px, 6vw, 96px) var(--cl);
   color: var(--pierre);
 }
-.film .scene__pin {
-  background: var(--noir);
+.film.flip {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+.film.flip .film__cadre {
+  order: 2;
+}
+.film__cadre {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--lie);
+  box-shadow:
+    0 0 0 1px rgba(var(--or-rgb), 0.45),
+    0 40px 80px -40px rgba(0, 0, 0, 0.7);
+}
+/* Un filet d'or intérieur, comme un passe-partout */
+.film__cadre::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  z-index: 1;
+  border: 1px solid rgba(var(--pierre-rgb), 0.22);
+  pointer-events: none;
 }
 .film video {
   position: absolute;
@@ -822,64 +871,41 @@ html[dir='rtl'] .index a::before {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform-origin: 50% 60%;
-  transform: translate3d(0, calc(var(--leave, 0) * -7%), 0)
-    scale(calc(1.16 - var(--enter, 1) * 0.16 + var(--leave, 0) * 0.05));
-  will-change: transform;
+  transform: scale(1.04);
+  transition: transform 1.6s var(--ease);
 }
-.film .scene__pin::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      0deg,
-      rgba(var(--noir-rgb), 0.86) 0%,
-      rgba(var(--noir-rgb), 0.7) max(22%, 150px),
-      rgba(var(--noir-rgb), 0.4) max(38%, 260px),
-      rgba(var(--noir-rgb), 0) max(60%, 420px)
-    ),
-    linear-gradient(180deg, rgba(var(--noir-rgb), 0.5) 0, rgba(var(--noir-rgb), 0) 170px);
-}
-.film .cap {
-  position: absolute;
-  z-index: 2;
-  inset-inline-start: max(var(--cs), calc((100vw - var(--wrap)) / 2));
-  bottom: calc(64px + env(safe-area-inset-bottom, 0px));
-  width: min(max(36rem, 30vw), calc(100% - var(--cs) - var(--ce)));
-  text-shadow: 0 1px 16px rgba(var(--noir-rgb), 0.35);
+.film__cadre.in video {
+  transform: none;
 }
 .film .k {
-  color: var(--pierre);
+  color: rgba(var(--pierre-rgb), 0.78);
 }
 .film h3 {
   margin-top: 14px;
   color: var(--pierre);
-  font-size: clamp(34px, 3.9vw, max(60px, 3.1vw));
+  font-size: clamp(32px, 3.4vw, max(56px, 2.8vw));
 }
 .film h3 em {
   color: var(--pierre);
 }
 .film .ln {
-  margin-top: 12px;
-  max-width: 44ch;
-  font-size: max(16px, 0.74vw);
-  line-height: 1.6;
-  color: var(--pierre);
+  margin-top: 16px;
+  max-width: 40ch;
+  font-size: max(16px, 0.8vw);
+  line-height: 1.7;
+  color: rgba(var(--pierre-rgb), 0.9);
 }
-.film .link {
-  margin-top: 14px;
-  color: var(--pierre);
+.film .btn {
+  margin-top: 28px;
 }
 .film .coin {
   position: absolute;
   z-index: 2;
-  inset-inline-end: max(var(--ce), calc((100vw - var(--wrap)) / 2));
-  bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  inset-inline-end: 22px;
+  bottom: 20px;
   display: grid;
   justify-items: end;
-  gap: 18px;
+  gap: 12px;
   color: var(--pierre);
 }
 .film .rang {
@@ -1233,8 +1259,25 @@ html[dir='rtl'] .f input[dir='ltr'] {
 .done p {
   max-width: 34ch;
 }
-.done .btn {
+.done__suite {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
   margin-top: 14px;
+}
+/* WhatsApp : un point d'or devant le libellé, dans la charte de la maison. */
+.btn.wa::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--or);
+}
+.wa-alt {
+  flex-basis: 100%;
+  padding-inline: 20px;
+  text-align: center;
 }
 
 /* ───── Pied de page ───── */
@@ -1476,14 +1519,6 @@ html:not(.js) .rideau {
   .two {
     grid-template-columns: 1fr;
   }
-  .film .cap {
-    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
-  }
-  .film .coin {
-    bottom: auto;
-    top: calc(var(--navh) + 16px + env(safe-area-inset-top, 0px));
-    gap: 10px;
-  }
   .griffe {
     width: 56px;
   }
@@ -1491,7 +1526,7 @@ html:not(.js) .rideau {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .hero .pin {
-    padding-bottom: calc(max(11vh, 68px) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(max(13vh, 100px) + env(safe-area-inset-bottom, 0px));
   }
 }
 /* Écran couché (téléphone, petite tablette) : les quatre voitures sur une ligne, chacune tient dans l'écran. */
@@ -1538,9 +1573,6 @@ html:not(.js) .rideau {
   }
   .mark svg {
     height: 28px;
-  }
-  .hero {
-    height: 210vh;
   }
   .hero h1,
   .hero .suite {
@@ -1648,16 +1680,7 @@ html:not(.js) .rideau {
   html {
     scroll-behavior: auto;
   }
-  .hero {
-    height: 100vh;
-    height: 100svh;
-  }
-  /* Sans épinglage, la hauteur ne suit pas la barre du navigateur : la page ne bouge pas sous le doigt. */
-  .hero .pin {
-    height: 100vh;
-    height: 100svh;
-  }
-  .hero .hint,
+  .hero .defiler i,
   .rideau {
     display: none;
   }
@@ -3160,53 +3183,72 @@ html[dir='rtl'] .f__label {
   }
 }
 
-/* ───── Le récit : ouverture de chapitre ───── */
+/* ───── Le récit : chapitres ─────
+   Un chapitre est une bande de velours bordeaux (--lie) : une page de titre typographique (sans image : chaque film reste
+   la seule image de son passage, rien ne se montre deux fois), puis ses films.
+   Tout est dans le flux : la page défile d'un seul tenant, sur téléphone comme à la souris. */
+/* La couleur claire est posée sur l'ouverture et les films seulement : la flotte et les réalisations,
+   sur papier à l'intérieur d'un chapitre, gardent l'encre. */
 .chapitre {
-  text-align: center;
-  color: var(--pierre);
+  position: relative;
+  background: var(--lie);
 }
-.chapitre .scene__pin {
+.chapitre__tete {
+  position: relative;
+  color: var(--pierre);
   display: grid;
   place-items: center;
-  padding: calc(var(--navh) + env(safe-area-inset-top, 0px)) var(--gr) 0 var(--gl);
-  background-color: var(--noir);
-  background-position: center;
-  background-size: cover;
+  padding: clamp(110px, 13vw, 190px) var(--gr) clamp(40px, 5vw, 80px) var(--gl);
+  overflow: hidden;
+  text-align: center;
+  border-top: 1px solid rgba(var(--or-rgb), 0.28);
 }
-/* Un voile au centre, pour lire le titre sur l'image en mouvement */
-.chapitre .voile {
+/* Le numéro du chapitre, immense et filé d'or, derrière le titre : un repère, pas une image. */
+.chapitre__num {
   position: absolute;
-  inset: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -46%);
+  font-family: 'Bodoni Moda', 'Didot', Georgia, serif;
+  font-size: clamp(170px, 30vw, 460px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(var(--or-rgb), 0.55);
   pointer-events: none;
-  background: radial-gradient(
-    ellipse 75% 65% at 50% 52%,
-    rgba(var(--noir-rgb), 0.6) 0%,
-    rgba(var(--noir-rgb), 0.38) 60%,
-    rgba(var(--noir-rgb), 0.22) 100%
-  );
+  user-select: none;
+  white-space: nowrap;
 }
-.chapitre .k {
+.chapitre__tete .wrap {
+  position: relative;
+}
+.chapitre__films {
+  padding-bottom: clamp(40px, 6vw, 100px);
+}
+.film .griffe {
+  width: clamp(44px, 3.6vw, 64px);
+}
+.chapitre__tete .k {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   gap: 20px;
   color: rgba(var(--pierre-rgb), 0.86);
 }
-.chapitre h2 {
+.chapitre__tete h2 {
   color: var(--pierre);
-  text-shadow: 0 2px 40px rgba(var(--noir-rgb), 0.45);
 }
-.chapitre .lead {
+.chapitre__tete .lead {
   color: rgba(var(--pierre-rgb), 0.84);
 }
-.chapitre .k::before {
+.chapitre__tete .k::before {
   content: '';
   width: 1px;
   height: clamp(36px, 4vw, 56px);
   background: var(--or);
 }
 /* Un titre posé, pas une affiche : il laisse respirer l'image. */
-.chapitre h2 {
+.chapitre__tete h2 {
   margin: 22px auto 0;
   max-width: 12ch;
   font-size: clamp(42px, min(6.2vw, 13svh), max(104px, 5.4vw));
@@ -3214,7 +3256,7 @@ html[dir='rtl'] .f__label {
   line-height: 1.02;
   letter-spacing: -0.012em;
 }
-.chapitre .lead {
+.chapitre__tete .lead {
   margin: 22px auto 0;
   max-width: 34ch;
   font-size: clamp(16px, 1.15vw, max(19px, 0.95vw));
@@ -3224,29 +3266,18 @@ html[dir='rtl'] .f__label {
   line-height: 1.07;
   letter-spacing: -0.01em;
 }
-html[dir='rtl'] .chapitre h2,
+html[dir='rtl'] .chapitre__tete h2,
 html[dir='rtl'] .film h3 {
   line-height: 1.4;
   letter-spacing: 0;
 }
-/* Un film sur deux porte son texte de l'autre côté */
-.film.flip .cap {
-  inset-inline-start: auto;
-  inset-inline-end: max(var(--ce), calc((100vw - var(--wrap)) / 2));
-  text-align: end;
-}
-.film.flip .cap .ln {
-  margin-inline-start: auto;
-}
-.film.flip .coin {
-  inset-inline-end: auto;
-  inset-inline-start: max(var(--cs), calc((100vw - var(--wrap)) / 2));
-  justify-items: start;
-}
 
-/* ───── Épilogue : la porte se referme ───── */
-.epilogue {
-  height: 230vh;
+/* ───── Épilogue : la porte refermée ───── */
+.epilogue .pin {
+  justify-content: center;
+  min-height: 86vh;
+  min-height: 86svh;
+  padding-block: clamp(96px, 12vw, 160px);
 }
 .epilogue .copy {
   color: var(--pierre);
@@ -3256,6 +3287,13 @@ html[dir='rtl'] .film h3 {
 }
 .js .epilogue .split .c {
   transition-delay: calc(var(--i) * 55ms);
+}
+/* L'épilogue n'attend pas le rideau comme l'ouverture : son texte arrive dès qu'il entre dans l'écran. */
+.js .epilogue .rv {
+  transition-delay: 0.3s;
+}
+.js .epilogue .btn.rv {
+  transition-delay: 0.5s, 0.5s, 0s, 0s, 0s;
 }
 .pied__devise {
   margin-top: 26px;
@@ -3268,162 +3306,216 @@ html[dir='rtl'] .film h3 {
   color: var(--pierre);
 }
 
-@media (max-width: 1020px) {
-  .film.flip .cap {
-    inset-inline-start: var(--cs);
-    inset-inline-end: auto;
-    text-align: start;
+/* Tablette en hauteur et téléphone : le film au-dessus, le texte en dessous, toujours dans le même ordre. */
+@media (max-width: 900px) {
+  .film,
+  .film.flip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
   }
-  .film.flip .cap .ln {
-    margin-inline-start: 0;
+  .film.flip .film__cadre {
+    order: 0;
   }
-  .film.flip .coin {
-    inset-inline-start: auto;
-    inset-inline-end: var(--ce);
-    justify-items: end;
+  .film .btn {
+    margin-top: 22px;
   }
 }
 @media (max-width: 760px) {
-  .chapitre h2 {
-    font-size: clamp(38px, min(11vw, 14svh), 56px);
+  .chapitre__tete h2 {
+    font-size: clamp(36px, 10.5vw, 52px);
   }
-  .epilogue {
-    height: 200vh;
+  .chapitre__num {
+    font-size: clamp(150px, 46vw, 220px);
+  }
+  /* Un cadre plus haut que large : le film occupe l'écran du téléphone sans le déborder. */
+  .film__cadre {
+    aspect-ratio: 4 / 5;
+    max-height: 70svh;
+    width: 100%;
+  }
+  .film__cadre::after {
+    inset: 8px;
+  }
+  .film .btn {
+    width: 100%;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .epilogue {
-    height: 100vh;
-    height: 100svh;
-  }
-}
-/* Écran bas (téléphone couché, fenêtre réduite) : les scènes se resserrent pour tenir entre la barre et le bas. */
+/* Écran bas (téléphone couché, fenêtre réduite) : ouvertures plus courtes, cadres plus larges que hauts. */
 @media (max-height: 520px) {
-  .chapitre .k {
-    gap: 12px;
-  }
-  .chapitre .k::before {
-    height: 22px;
-  }
-  .chapitre h2 {
+  .chapitre__tete h2 {
     margin-top: 12px;
     max-width: 18ch;
   }
-  .chapitre .lead {
-    margin-top: 12px;
-    max-width: 54ch;
-    font-size: 16px;
-    line-height: 1.55;
-  }
-  .film .cap {
-    bottom: calc(28px + env(safe-area-inset-bottom, 0px));
-  }
-  .film h3 {
-    margin-top: 8px;
-    font-size: clamp(26px, 9svh, 44px);
-  }
-  .film .ln {
-    margin-top: 8px;
-    font-size: 15px;
-    line-height: 1.5;
-  }
-  .film .link {
-    margin-top: 4px;
-  }
-  .film .coin {
-    gap: 8px;
-  }
-  .griffe {
-    width: 48px;
+  .film__cadre {
+    aspect-ratio: 16 / 9;
+    max-height: none;
   }
 }
-/* … et, tant que le bouton flottant existe, le texte des films s'arrête avant lui. */
-@media (max-height: 520px) and (max-width: 1020px) {
-  .film .cap {
-    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-    width: min(36rem, calc(100% - var(--cs) - var(--ce) - 216px));
+
+/* ───── Trois compositions, pour que deux films voisins ne se ressemblent pas ───── */
+
+/* Arche : le film dans la forme du logo, plus étroit, le texte à côté. */
+.film--arche {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  max-width: calc(1180px + var(--cl) + var(--cr));
+}
+.film--arche.flip {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+}
+.film--arche .film__cadre {
+  aspect-ratio: 3 / 4;
+  width: min(100%, 460px);
+  justify-self: center;
+  border-radius: 999px 999px 2px 2px;
+}
+.film--arche .film__cadre::after {
+  border-radius: 999px 999px 0 0;
+}
+.film--arche .coin {
+  inset-inline-end: 50%;
+  transform: translateX(50%);
+  justify-items: center;
+}
+html[dir='rtl'] .film--arche .coin {
+  transform: translateX(-50%);
+}
+
+/* Large : d'un bord à l'autre, le texte posé sur l'image, comme une affiche de cinéma. */
+.film--large {
+  display: block;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  margin-block: clamp(44px, 6vw, 96px);
+}
+.film--large .film__cadre {
+  aspect-ratio: 21 / 9;
+  min-height: 460px;
+  max-height: 86vh;
+  max-height: 86svh;
+  width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+.film--large .film__cadre::after {
+  inset: 14px;
+}
+/* Un voile en bas, pour lire le texte sur le film */
+.film--large .film__cadre::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    rgba(var(--lie-rgb), 0.88) 0%,
+    rgba(var(--lie-rgb), 0.55) 34%,
+    rgba(var(--lie-rgb), 0) 66%
+  );
+}
+.film--large .film__texte {
+  position: absolute;
+  z-index: 3;
+  inset-inline-start: max(var(--cs), calc((100vw - var(--wrap)) / 2));
+  bottom: clamp(32px, 5vw, 80px);
+  width: min(38rem, calc(100% - var(--cs) - var(--ce)));
+  text-shadow: 0 1px 16px rgba(var(--noir-rgb), 0.4);
+}
+.film--large .coin {
+  bottom: auto;
+  top: 28px;
+  inset-inline-end: max(var(--ce), calc((100vw - var(--wrap)) / 2));
+}
+
+/* Ouverture de chapitre posée de côté : le titre en bas, au début de la ligne. */
+.chapitre__tete.cote {
+  place-items: end start;
+  text-align: start;
+}
+.chapitre__tete.cote .wrap {
+  width: 100%;
+}
+.chapitre__tete.cote .k {
+  align-items: flex-start;
+}
+.chapitre__tete.cote h2,
+.chapitre__tete.cote .lead {
+  margin-inline: 0;
+}
+/* Le numéro passe alors de l'autre côté, en fin de ligne. */
+.chapitre__tete.cote .chapitre__num {
+  left: auto;
+  inset-inline-end: max(var(--ce), calc((100vw - var(--wrap)) / 2));
+  transform: translateY(-46%);
+}
+
+@media (max-width: 900px) {
+  .film--arche,
+  .film--arche.flip {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .film .coin {
-    top: calc(var(--navh) + 8px + env(safe-area-inset-top, 0px));
+  .film--arche .film__cadre {
+    width: min(82%, 380px);
+    aspect-ratio: 3 / 4;
+    max-height: none;
   }
-  .chapitre .scene__pin {
-    padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+  .film--arche .film__texte {
+    text-align: center;
+  }
+  .film--arche .ln {
+    margin-inline: auto;
+  }
+  .film--arche .chapitre__tete .k,
+  .film--arche .k {
+    justify-content: center;
+  }
+}
+@media (max-width: 760px) {
+  /* Sur téléphone, le film large occupe presque tout l'écran, le texte posé dessus. */
+  .film--large .film__cadre {
+    aspect-ratio: 4 / 5;
+    min-height: 0;
+    max-height: 88svh;
+  }
+  .film--large .film__cadre::after {
+    inset: 8px;
+  }
+  /* Le texte monte plus haut sur un écran étroit : le voile aussi. */
+  .film--large .film__cadre::before {
+    background: linear-gradient(
+      0deg,
+      rgba(var(--lie-rgb), 0.92) 0%,
+      rgba(var(--lie-rgb), 0.72) 42%,
+      rgba(var(--lie-rgb), 0) 78%
+    );
+  }
+  .film--large .film__texte {
+    inset-inline: var(--gl) var(--gr);
+    width: auto;
+    bottom: 26px;
+  }
+  .film--large .coin {
+    top: 18px;
+    inset-inline-end: var(--ce);
+  }
+}
+@media (max-height: 520px) {
+  .film--large .film__cadre {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    max-height: none;
   }
 }
 
 /* Jamais un mot seul sur la dernière ligne des phrases courtes */
 .hero .suite,
-.chapitre .lead,
+.chapitre__tete .lead,
 .film .ln {
   text-wrap: balance;
 }
 .hero .suite {
   max-width: 34ch;
-}
-
-/* ───── Scènes : le défilement mis en scène ─────
-   Une scène fait deux écrans de haut et chevauche la suivante d'un écran : son contenu reste épinglé
-   pendant que la scène suivante glisse par-dessus. Les variables --enter, --leave, --drift et --page
-   sont écrites par src/scenes.ts ; sans script, leurs valeurs par défaut donnent la page au repos. */
-.scene {
-  position: relative;
-  height: 200vh;
-  height: 200svh;
-  margin-bottom: -100vh;
-  margin-bottom: -100svh;
-}
-.scene__pin {
-  position: sticky;
-  top: 0;
-  /* La scène garde sa longueur (svh, stable) ; son cadre épinglé suit la hauteur réelle de l'écran (dvh),
-     barre du navigateur mobile repliée ou non : jamais de bande vide sous un film. */
-  height: 100vh;
-  height: 100svh;
-  height: 100dvh;
-  overflow: hidden;
-}
-/* Hors de l'écran, ou recouverte par la scène suivante : rien à peindre, rien à animer (src/scenes.ts).
-   Opacité nulle plutôt que « visibility » : ses liens restent dans l'ordre de tabulation. */
-.js .scene.loin > .scene__pin {
-  opacity: 0;
-}
-.scene.loin .grain {
-  animation: none;
-}
-/* La scène qui part recule et s'assombrit */
-.scene__pin::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  background: var(--noir);
-  opacity: calc(var(--leave, 0) * 0.55);
-  pointer-events: none;
-}
-/* Après la dernière scène d'une série, la section suivante porte une ombre douce */
-.scene + :not(.scene) {
-  box-shadow: 0 -30px 70px -36px rgba(var(--noir-rgb), 0.4);
-}
-/* Le texte d'une scène qui s'en va disparaît avant que la suivante ne se montre :
-   jamais deux textes l'un sur l'autre. */
-.film .cap {
-  transform: translate3d(0, calc(var(--leave, 0) * -40px), 0);
-  opacity: max(0, calc(1 - var(--leave, 0) * 5));
-}
-.film .coin {
-  opacity: max(0, calc(1 - var(--leave, 0) * 5));
-}
-/* Le titre d'un chapitre arrive quand le plan de caméra s'arrête, se lit sur l'image immobile,
-   puis s'efface avant que le film suivant ne prenne le relais. */
-.chapitre .wrap {
-  transform: translate3d(0, calc((1 - var(--enter, 1)) * 36px - var(--leave, 0) * 30px), 0);
-  opacity: min(
-    max(0, min(1, calc((var(--enter, 1) - 0.8) * 6))),
-    max(0, min(1, calc(1 - (var(--leave, 0) - 0.2) * 6)))
-  );
-}
-.chapitre .scene__pin::before {
-  opacity: calc(var(--leave, 0) * 0.22);
 }
 
 /* Dérive : l'image glisse un peu moins vite que son cadre */
@@ -3455,22 +3547,13 @@ html[dir='rtl'] .nav::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene {
-    height: auto;
-    margin-bottom: 0;
-  }
-  .scene__pin {
-    position: relative;
-    height: 100vh;
-    height: 100svh;
-  }
-  .scene__pin::before,
   .nav::after {
     display: none;
   }
   .film video,
   .fleet img,
   .arche video,
+  .chapitre__fond,
   .maison__sceau {
     transform: none;
   }
@@ -3488,49 +3571,10 @@ html[dir='rtl'] .nav::after {
   }
 }
 
-/* ───── Passages : d'un film à l'autre, sans coupe ─────
-   Une scène qui en suit une autre ne monte pas : elle apparaît sur place, par-dessus la précédente,
-   pendant que son passage (src/passages.ts), un plan de caméra joué au défilement, l'y amène.
-   Le passage commence sur la dernière image de la scène précédente : le relais est un fondu très bref.
-   Un film qui suit une ouverture de chapitre attend que le titre soit parti, puis se fond sur la dernière
-   image du passage, qui est déjà la sienne. */
-.scene + .scene .scene__pin {
-  transform: translate3d(0, calc((1 - var(--enter, 1)) * -100%), 0);
-  opacity: var(--e, 1);
-}
-.js .scene + .scene:not(.ouvert) .scene__pin {
-  pointer-events: none;
-}
-.scene + .chapitre .scene__pin,
-.scene + .film[data-passage] .scene__pin {
-  opacity: max(0, min(1, calc((var(--enter, 1) - 0.06) * 7)));
-}
-/* Un film qui prend le relais d'un passage arrive à son cadrage exact, sans zoom d'entrée :
-   sa première image se pose alors pile sur la dernière du passage. */
-.chapitre + .film video,
-.film[data-passage] video {
-  transform: translate3d(0, calc(var(--leave, 0) * -7%), 0) scale(calc(1 + var(--leave, 0) * 0.05));
-}
-.chapitre + .film .scene__pin {
-  opacity: max(0, min(1, calc((var(--enter, 1) - 0.38) * 4)));
-}
-.passage {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-/* Dans un film, le passage s'efface à l'arrivée : la vidéo, dessous, prend le relais. */
-.film .passage {
-  opacity: calc(1 - max(0, (var(--enter, 1) - 0.9) * 10));
-}
-
 /* Grain de film, léger, sur toutes les images animées */
 .grain {
   position: absolute;
-  /* Juste assez de marge pour son tremblé (8 % au plus) : un calque de 1,5 écran au lieu de 4. */
-  inset: -12%;
+  inset: -50%;
   z-index: 1;
   pointer-events: none;
   background: url(/img/grain.png);
@@ -3558,34 +3602,30 @@ html[dir='rtl'] .nav::after {
   }
 }
 
-/* Le texte d'une scène attend que la porte soit ouverte, puis se dévoile mot à mot. */
-.js .scene:not(.ouvert) .rv.in {
-  opacity: 0;
-  transform: translateY(24px);
+/* Le texte d'un film ou d'un chapitre arrive en cascade : surtitre, titre, phrase, bouton. */
+.film__texte .ln.rv,
+.chapitre__tete .lead.rv {
+  transition-delay: 0.3s;
 }
-.js .scene:not(.ouvert) .split.rv.in {
-  opacity: 1;
-  transform: none;
-}
-.js .scene:not(.ouvert) .split.in .c {
-  transform: translateY(112%);
-}
-.scene .ln.rv,
-.scene .lead.rv {
-  transition-delay: 0.35s;
-}
-.scene .note.rv,
-.scene .link.rv {
-  transition-delay: 0.5s;
+.film__texte .note.rv,
+.film__texte .btn.rv {
+  transition:
+    opacity 1.1s var(--ease) 0.45s,
+    transform 1.1s var(--ease) 0.45s,
+    background-color 0.45s var(--ease),
+    color 0.45s var(--ease),
+    border-color 0.45s var(--ease);
 }
 
-/* Ouverture de chapitre */
-.chapitre .wrap {
-  position: relative;
-}
-.chapitre .k::before {
+/* Ouverture de chapitre : le filet d'or descend quand le numéro apparaît */
+.chapitre__tete .k::before {
   transform-origin: top;
-  transform: scaleY(calc(min(1, var(--enter, 1) * 1.4)));
+  transform: scaleY(0);
+  transition: transform 1.2s var(--ease);
+}
+.chapitre__tete .k.in::before,
+html:not(.js) .chapitre__tete .k::before {
+  transform: none;
 }
 
 /* ───── Le fil du récit (grand écran) ───── */
@@ -3744,25 +3784,6 @@ html[dir='rtl'] .fil span {
   transform: none;
 }
 
-/* Invitation à défiler, à côté du fil qui descend */
-.hero .defiler {
-  position: absolute;
-  z-index: 2;
-  left: calc(50% + 14px);
-  bottom: calc(26px + env(safe-area-inset-bottom, 0px));
-  margin: 0;
-  font-size: 11px;
-  letter-spacing: var(--track-k);
-  text-transform: uppercase;
-  color: rgba(var(--pierre-rgb), 0.8);
-  opacity: calc(1 - var(--open, 0) * 4);
-}
-html[dir='rtl'] .hero .defiler {
-  left: auto;
-  right: calc(50% + 14px);
-  font-size: 12px;
-}
-
 @media (max-width: 1020px) {
   .fil {
     display: none;
@@ -3774,14 +3795,573 @@ html[dir='rtl'] .hero .defiler {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .scene .scene__pin {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .passage {
-    display: none;
-  }
   .grain {
     animation: none;
+  }
+}
+
+/* ───── Vitrine des sites : des fenêtres en relief ─────
+   Chaque site est une fenêtre de navigateur inclinée dans l'espace, deux fenêtres fantômes derrière elle.
+   En défilant, elle se redresse et la page du site défile à l'intérieur. Ce mouvement est lié au défilement
+   du navigateur (animation-timeline : view()) : rien n'est épinglé, rien ne retient le doigt, et le calcul
+   se fait hors du fil principal. Sans cette prise en charge, la fenêtre se redresse à son arrivée dans l'écran.
+   À la souris, --px et --py (de −0,5 à 0,5, src/components/Realisations.tsx) l'inclinent vers le pointeur. */
+.vitrine {
+  display: grid;
+  gap: clamp(80px, 11vw, 170px);
+  margin-top: clamp(48px, 7vw, 110px);
+  list-style: none;
+}
+.vitrine__site {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(32px, 5vw, 96px);
+  align-items: center;
+  --ry0: -18deg;
+  --sens: 1;
+}
+.vitrine__site.flip {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  --ry0: 18deg;
+  --sens: -1;
+}
+.vitrine__site.flip .vitrine__scene {
+  order: 2;
+}
+.vitrine__scene {
+  perspective: 1800px;
+  perspective-origin: 50% 35%;
+}
+/* La scène apparaît en fondu ; le relief, lui, est porté par le plan. */
+.js .vitrine__scene.rv {
+  transform: none;
+}
+.vitrine__plan {
+  transform-style: preserve-3d;
+  transform: rotateX(20deg) rotateY(var(--ry0)) translateZ(-110px) scale(0.9);
+  transition: transform 1.8s var(--ease);
+}
+.vitrine__scene.in .vitrine__plan,
+html:not(.js) .vitrine__plan {
+  transform: rotateX(5deg) rotateY(calc(var(--ry0) * 0.3));
+}
+.vitrine__ecran {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--py, 0) * -7deg)) rotateY(calc(var(--px, 0) * 9deg));
+  transition: transform 0.7s var(--ease);
+}
+.vitrine__fenetre {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--pierre);
+  cursor: pointer;
+  transform: translateZ(40px);
+  box-shadow:
+    0 0 0 1px rgba(var(--or-rgb), 0.5),
+    0 70px 120px -50px rgba(var(--noir-rgb), 0.7),
+    0 30px 60px -34px rgba(var(--bx-rgb), 0.45);
+}
+/* Un reflet qui glisse avec l'inclinaison */
+.vitrine__fenetre::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 38%);
+  transform: translateX(calc(var(--px, 0) * 30%));
+  transition: transform 0.7s var(--ease);
+}
+.vitrine__page {
+  position: absolute;
+  inset: 34px 0 0;
+  overflow: hidden;
+  background: var(--papier);
+}
+.vitrine__page img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+/* Les fenêtres fantômes : d'autres pages derrière, qui donnent la profondeur */
+.vitrine__fantome {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(var(--or-rgb), 0.45);
+  background: rgba(var(--pierre-rgb), 0.55);
+  pointer-events: none;
+}
+.vitrine__fantome:nth-child(1) {
+  transform: translate3d(calc(var(--sens) * 5%), 6%, -50px);
+  opacity: 0.7;
+}
+.vitrine__fantome:nth-child(2) {
+  transform: translate3d(calc(var(--sens) * 10%), 12%, -130px);
+  opacity: 0.4;
+}
+.vitrine__texte .k {
+  color: var(--bx);
+}
+.vitrine__texte h3 {
+  margin-top: 16px;
+  font-size: clamp(36px, 3.8vw, max(60px, 3vw));
+  line-height: 1.05;
+}
+.vitrine__texte .ln {
+  margin-top: 16px;
+  max-width: 38ch;
+  line-height: 1.7;
+}
+.vitrine__roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+  list-style: none;
+}
+.vitrine__roles li {
+  padding: 5px 14px;
+  border: 1px solid var(--filet);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--gris);
+}
+.vitrine__texte .btn {
+  margin-top: 28px;
+}
+
+/* Le relief suit le défilement, là où le navigateur sait le faire sans script. */
+@supports (animation-timeline: view()) {
+  .js .vitrine__plan {
+    transition: none;
+    animation: vitrine-plan linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 55%;
+  }
+  .vitrine__page img {
+    animation: vitrine-defile linear both;
+    animation-timeline: --fenetre;
+    animation-range: cover 15% cover 85%;
+  }
+}
+@keyframes vitrine-plan {
+  from {
+    transform: rotateX(24deg) rotateY(var(--ry0)) translateZ(-140px) scale(0.86);
+  }
+  to {
+    transform: rotateX(4deg) rotateY(calc(var(--ry0) * 0.28)) translateZ(0) scale(1);
+  }
+}
+@keyframes vitrine-defile {
+  from {
+    object-position: 50% 0%;
+  }
+  to {
+    object-position: 50% 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .vitrine__site,
+  .vitrine__site.flip {
+    grid-template-columns: minmax(0, 1fr);
+    --ry0: -10deg;
+  }
+  .vitrine__site.flip {
+    --ry0: 10deg;
+  }
+  .vitrine__site.flip .vitrine__scene {
+    order: 0;
+  }
+  .vitrine__scene {
+    perspective: 1100px;
+  }
+  .vitrine__fenetre {
+    border-radius: 8px;
+  }
+  .vitrine__texte .btn {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vitrine__plan,
+  .js .vitrine__plan,
+  .vitrine__ecran,
+  .vitrine__page img {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ───── Le récit en mouvement ─────
+   Les mouvements sont menés par src/story.ts (GSAP + ScrollTrigger), au rythme du défilement du navigateur :
+   rien n'est épinglé, aucun défilement adouci, le doigt garde la main. Ici, seulement les formes et les couleurs. */
+
+/* Le bordeaux est réservé à l'ouverture du chapitre ; les films se posent sur le papier, plus grands.
+   Chaque ouverture est un peu plus chaude que la précédente : la nuit de l'arrivée cède au velours.
+   --ton va de 0 (chapitre I) à 1 (chapitre VII), posé par src/components/Sections.tsx. */
+.chapitre {
+  background: var(--papier);
+}
+.chapitre__tete {
+  background: var(--lie);
+  background: color-mix(in srgb, var(--bx) calc(var(--ton, 0) * 80%), var(--lie));
+}
+
+/* Films sur papier : plus grands, l'encre pour le texte, le bordeaux pour les liens. */
+.film {
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: clamp(24px, 3.6vw, 64px);
+  max-width: calc(var(--wrap) + 240px);
+  padding-inline: clamp(12px, 2.4vw, 40px);
+  color: var(--encre);
+}
+.film.flip {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+}
+.film__cadre {
+  aspect-ratio: 16 / 9;
+}
+.film--arche {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  max-width: calc(1260px + var(--cl) + var(--cr));
+}
+.film--arche.flip {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+}
+.film--arche .film__cadre {
+  width: min(100%, 580px);
+}
+.film:not(.film--large) .k {
+  color: var(--bx);
+}
+.film:not(.film--large) h3,
+.film:not(.film--large) h3 em {
+  color: var(--noir);
+}
+.film:not(.film--large) .ln {
+  color: var(--encre);
+}
+.film:not(.film--large) .note {
+  color: var(--gris);
+}
+.film:not(.film--large) .btn.onbx {
+  border-color: var(--bx);
+  color: var(--bx);
+}
+.film:not(.film--large) .btn.onbx:hover {
+  background: var(--bx);
+  color: var(--pierre);
+}
+.film--large {
+  color: var(--pierre);
+}
+.chapitre__films {
+  padding-top: clamp(12px, 2vw, 28px);
+}
+/* Téléphone : le film d'un bord à l'autre, sans marge de couleur autour. */
+@media (max-width: 760px) {
+  .film {
+    padding-inline: 0;
+  }
+  .film:not(.film--large) .film__texte {
+    padding-inline: var(--gl) var(--gr);
+  }
+  .film__cadre,
+  .film--arche .film__cadre {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 78svh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .film--arche .film__cadre {
+    width: calc(100% - var(--gl) - var(--gr));
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px 2px 2px;
+  }
+}
+
+/* Ouverture de chapitre : une ligne, sobre. Un filet d'or, le chiffre en italique, le titre, une phrase. */
+.chapitre__tete {
+  display: block;
+  padding: clamp(76px, 8vw, 124px) var(--cr) clamp(34px, 4vw, 60px) var(--cl);
+  text-align: start;
+  border-top: 0;
+  overflow: visible;
+}
+.chapitre__regle {
+  display: block;
+  height: 1px;
+  max-width: var(--wrap);
+  margin: 0 auto clamp(26px, 3vw, 44px);
+  background: linear-gradient(90deg, var(--or), rgba(var(--or-rgb), 0.12));
+  transform-origin: left;
+}
+html[dir='rtl'] .chapitre__regle {
+  background: linear-gradient(270deg, var(--or), rgba(var(--or-rgb), 0.12));
+  transform-origin: right;
+}
+.chapitre__grille {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(18px, 3vw, 56px);
+  align-items: end;
+  max-width: var(--wrap);
+  margin: 0 auto;
+}
+.chapitre__num {
+  position: static;
+  transform: none;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(58px, 6.4vw, 112px);
+  line-height: 0.82;
+  letter-spacing: 0;
+  color: var(--or);
+  -webkit-text-stroke: 0;
+  white-space: nowrap;
+  user-select: none;
+}
+.chapitre__tete .k {
+  display: block;
+  margin-bottom: 14px;
+  color: rgba(var(--pierre-rgb), 0.66);
+}
+.chapitre__tete .k::before {
+  display: none;
+}
+.chapitre__tete h2 {
+  margin: 0;
+  max-width: none;
+  font-size: clamp(34px, 3.7vw, max(62px, 3.1vw));
+  line-height: 1.04;
+}
+.chapitre__tete .lead {
+  margin: 0;
+  max-width: 40ch;
+  font-size: clamp(15.5px, 1.05vw, max(18px, 0.86vw));
+  line-height: 1.7;
+  color: rgba(var(--pierre-rgb), 0.78);
+}
+@media (max-width: 900px) {
+  .chapitre__grille {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .chapitre__tete .lead {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 760px) {
+  .chapitre__tete {
+    padding: 60px var(--gr) 22px var(--gl);
+  }
+  .chapitre__num {
+    font-size: 54px;
+  }
+  .chapitre__tete h2 {
+    font-size: clamp(30px, 8.4vw, 40px);
+  }
+}
+
+/* Les films : leur mouvement est mené au défilement ; aucune transition CSS ne doit le retarder. */
+.js .film__cadre video {
+  transition: none;
+}
+
+/* Les vantaux du premier film de chaque chapitre : la porte cochère, en bordeaux et filets d'or */
+.vantaux {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.vantail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+}
+.vantail.g {
+  left: 0;
+  background: linear-gradient(90deg, var(--lie) 0%, var(--bx) 100%);
+  box-shadow: inset -1px 0 0 rgba(var(--or-rgb), 0.75);
+}
+.vantail.d {
+  right: 0;
+  background: linear-gradient(270deg, var(--lie) 0%, var(--bx) 100%);
+  box-shadow: inset 1px 0 0 rgba(var(--or-rgb), 0.75);
+}
+.vantail::before,
+.vantail::after {
+  content: '';
+  position: absolute;
+  inset-inline: 16%;
+  border: 1px solid rgba(var(--or-rgb), 0.32);
+}
+.vantail::before {
+  top: 10%;
+  height: 46%;
+}
+.vantail::after {
+  top: 62%;
+  bottom: 10%;
+}
+.vantaux__sceau {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(64px, 7vw, 108px);
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+/* Sans script : la porte est ouverte. */
+html:not(.js) .vantaux {
+  display: none;
+}
+
+/* La page d'un site défile dans sa fenêtre (vitrine) : frise nommée, voir « Vitrine des sites ». */
+@supports (animation-timeline: view()) {
+  .vitrine__fenetre {
+    view-timeline: --fenetre block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vantaux {
+    display: none;
+  }
+}
+
+/* ───── La maison : le manifeste, puis l'arche qui s'ouvre sur Paris ─────
+   Les mots du manifeste s'allument au défilement ; l'arche s'élargit jusqu'à l'écran (src/story.ts). */
+.maison {
+  position: relative;
+  background: var(--papier);
+  padding: clamp(96px, 12vw, 190px) 0 clamp(80px, 10vw, 150px);
+}
+.maison__recit {
+  max-width: min(1120px, calc(100% - var(--cl) - var(--cr)));
+  margin: 0 auto;
+  text-align: center;
+}
+.maison__titre {
+  max-width: 17ch;
+  margin: 0 auto;
+  font-size: clamp(38px, 5.4vw, max(88px, 4.4vw));
+  line-height: 1.03;
+  letter-spacing: -0.015em;
+}
+html[dir='rtl'] .maison__titre {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.maison__texte {
+  max-width: 32ch;
+  margin: clamp(28px, 3.4vw, 52px) auto 0;
+  font-family: var(--display);
+  font-size: clamp(22px, 2.3vw, max(38px, 1.9vw));
+  line-height: 1.42;
+  color: var(--noir);
+}
+.maison__ecran {
+  position: relative;
+  margin-top: clamp(64px, 8vw, 128px);
+}
+.maison__fenetre {
+  position: relative;
+  height: min(86svh, 58vw);
+  min-height: 440px;
+  overflow: hidden;
+  background: var(--lie);
+}
+.maison__fenetre video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.maison__ecran .maison__sceau {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 0;
+  width: clamp(84px, 8vw, 130px);
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+.maison__ecran figcaption {
+  max-width: var(--wrap);
+  margin: 18px auto 0;
+  padding: 0 var(--cr) 0 var(--cl);
+  font-size: 13.5px;
+  color: var(--gris);
+  text-align: center;
+}
+.maison .promises {
+  margin-top: clamp(56px, 7vw, 110px);
+  padding: 0 var(--cr) 0 var(--cl);
+}
+@media (max-width: 760px) {
+  .maison__fenetre {
+    height: 74svh;
+    min-height: 0;
+  }
+  .maison__texte {
+    max-width: none;
+  }
+}
+
+/* ───── La demande : le dernier chapitre, sur le bordeaux de la porte ─────
+   Le site s'ouvre et se referme sur la même couleur. Le formulaire est une carte de papier, bien lisible ;
+   WhatsApp est un vrai bouton. Le billet décoratif reste sur grand écran. */
+.sec.demande {
+  background: var(--lie);
+  color: var(--pierre);
+}
+.demande__cote > .k {
+  color: rgba(var(--pierre-rgb), 0.7);
+}
+.demande__cote h2,
+.demande__cote h2 em {
+  color: var(--pierre);
+}
+.demande__cote .lead {
+  color: rgba(var(--pierre-rgb), 0.84);
+}
+.demande .card {
+  background: var(--papier);
+  color: var(--encre);
+  box-shadow:
+    0 0 0 1px rgba(var(--or-rgb), 0.4),
+    0 60px 110px -60px rgba(0, 0, 0, 0.65);
+}
+.demande .contact {
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: clamp(26px, 3vw, 40px);
+}
+.demande .contact .link {
+  color: var(--pierre);
+}
+.demande .contact .btn.wa {
+  min-height: 50px;
+}
+@media (max-width: 1020px) {
+  .demande__billet {
+    display: none;
   }
 }

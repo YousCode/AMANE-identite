@@ -19,6 +19,8 @@ must(path.join(ovh, 'api', 'lead.php'), 'le formulaire PHP');
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(dist, out, { recursive: true });
+// Les passages (plans de caméra joués au défilement) ne sont plus utilisés par le site : 26 Mo en moins à envoyer.
+fs.rmSync(path.join(out, 'passages'), { recursive: true, force: true });
 fs.copyFileSync(path.join(ovh, '.htaccess'), path.join(out, '.htaccess'));
 // Version de PHP du dossier (multisite OVH) : 8.3, sans passer par l'espace client.
 fs.copyFileSync(path.join(ovh, '.ovhconfig'), path.join(out, '.ovhconfig'));

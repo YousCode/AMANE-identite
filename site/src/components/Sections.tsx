@@ -1,6 +1,5 @@
-import { useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
-import type { ReactNode } from 'react';
-import { CHAPTERS, FLEET, SERVICES, SLOGAN, numerals, type Dict, type Lang } from '../i18n';
+import type { CSSProperties, ReactNode } from 'react';
+import { CHAPTERS, FLEET, SLOGAN, numerals, type Dict, type Lang } from '../i18n';
 import { Logotype, Sceau } from '../brand';
 import { asset } from '../config';
 import { Rich, Title } from '../ui';
@@ -8,7 +7,12 @@ import { Loop } from './Loop';
 
 type Props = { d: Dict; lang: Lang };
 
-/** Deuxième écran : qui est Amane. Le film des arcades de Rivoli tient dans l'arche du logo, scellé par le cachet. */
+/**
+ * Deuxième temps de l'histoire, juste après la porte : la maison se présente.
+ * Un manifeste en grand, dont les mots s'allument au fil du défilement, comme une voix qui raconte ;
+ * puis l'arche du logo, où passent les arcades de Rivoli, s'élargit jusqu'à occuper l'écran :
+ * on entre dans Paris, et le premier chapitre commence. Le mouvement est mené par src/story.ts.
+ */
 export function Maison({ d, lang }: Props) {
   const num = numerals(lang);
   const promises: [string, string][] = [
@@ -17,27 +21,26 @@ export function Maison({ d, lang }: Props) {
     [d.p3t, d.p3],
   ];
   return (
-    <section className="sec maison" id="maison" data-tone="page" aria-labelledby="mt">
-      <div className="wrap">
-        <div className="maison__haut">
-          <div>
-            <p className="k eb rv">{d.mk}</p>
-            <Title id="mt" html={d.mt} />
-            <p className="lead rv">{d.mp}</p>
-            <a className="link rv" href="#services">
-              {d.cta2}
-            </a>
-          </div>
-          <figure className="maison__vue rv">
-            <div className="maison__cadre" data-drift>
-              <div className="arche">
-                <Loop name="rivoli" />
-              </div>
-              <Sceau className="maison__sceau" />
-            </div>
-            <figcaption>{d.bp}</figcaption>
-          </figure>
+    <section className="maison" id="maison" data-tone="page" aria-labelledby="mt">
+      <div className="maison__recit">
+        <p className="k eb rv">{d.mk}</p>
+        <Title id="mt" html={d.mt} className="maison__titre" />
+        <p className="maison__texte">
+          {d.mp.split(/\s+/).map((mot, i) => (
+            <span className="mm" key={i}>
+              {mot}{' '}
+            </span>
+          ))}
+        </p>
+      </div>
+      <figure className="maison__ecran">
+        <div className="maison__fenetre">
+          <Loop name="rivoli" />
         </div>
+        <Sceau className="maison__sceau" />
+        <figcaption>{d.bp}</figcaption>
+      </figure>
+      <div className="wrap">
         <div className="promises">
           {promises.map(([t, p], i) => (
             <div className="rv" key={i}>
@@ -53,85 +56,40 @@ export function Maison({ d, lang }: Props) {
 }
 
 /**
- * Le sommaire : les chapitres, et sous chaque titre les services qu'il raconte.
- * À la souris, l'image du chapitre survolé apparaît dans une arche qui suit le pointeur.
+ * Un chapitre : une ouverture sobre sur une ligne (un filet d'or, le chiffre en italique, le titre, une phrase),
+ * puis ses films. Chaque chapitre est un peu plus chaud que le précédent (--ton) : la nuit de l'arrivée cède
+ * au velours. Le mouvement d'entrée change d'un chapitre à l'autre (src/story.ts, data-entree).
  */
-export function ServicesIndex({ d, lang }: Props) {
-  const num = numerals(lang);
-  const name = (id: string) => d[SERVICES.find((s) => s.id === id)!.key][0];
-  const film = (id: string) => SERVICES.find((s) => s.id === id)!.film;
-  const [shown, setShown] = useState(-1);
-  const list = useRef<HTMLDivElement>(null);
-  const preview = useRef<HTMLDivElement>(null);
-  const move = (e: ReactMouseEvent) => {
-    const box = list.current?.getBoundingClientRect();
-    if (!box || !preview.current) return;
-    preview.current.style.transform = `translate3d(${e.clientX - box.left}px, ${e.clientY - box.top}px, 0)`;
-  };
-  return (
-    <section className="sec tight" id="services" data-tone="page" aria-labelledby="st">
-      <div className="wrap">
-        <div className="center">
-          <p className="k eb rv">{d.sk}</p>
-          <Title id="st" html={d.st} />
-          <p className="lead rv">{d.sn}</p>
-        </div>
-        <div className="index__cadre" ref={list} onMouseMove={move} onMouseLeave={() => setShown(-1)}>
-          <ol className="index">
-            {CHAPTERS.map((c, i) => (
-              <li className="rv" key={c.id} onMouseEnter={() => setShown(i)}>
-                <a href={`#chapitre-${c.id}`}>
-                  <b aria-hidden="true">{num[i]}</b>
-                  <strong>{d.chapters[i][0]}</strong>
-                  <span>{c.services.map(name).join(' · ')}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-          <div className={`apercu${shown >= 0 ? ' on' : ''}`} ref={preview} aria-hidden="true">
-            <div className="apercu__arche">
-              {CHAPTERS.map((c, i) => (
-                <img
-                  key={c.id}
-                  className={i === shown ? 'on' : undefined}
-                  src={asset(`img/${film(c.services[0])}-poster.jpg`)}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/** L'ouverture d'un chapitre : son numéro, son titre, une phrase. Les films du chapitre suivent. */
 export function Chapitre({ d, lang, index, children }: Props & { index: number; children: ReactNode }) {
   const [title, text] = d.chapters[index];
   const c = CHAPTERS[index];
   const id = `chapitre-${c.id}`;
-  // L'affiche du premier film du chapitre : la dernière image du passage, et l'image de repli.
-  const film = SERVICES.find((s) => s.id === c.services[0])!.film;
+  const num = numerals(lang)[index];
   return (
-    <>
-      <section className="chapitre scene" id={id} data-tone="dark" aria-labelledby={`${id}-t`}>
-        <div className="scene__pin" data-poster={`img/${film}-poster.jpg`}>
-          <canvas className="passage" data-passage={c.passage} data-mode="chapitre" aria-hidden="true" />
-          <span className="voile" aria-hidden="true" />
-          <div className="wrap">
-            <p className="k rv">
-              {d.chap} {numerals(lang)[index]}
+    <section
+      className="chapitre"
+      id={id}
+      data-tone="page"
+      aria-labelledby={`${id}-t`}
+      style={{ '--ton': (index / (CHAPTERS.length - 1)).toFixed(3) } as CSSProperties}
+    >
+      <header className="chapitre__tete" data-tone="dark" data-entree={index % 4}>
+        <span className="chapitre__regle" aria-hidden="true" />
+        <div className="chapitre__grille">
+          <span className="chapitre__num" aria-hidden="true">
+            {num}
+          </span>
+          <div>
+            <p className="k">
+              {d.chap} {num}
             </p>
             <Title id={`${id}-t`} html={title} />
-            <p className="lead rv">{text}</p>
           </div>
+          <p className="lead">{text}</p>
         </div>
-      </section>
-      {children}
-    </>
+      </header>
+      <div className="chapitre__films">{children}</div>
+    </section>
   );
 }
 
@@ -146,37 +104,59 @@ type FilmProps = {
   onAsk?: () => void;
   /** Numéro du chapitre, déjà écrit dans la numérotation de la langue (« II »). */
   rank?: string;
-  /** Texte à droite plutôt qu'à gauche : un film sur deux, pour le rythme. */
+  /** Image à droite plutôt qu'à gauche : un film sur deux, pour le rythme. */
   flip?: boolean;
   /** Mention sous le texte (liste des cabinets partenaires). */
   note?: string;
-  /** Plan de caméra qui amène à ce film depuis le précédent (voir src/passages.ts). */
-  passage?: string;
+  /**
+   * Composition, pour que deux films voisins ne se ressemblent pas :
+   *  cadre  le film dans un cadre fileté, le texte à côté
+   *  arche  le film dans l'arche du logo, plus étroite, le texte à côté
+   *  large  le film d'un bord à l'autre de l'écran, le texte posé dessus
+   */
+  forme?: 'cadre' | 'arche' | 'large';
+  /**
+   * Premier film d'un chapitre : il arrive derrière deux vantaux bordeaux scellés du cachet,
+   * qui s'écartent au défilement pour le révéler (styles.css, « Vantaux »).
+   */
+  ouvre?: boolean;
 };
 
-/** Film plein cadre. Le logotype reste dans l'angle de chaque film, quel que soit le recadrage. */
-export function Film({ id, name, portrait, kicker, title, line, cta, onAsk, rank, flip, note, passage }: FilmProps) {
+/**
+ * Un service : son film dans un cadre fileté d'or, et à côté (en dessous sur téléphone) ce qu'il propose.
+ * Le logotype reste dans l'angle du cadre, quel que soit le recadrage.
+ */
+export function Film({
+  id,
+  name,
+  portrait,
+  kicker,
+  title,
+  line,
+  cta,
+  onAsk,
+  rank,
+  flip,
+  note,
+  forme = 'cadre',
+  ouvre,
+}: FilmProps) {
   return (
-    <section
-      className={`film scene${flip ? ' flip' : ''}`}
+    <article
+      className={`film film--${forme}${flip ? ' flip' : ''}${ouvre ? ' film--ouvre' : ''}`}
       id={id}
-      data-tone="dark"
-      data-passage={passage || undefined}
+      data-tone={forme === 'large' ? 'dark' : undefined}
       aria-labelledby={`${id}-t`}
     >
-      <div className="scene__pin">
+      <div className="film__cadre rv">
         <Loop name={name} portrait={portrait} />
-        {passage && <canvas className="passage" data-passage={passage} data-mode="entree" aria-hidden="true" />}
-        <span className="grain" aria-hidden="true" />
-        <div className="cap">
-          <p className="k rv">{kicker}</p>
-          <Title as="h3" id={`${id}-t`} html={title} />
-          <p className="ln rv">{line}</p>
-          {note && <p className="note rv">{note}</p>}
-          <a className="link rv" href="#demande" onClick={onAsk}>
-            {cta}
-          </a>
-        </div>
+        {ouvre && (
+          <span className="vantaux" aria-hidden="true">
+            <i className="vantail g" />
+            <i className="vantail d" />
+            <Sceau className="vantaux__sceau" />
+          </span>
+        )}
         <div className="coin" aria-hidden="true">
           {rank && (
             <p className="rang">
@@ -186,7 +166,16 @@ export function Film({ id, name, portrait, kicker, title, line, cta, onAsk, rank
           <Logotype className="griffe" decorative />
         </div>
       </div>
-    </section>
+      <div className="film__texte">
+        <p className="k rv">{kicker}</p>
+        <Title as="h3" id={`${id}-t`} html={title} />
+        <p className="ln rv">{line}</p>
+        {note && <p className="note rv">{note}</p>}
+        <a className="btn onbx rv" href="#demande" onClick={onAsk}>
+          {cta}
+        </a>
+      </div>
+    </article>
   );
 }
 

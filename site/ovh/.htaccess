@@ -35,6 +35,11 @@ AddType application/xml .xml
 
   # 4. Le formulaire du site appelle /api/lead : c'est le script PHP qui répond.
   RewriteRule ^api/lead/?$ api/lead.php [L]
+
+  # 5. Le CRM de l'équipe (dépôt AMANE-crm) tourne sur son serveur Node, à crm.amane.paris :
+  #    l'hébergement OVH ne fait pas tourner Node. amane.paris/crm y mène. Redirection temporaire (302),
+  #    pour pouvoir changer d'hébergeur sans que les navigateurs la gardent en mémoire.
+  RewriteRule ^crm(/.*)?$ https://crm.amane.paris$1 [R=302,L,NC]
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -53,13 +58,19 @@ AddType application/xml .xml
     Header set Cache-Control "public, max-age=31536000, immutable"
   </If>
 
-  # Films, images, porte, passages, cartes : un jour, puis revalidation.
-  <If "%{REQUEST_URI} =~ m#^/(video|img|frames|passages|cartes)/#">
-    Header set Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
+  # Films, images, porte, passages, cartes : 30 jours, puis une semaine de plus servis
+  # pendant la revalidation. Pour remplacer un fichier en cours d'année, changer son nom.
+  <If "%{REQUEST_URI} =~ m#^/(video|img|frames|passages|cartes|realisations)/#">
+    Header set Cache-Control "public, max-age=2592000, stale-while-revalidate=604800"
   </If>
 
-  # À activer seulement une fois le HTTPS vérifié sur amane.paris et www.amane.paris :
-  # Header always set Strict-Transport-Security "max-age=31536000"
+  # Image de partage et icône, à la racine : une semaine.
+  <FilesMatch "^(og\.jpg|favicon\.svg)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+
+  # HTTPS vérifié sur amane.paris et www.amane.paris (27 nov. 2026) : le navigateur n'essaie plus le HTTP.
+  Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>
 
 # Compression des fichiers texte

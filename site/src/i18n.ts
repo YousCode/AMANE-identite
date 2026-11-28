@@ -106,6 +106,12 @@ type Extra = {
   errRate: string;
   privacy: string;
   wa: string;
+  /** Après l'envoi : poursuivre la conversation sur WhatsApp, demande déjà rédigée. */
+  waGo: string;
+  /** Si l'envoi échoue : la même demande, envoyée par WhatsApp. */
+  waAlt: string;
+  /** Premier message proposé par le bouton WhatsApp de la barre du téléphone. */
+  waHi: string;
   /** Demande en trois étapes */
   stepNames: [string, string, string];
   next: string;
@@ -183,6 +189,9 @@ const extra: Record<Lang, Extra> = {
     errRate: 'Trop de demandes envoyées. Réessayez plus tard.',
     privacy: 'Vos coordonnées sont transmises à la maison Amane, uniquement pour vous répondre.',
     wa: 'Écrire sur WhatsApp',
+    waGo: 'Poursuivre sur WhatsApp',
+    waAlt: 'Envoyer cette demande par WhatsApp',
+    waHi: 'Bonjour Amane, je vous écris depuis amane.paris.',
     stepNames: ['L’occasion', 'Le moment', 'Vous joindre'],
     next: 'Continuer',
     back: 'Retour',
@@ -290,6 +299,9 @@ const extra: Record<Lang, Extra> = {
     errRate: 'Too many requests sent. Please try again later.',
     privacy: 'Your details are sent to the Amane house, only to answer you.',
     wa: 'Write on WhatsApp',
+    waGo: 'Continue on WhatsApp',
+    waAlt: 'Send this request on WhatsApp',
+    waHi: "Hello Amane, I'm writing from amane.paris.",
     stepNames: ['The occasion', 'The moment', 'Reaching you'],
     next: 'Continue',
     back: 'Back',
@@ -391,6 +403,9 @@ const extra: Record<Lang, Extra> = {
     errRate: 'Demasiadas solicitudes. Inténtelo más tarde.',
     privacy: 'Sus datos se envían a la casa Amane, solo para responderle.',
     wa: 'Escribir por WhatsApp',
+    waGo: 'Continuar por WhatsApp',
+    waAlt: 'Enviar esta solicitud por WhatsApp',
+    waHi: 'Hola Amane, les escribo desde amane.paris.',
     stepNames: ['La ocasión', 'El momento', 'Su contacto'],
     next: 'Continuar',
     back: 'Atrás',
@@ -495,6 +510,9 @@ const extra: Record<Lang, Extra> = {
     errRate: 'عدد الطلبات كبير. حاول لاحقاً.',
     privacy: 'تُرسَل بياناتك إلى دار Amane، فقط للردّ عليك.',
     wa: 'راسلنا عبر واتساب',
+    waGo: 'تابع عبر واتساب',
+    waAlt: 'أرسل هذا الطلب عبر واتساب',
+    waHi: 'مرحبًا Amane، أكتب إليكم من amane.paris.',
     stepNames: ['المناسبة', 'الموعد', 'للتواصل معك'],
     next: 'متابعة',
     back: 'رجوع',
