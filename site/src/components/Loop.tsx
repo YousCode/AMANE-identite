@@ -34,12 +34,19 @@ export function Loop({ name, portrait = '' }: { name: string; portrait?: string 
     // (classe « montre », src/scenes.ts) : c'est celle sur laquelle le passage s'est arrêté.
     const scene = v.closest('.scene');
     let montre = !scene || scene.classList.contains('montre');
+    // « loin » : la scène est hors de l'écran ou recouverte par la suivante. Le film s'arrête sans revenir au début.
+    let loin = !!scene?.classList.contains('loin');
     // Lecture seulement si la vidéo est chargée, visible, et l'onglet au premier plan.
     const sync = () => {
-      if (loaded && shown && montre && !document.hidden) v.play().catch(() => {});
+      if (loaded && shown && montre && !loin && !document.hidden) v.play().catch(() => {});
       else v.pause();
     };
     const classes = new MutationObserver(() => {
+      const nowLoin = scene!.classList.contains('loin');
+      if (nowLoin !== loin) {
+        loin = nowLoin;
+        sync();
+      }
       const now = scene!.classList.contains('montre');
       if (now === montre) return;
       montre = now;
