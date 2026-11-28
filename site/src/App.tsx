@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
-import { usePassages } from './passages';
 import { CHAPTERS, SERVICES, dict, numerals, type Lang } from './i18n';
 import { CABINETS } from './config';
-import { finePointer, reducedMotion, smooth } from './ui';
 import { useScenes } from './scenes';
 import { Sprite } from './brand';
 import { Nav } from './components/Nav';
@@ -21,40 +19,21 @@ export function App({ lang }: { lang: Lang }) {
   const cabinets = CABINETS.length ? `${d.eList} : ${CABINETS.join(' · ')}` : undefined;
 
   useScenes();
-  usePassages();
 
   // Apparition des blocs à l'entrée dans l'écran, une seule fois.
+  // Le défilement reste celui du navigateur (molette, pavé, doigt) : aucun lissage ajouté par-dessus.
   useEffect(() => {
-    const enter: IntersectionObserverCallback = (entries, observer) =>
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('in');
-        observer.unobserve(e.target);
-      });
-    const io = new IntersectionObserver(enter, { rootMargin: '0px 0px -7% 0px' });
-    // Dans une scène épinglée le texte ne défile pas : sans marge, sinon le lien posé en bas d'un film
-    // reste hors de la zone d'entrée, donc invisible, sur un écran de plus de 1200 px de haut.
-    const pinned = new IntersectionObserver(enter);
-    document.querySelectorAll('.rv').forEach((el) => (el.closest('.scene') ? pinned : io).observe(el));
-    return () => {
-      io.disconnect();
-      pinned.disconnect();
-    };
-  }, []);
-
-  // Défilement doux à la souris ; le tactile garde son inertie native.
-  useEffect(() => {
-    if (reducedMotion() || !finePointer()) return;
-    let dead = false;
-    import('lenis').then(({ default: Lenis }) => {
-      if (dead) return;
-      smooth.lenis = new Lenis({ autoRaf: true, anchors: true, lerp: 0.09, wheelMultiplier: 0.9 });
-    });
-    return () => {
-      dead = true;
-      smooth.lenis?.destroy();
-      smooth.lenis = null;
-    };
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }),
+      { rootMargin: '0px 0px -7% 0px' },
+    );
+    document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
 
   return (
@@ -88,7 +67,6 @@ export function App({ lang }: { lang: Lang }) {
                   onAsk={() => setService(i)}
                   rank={num[ci]}
                   flip={s.flip}
-                  passage={s.passage}
                   note={s.id === 'esthetique' ? cabinets : undefined}
                 />
               );
@@ -107,7 +85,6 @@ export function App({ lang }: { lang: Lang }) {
                 line={d.ip}
                 cta={d.cta}
                 rank={num[ci]}
-                passage="p02"
                 flip
               />
             )}

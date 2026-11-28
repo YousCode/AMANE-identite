@@ -18,6 +18,7 @@ const WA_HELLO: Record<Lang, (service: string) => string> = {
   ar: (s) => `مرحبًا Amane، أكتب إليكم من amane.paris بخصوص: ${s}.`,
 };
 const digits = (s: string) => (s.match(/\p{Nd}/gu) ?? []).length;
+const waLink = (text: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
 /**
  * La demande, en trois temps courts : l'occasion, le moment, le contact.
@@ -37,7 +38,8 @@ export function RequestForm({
 }) {
   const [step, setStep] = useState(0);
   const [status, setStatus] = useState<Status>('idle');
-  const [error, setError] = useState<{ text: string; field?: Field } | null>(null);
+  // wa : l'envoi a échoué, la demande peut partir par WhatsApp à la place.
+  const [error, setError] = useState<{ text: string; field?: Field; wa?: boolean } | null>(null);
   const [ack, setAck] = useState(false);
   const [v, setV] = useState({ message: '', date: '', pax: '', nom: '', email: '', tel: '', piege: '' });
   const uid = useId();
@@ -62,6 +64,17 @@ export function RequestForm({
   const dateLabel = v.date
     ? new Date(`${v.date}T12:00`).toLocaleDateString(LOCALE[lang], { weekday: 'long', day: 'numeric', month: 'long' })
     : '';
+
+  /** La demande, rédigée pour WhatsApp : la maison sait tout de suite de quoi il s'agit. */
+  const summary = () => {
+    const sep = lang === 'fr' ? ' : ' : ': ';
+    const lines = [WA_HELLO[lang](options[service] ?? d.other)];
+    if (dateLabel) lines.push(`${d.l2}${sep}${dateLabel}`);
+    if (v.pax) lines.push(d.pax(v.pax));
+    if (v.nom.trim()) lines.push(`${d.l1}${sep}${v.nom.trim()}`);
+    if (v.message.trim()) lines.push('', v.message.trim());
+    return lines.join('\n');
+  };
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -100,14 +113,14 @@ export function RequestForm({
           trop_de_demandes: { text: d.errRate },
         };
         setStatus('idle');
-        return setError(known[j.error] ?? { text: d.errSend });
+        return setError(known[j.error] ?? { text: d.errSend, wa: true });
       }
       moved.current = true;
       setAck(Boolean(j.ack));
       setStatus('ok');
     } catch {
       setStatus('idle');
-      setError({ text: d.errSend });
+      setError({ text: d.errSend, wa: true });
     }
   }
 
@@ -165,7 +178,7 @@ export function RequestForm({
               {WHATSAPP && (
                 <a
                   className="link"
-                  href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(WA_HELLO[lang](options[service] ?? d.other))}`}
+                  href={waLink(WA_HELLO[lang](options[service] ?? d.other))}
                   target="_blank"
                   rel="noopener"
                 >
@@ -189,9 +202,16 @@ export function RequestForm({
                 {d.okP}
               </p>
               {ack && <p>{d.okAck}</p>}
-              <button className="btn ghost" type="button" onClick={again}>
-                {d.again}
-              </button>
+              <div className="done__suite">
+                {WHATSAPP && (
+                  <a className="btn wa" href={waLink(summary())} target="_blank" rel="noopener">
+                    {d.waGo}
+                  </a>
+                )}
+                <button className="btn ghost" type="button" onClick={again}>
+                  {d.again}
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={submit} noValidate>
@@ -327,6 +347,11 @@ export function RequestForm({
                 <p className="err" id={`${uid}-err`} role="alert">
                   {error?.text ?? ''}
                 </p>
+                {error?.wa && WHATSAPP && (
+                  <a className="btn ghost wa wa-alt" href={waLink(summary())} target="_blank" rel="noopener">
+                    {d.waAlt}
+                  </a>
+                )}
               </div>
             </form>
           )}

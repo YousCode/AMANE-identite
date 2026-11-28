@@ -108,30 +108,38 @@ export function ServicesIndex({ d, lang }: Props) {
   );
 }
 
-/** L'ouverture d'un chapitre : son numéro, son titre, une phrase. Les films du chapitre suivent. */
+/**
+ * Un chapitre : une ouverture sur l'image de son premier film (numéro, titre, une phrase),
+ * puis ses films, l'un après l'autre, sur fond de nuit. Tout se lit en défilant, rien n'est épinglé.
+ */
 export function Chapitre({ d, lang, index, children }: Props & { index: number; children: ReactNode }) {
   const [title, text] = d.chapters[index];
   const c = CHAPTERS[index];
   const id = `chapitre-${c.id}`;
-  // L'affiche du premier film du chapitre : la dernière image du passage, et l'image de repli.
   const film = SERVICES.find((s) => s.id === c.services[0])!.film;
   return (
-    <>
-      <section className="chapitre scene" id={id} data-tone="dark" aria-labelledby={`${id}-t`}>
-        <div className="scene__pin" data-poster={`img/${film}-poster.jpg`}>
-          <canvas className="passage" data-passage={c.passage} data-mode="chapitre" aria-hidden="true" />
-          <span className="voile" aria-hidden="true" />
-          <div className="wrap">
-            <p className="k rv">
-              {d.chap} {numerals(lang)[index]}
-            </p>
-            <Title id={`${id}-t`} html={title} />
-            <p className="lead rv">{text}</p>
-          </div>
+    <section className="chapitre" id={id} data-tone="dark" aria-labelledby={`${id}-t`}>
+      <header className="chapitre__tete" data-drift>
+        <img
+          className="chapitre__fond"
+          src={asset(`img/${film}-poster.jpg`)}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          width={1920}
+          height={1080}
+        />
+        <span className="voile" aria-hidden="true" />
+        <div className="wrap">
+          <p className="k rv">
+            {d.chap} {numerals(lang)[index]}
+          </p>
+          <Title id={`${id}-t`} html={title} />
+          <p className="lead rv">{text}</p>
         </div>
-      </section>
-      {children}
-    </>
+      </header>
+      <div className="chapitre__films">{children}</div>
+    </section>
   );
 }
 
@@ -146,37 +154,21 @@ type FilmProps = {
   onAsk?: () => void;
   /** Numéro du chapitre, déjà écrit dans la numérotation de la langue (« II »). */
   rank?: string;
-  /** Texte à droite plutôt qu'à gauche : un film sur deux, pour le rythme. */
+  /** Image à droite plutôt qu'à gauche : un film sur deux, pour le rythme. */
   flip?: boolean;
   /** Mention sous le texte (liste des cabinets partenaires). */
   note?: string;
-  /** Plan de caméra qui amène à ce film depuis le précédent (voir src/passages.ts). */
-  passage?: string;
 };
 
-/** Film plein cadre. Le logotype reste dans l'angle de chaque film, quel que soit le recadrage. */
-export function Film({ id, name, portrait, kicker, title, line, cta, onAsk, rank, flip, note, passage }: FilmProps) {
+/**
+ * Un service : son film dans un cadre fileté d'or, et à côté (en dessous sur téléphone) ce qu'il propose.
+ * Le logotype reste dans l'angle du cadre, quel que soit le recadrage.
+ */
+export function Film({ id, name, portrait, kicker, title, line, cta, onAsk, rank, flip, note }: FilmProps) {
   return (
-    <section
-      className={`film scene${flip ? ' flip' : ''}`}
-      id={id}
-      data-tone="dark"
-      data-passage={passage || undefined}
-      aria-labelledby={`${id}-t`}
-    >
-      <div className="scene__pin">
+    <article className={`film${flip ? ' flip' : ''}`} id={id} aria-labelledby={`${id}-t`}>
+      <div className="film__cadre rv">
         <Loop name={name} portrait={portrait} />
-        {passage && <canvas className="passage" data-passage={passage} data-mode="entree" aria-hidden="true" />}
-        <span className="grain" aria-hidden="true" />
-        <div className="cap">
-          <p className="k rv">{kicker}</p>
-          <Title as="h3" id={`${id}-t`} html={title} />
-          <p className="ln rv">{line}</p>
-          {note && <p className="note rv">{note}</p>}
-          <a className="link rv" href="#demande" onClick={onAsk}>
-            {cta}
-          </a>
-        </div>
         <div className="coin" aria-hidden="true">
           {rank && (
             <p className="rang">
@@ -186,7 +178,16 @@ export function Film({ id, name, portrait, kicker, title, line, cta, onAsk, rank
           <Logotype className="griffe" decorative />
         </div>
       </div>
-    </section>
+      <div className="film__texte">
+        <p className="k rv">{kicker}</p>
+        <Title as="h3" id={`${id}-t`} html={title} />
+        <p className="ln rv">{line}</p>
+        {note && <p className="note rv">{note}</p>}
+        <a className="btn onbx rv" href="#demande" onClick={onAsk}>
+          {cta}
+        </a>
+      </div>
+    </article>
   );
 }
 
