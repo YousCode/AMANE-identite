@@ -72,7 +72,7 @@ export function App({ lang }: { lang: Lang }) {
       <main>
         <Hero d={d} />
         <Maison d={d} lang={lang} />
-        <ServicesIndex d={d} lang={lang} />
+        <ServicesIndex d={d} lang={lang} onService={setService} />
         {CHAPTERS.map((c, ci) => (
           <Chapitre key={c.id} d={d} lang={lang} index={ci}>
             {c.services.map((id, si) => {

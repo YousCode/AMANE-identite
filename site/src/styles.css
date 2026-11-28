@@ -4007,11 +4007,89 @@ html:not(.js) .vitrine__plan {
    Les mouvements sont menés par src/story.ts (GSAP + ScrollTrigger), au rythme du défilement du navigateur :
    rien n'est épinglé, aucun défilement adouci, le doigt garde la main. Ici, seulement les formes et les couleurs. */
 
-/* Chaque chapitre est un peu plus chaud que le précédent : la nuit de l'arrivée cède au velours.
+/* Le bordeaux est réservé à l'ouverture du chapitre ; les films se posent sur le papier, plus grands.
+   Chaque ouverture est un peu plus chaude que la précédente : la nuit de l'arrivée cède au velours.
    --ton va de 0 (chapitre I) à 1 (chapitre VII), posé par src/components/Sections.tsx. */
 .chapitre {
+  background: var(--papier);
+}
+.chapitre__tete {
   background: var(--lie);
   background: color-mix(in srgb, var(--bx) calc(var(--ton, 0) * 80%), var(--lie));
+}
+
+/* Films sur papier : plus grands, l'encre pour le texte, le bordeaux pour les liens. */
+.film {
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: clamp(24px, 3.6vw, 64px);
+  max-width: calc(var(--wrap) + 240px);
+  padding-inline: clamp(12px, 2.4vw, 40px);
+  color: var(--encre);
+}
+.film.flip {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+}
+.film__cadre {
+  aspect-ratio: 16 / 9;
+}
+.film--arche {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  max-width: calc(1260px + var(--cl) + var(--cr));
+}
+.film--arche.flip {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+}
+.film--arche .film__cadre {
+  width: min(100%, 580px);
+}
+.film:not(.film--large) .k {
+  color: var(--bx);
+}
+.film:not(.film--large) h3,
+.film:not(.film--large) h3 em {
+  color: var(--noir);
+}
+.film:not(.film--large) .ln {
+  color: var(--encre);
+}
+.film:not(.film--large) .note {
+  color: var(--gris);
+}
+.film:not(.film--large) .btn.onbx {
+  border-color: var(--bx);
+  color: var(--bx);
+}
+.film:not(.film--large) .btn.onbx:hover {
+  background: var(--bx);
+  color: var(--pierre);
+}
+.film--large {
+  color: var(--pierre);
+}
+.chapitre__films {
+  padding-top: clamp(12px, 2vw, 28px);
+}
+/* Téléphone : le film d'un bord à l'autre, sans marge de couleur autour. */
+@media (max-width: 760px) {
+  .film {
+    padding-inline: 0;
+  }
+  .film:not(.film--large) .film__texte {
+    padding-inline: var(--gl) var(--gr);
+  }
+  .film__cadre,
+  .film--arche .film__cadre {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 78svh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .film--arche .film__cadre {
+    width: calc(100% - var(--gl) - var(--gr));
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px 2px 2px;
+  }
 }
 
 /* Ouverture de chapitre : une ligne, sobre. Un filet d'or, le chiffre en italique, le titre, une phrase. */
@@ -4164,5 +4242,152 @@ html:not(.js) .vantaux {
 @media (prefers-reduced-motion: reduce) {
   .vantaux {
     display: none;
+  }
+}
+
+/* ───── Nos services : une carte par service ───── */
+.sec.services {
+  padding-top: clamp(72px, 9vw, 140px);
+  padding-bottom: clamp(72px, 9vw, 140px);
+}
+.services__tete {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(20px, 4vw, 72px);
+  align-items: end;
+}
+.services__tete .lead {
+  margin-top: 0;
+}
+.services__grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: clamp(18px, 2.2vw, 32px);
+  margin-top: clamp(40px, 5vw, 72px);
+  list-style: none;
+}
+.service {
+  display: flex;
+  flex-direction: column;
+  background: var(--pierre);
+  border: 1px solid var(--filet);
+  transition:
+    border-color 0.5s var(--ease),
+    box-shadow 0.5s var(--ease);
+}
+.service:hover {
+  border-color: rgba(var(--or-rgb), 0.7);
+  box-shadow: 0 30px 60px -40px rgba(var(--bx-rgb), 0.55);
+}
+.service__image {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--lie);
+}
+/* L'image se règle au défilement (src/story.ts) : pas de transition CSS qui la retarderait. */
+.service__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.service__chap {
+  position: absolute;
+  inset-inline-start: 14px;
+  bottom: 12px;
+  padding: 4px 12px;
+  background: rgba(var(--lie-rgb), 0.78);
+  color: var(--pierre);
+  font-size: 11px;
+  letter-spacing: var(--track-k);
+  text-transform: uppercase;
+}
+.service__corps {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(18px, 1.8vw, 26px);
+}
+.service h3 {
+  font-size: clamp(24px, 1.9vw, 32px);
+  line-height: 1.15;
+}
+.service h3 a:hover {
+  color: var(--bx);
+}
+.service p {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--encre);
+}
+.service__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+.service__actions .btn {
+  flex: 1;
+  min-height: 46px;
+  padding: 0 16px;
+  font-size: 11.5px;
+}
+.service__actions .service__wa {
+  position: relative;
+  flex: 0 0 46px;
+  padding: 0;
+}
+.service__wa svg {
+  width: 20px;
+  height: 20px;
+}
+.service__wa i {
+  position: absolute;
+  top: 9px;
+  inset-inline-end: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--or);
+}
+@media (max-width: 760px) {
+  .services__tete {
+    grid-template-columns: 1fr;
+  }
+  .services__grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .service__image {
+    aspect-ratio: 4 / 5;
+  }
+  .service__corps {
+    padding: 14px 12px 12px;
+  }
+  .service h3 {
+    font-size: 19px;
+  }
+  .service p {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 13.5px;
+  }
+  .service__actions {
+    flex-direction: column;
+    padding-top: 14px;
+  }
+  .service__actions .btn {
+    min-height: 44px;
+    padding: 0 8px;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+  }
+  .service__actions .service__wa {
+    flex-basis: 44px;
+    width: 100%;
   }
 }

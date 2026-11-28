@@ -190,8 +190,12 @@ export function startStory(): () => void {
           const reste = own($('.k, .ln, .note, .btn', texte));
           const k = reste.filter((el) => el.classList.contains('k'));
           const suite = reste.filter((el) => !el.classList.contains('k'));
+          // Derrière la porte, le texte attend qu'elle soit presque ouverte.
+          const declic = vantaux
+            ? { trigger: cadre, start: 'top 32%', once: true }
+            : { trigger: texte, start: 'top 85%', once: true };
           gsap
-            .timeline({ scrollTrigger: { trigger: texte, start: 'top 85%', once: true } })
+            .timeline({ scrollTrigger: declic })
             .from(k, { opacity: 0, x: i % 2 ? 24 : -24, duration: 0.8, ease: 'power2.out' })
             .from(words(titre), { yPercent: 115, stagger: 0.05, duration: 1, ease: 'power3.out' }, 0.1)
             .from(suite, { opacity: 0, y: 22, stagger: 0.12, duration: 0.9, ease: 'power2.out' }, 0.4);
@@ -227,18 +231,26 @@ export function startStory(): () => void {
         });
       }
 
-      // ─── Le sommaire : les chapitres arrivent l'un après l'autre, en glissant ───
-      const index = own($('#services .index li'));
-      if (index.length) {
-        gsap.from(index, {
+      // ─── Nos services : les cartes se posent en vague, leur image se règle comme une focale ───
+      $('#services .service').forEach((carte, k) => {
+        gsap.from(carte, {
           opacity: 0,
-          x: -50,
-          stagger: 0.09,
-          duration: 0.9,
+          y: 70,
+          duration: 1,
+          delay: (k % (grand ? 4 : 2)) * 0.1,
           ease: 'power3.out',
-          scrollTrigger: { trigger: '#services .index', start: 'top 85%', once: true },
+          scrollTrigger: { trigger: carte, start: 'top 92%', once: true },
         });
-      }
+        gsap.fromTo(
+          carte.querySelector('.service__image img'),
+          { scale: 1.25 },
+          {
+            scale: 1,
+            ease: 'none',
+            scrollTrigger: { trigger: carte, start: 'top bottom', end: 'top 35%', scrub: true },
+          },
+        );
+      });
 
       // ─── La flotte : les voitures se rangent, chacune avec un léger angle ───
       const voitures = own($('#flotte .fleet figure'));

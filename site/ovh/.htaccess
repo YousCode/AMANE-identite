@@ -35,6 +35,11 @@ AddType application/xml .xml
 
   # 4. Le formulaire du site appelle /api/lead : c'est le script PHP qui répond.
   RewriteRule ^api/lead/?$ api/lead.php [L]
+
+  # 5. Le CRM de l'équipe (dépôt AMANE-crm) tourne sur son serveur Node, à crm.amane.paris :
+  #    l'hébergement OVH ne fait pas tourner Node. amane.paris/crm y mène. Redirection temporaire (302),
+  #    pour pouvoir changer d'hébergeur sans que les navigateurs la gardent en mémoire.
+  RewriteRule ^crm(/.*)?$ https://crm.amane.paris$1 [R=302,L,NC]
 </IfModule>
 
 <IfModule mod_headers.c>

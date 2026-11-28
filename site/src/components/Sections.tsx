@@ -1,8 +1,8 @@
-import { useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { CHAPTERS, FLEET, SERVICES, SLOGAN, numerals, type Dict, type Lang } from '../i18n';
 import { Logotype, Sceau } from '../brand';
-import { asset } from '../config';
+import { WHATSAPP, asset } from '../config';
+import { WA_HELLO, waLink } from '../whatsapp';
 import { Rich, Title } from '../ui';
 import { Loop } from './Loop';
 
@@ -53,56 +53,72 @@ export function Maison({ d, lang }: Props) {
 }
 
 /**
- * Le sommaire : les chapitres, et sous chaque titre les services qu'il raconte.
- * À la souris, l'image du chapitre survolé apparaît dans une arche qui suit le pointeur.
+ * Nos services : une carte par service, dans l'ordre des chapitres. L'image mène au film du service ;
+ * « Demander ce service » le choisit dans le formulaire ; WhatsApp ouvre la conversation, le service déjà nommé.
  */
-export function ServicesIndex({ d, lang }: Props) {
+export function ServicesIndex({ d, lang, onService }: Props & { onService: (i: number) => void }) {
   const num = numerals(lang);
-  const name = (id: string) => d[SERVICES.find((s) => s.id === id)!.key][0];
-  const film = (id: string) => SERVICES.find((s) => s.id === id)!.film;
-  const [shown, setShown] = useState(-1);
-  const list = useRef<HTMLDivElement>(null);
-  const preview = useRef<HTMLDivElement>(null);
-  const move = (e: ReactMouseEvent) => {
-    const box = list.current?.getBoundingClientRect();
-    if (!box || !preview.current) return;
-    preview.current.style.transform = `translate3d(${e.clientX - box.left}px, ${e.clientY - box.top}px, 0)`;
-  };
+  const cartes = CHAPTERS.flatMap((c, ci) =>
+    c.services.map((id) => ({ ci, i: SERVICES.findIndex((s) => s.id === id) })),
+  );
   return (
-    <section className="sec tight" id="services" data-tone="page" aria-labelledby="st">
+    <section className="sec services" id="services" data-tone="page" aria-labelledby="st">
       <div className="wrap">
-        <div className="center">
-          <p className="k eb rv">{d.sk}</p>
-          <Title id="st" html={d.st} />
+        <div className="services__tete">
+          <div>
+            <p className="k eb rv">{d.sk}</p>
+            <Title id="st" html={d.st} />
+          </div>
           <p className="lead rv">{d.sn}</p>
         </div>
-        <div className="index__cadre" ref={list} onMouseMove={move} onMouseLeave={() => setShown(-1)}>
-          <ol className="index">
-            {CHAPTERS.map((c, i) => (
-              <li className="rv" key={c.id} onMouseEnter={() => setShown(i)}>
-                <a href={`#chapitre-${c.id}`}>
-                  <b aria-hidden="true">{num[i]}</b>
-                  <strong>{d.chapters[i][0]}</strong>
-                  <span>{c.services.map(name).join(' · ')}</span>
+        <ol className="services__grille">
+          {cartes.map(({ ci, i }) => {
+            const s = SERVICES[i];
+            const [nom, ligne] = d[s.key];
+            return (
+              <li className="service" key={s.id}>
+                <a className="service__image" href={`#${s.id}`} tabIndex={-1} aria-hidden="true">
+                  <img
+                    src={asset(`img/${s.film}-poster.jpg`)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    width={960}
+                    height={540}
+                  />
+                  <span className="service__chap">
+                    {d.chap} {num[ci]}
+                  </span>
                 </a>
+                <div className="service__corps">
+                  <h3>
+                    <a href={`#${s.id}`}>{nom}</a>
+                  </h3>
+                  <p>{ligne}</p>
+                  <div className="service__actions">
+                    <a className="btn" href="#demande" onClick={() => onService(i)}>
+                      {d.ask}
+                    </a>
+                    {WHATSAPP && (
+                      <a
+                        className="btn ghost service__wa"
+                        href={waLink(WA_HELLO[lang](nom))}
+                        target="_blank"
+                        rel="noopener"
+                        aria-label={`${d.wa} — ${nom}`}
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+                          <path d="M4.5 19.5l1.1-3.6A7.8 7.8 0 1 1 8.4 18.6z" strokeLinejoin="round" />
+                        </svg>
+                        <i aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </div>
               </li>
-            ))}
-          </ol>
-          <div className={`apercu${shown >= 0 ? ' on' : ''}`} ref={preview} aria-hidden="true">
-            <div className="apercu__arche">
-              {CHAPTERS.map((c, i) => (
-                <img
-                  key={c.id}
-                  className={i === shown ? 'on' : undefined}
-                  src={asset(`img/${film(c.services[0])}-poster.jpg`)}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-              ))}
-            </div>
-          </div>
-        </div>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );
@@ -122,11 +138,11 @@ export function Chapitre({ d, lang, index, children }: Props & { index: number; 
     <section
       className="chapitre"
       id={id}
-      data-tone="dark"
+      data-tone="page"
       aria-labelledby={`${id}-t`}
       style={{ '--ton': (index / (CHAPTERS.length - 1)).toFixed(3) } as CSSProperties}
     >
-      <header className="chapitre__tete" data-entree={index % 4}>
+      <header className="chapitre__tete" data-tone="dark" data-entree={index % 4}>
         <span className="chapitre__regle" aria-hidden="true" />
         <div className="chapitre__grille">
           <span className="chapitre__num" aria-hidden="true">
@@ -198,6 +214,7 @@ export function Film({
     <article
       className={`film film--${forme}${flip ? ' flip' : ''}${ouvre ? ' film--ouvre' : ''}`}
       id={id}
+      data-tone={forme === 'large' ? 'dark' : undefined}
       aria-labelledby={`${id}-t`}
     >
       <div className="film__cadre rv">

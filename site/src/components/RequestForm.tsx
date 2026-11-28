@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { REQUEST_IDS, SERVICES, numerals, type Dict, type Lang } from '../i18n';
 import { CONTACT_EMAIL, WHATSAPP } from '../config';
+import { WA_HELLO, waLink } from '../whatsapp';
 import { MarkA, Sceau } from '../brand';
 import { Title } from '../ui';
 
@@ -10,15 +11,7 @@ type Field = 'email' | 'tel';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,24}$/;
 const PAX = ['1', '2', '3', '4', '5', '6', '7', '8+'];
 const LOCALE: Record<Lang, string> = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', ar: 'ar' };
-/** Premier message proposé dans WhatsApp : la langue du visiteur et le service choisi, pour une réponse immédiate. */
-const WA_HELLO: Record<Lang, (service: string) => string> = {
-  fr: (s) => `Bonjour Amane, je vous écris depuis amane.paris au sujet de : ${s}.`,
-  en: (s) => `Hello Amane, I'm writing from amane.paris about: ${s}.`,
-  es: (s) => `Hola Amane, les escribo desde amane.paris sobre: ${s}.`,
-  ar: (s) => `مرحبًا Amane، أكتب إليكم من amane.paris بخصوص: ${s}.`,
-};
 const digits = (s: string) => (s.match(/\p{Nd}/gu) ?? []).length;
-const waLink = (text: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
 /**
  * La demande, en trois temps courts : l'occasion, le moment, le contact.
