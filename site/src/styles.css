@@ -476,32 +476,59 @@ html[dir='rtl'] .menub {
   text-decoration: underline;
   text-underline-offset: 6px;
 }
+/* Barre du téléphone : « Faire une demande » et WhatsApp, en bas, à portée de pouce. */
 .fab {
-  white-space: nowrap;
   position: fixed;
   z-index: 44;
   left: 50%;
   bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   transform: translate(-50%, 160%);
-  min-height: 48px;
-  padding: 0 26px;
   opacity: 0;
   display: none;
+  gap: 8px;
+  pointer-events: none;
   transition:
     transform 0.5s var(--ease),
-    opacity 0.4s,
-    background-color 0.45s,
-    color 0.45s,
-    border-color 0.45s;
+    opacity 0.4s;
 }
 .fab.on {
   transform: translate(-50%, 0);
   opacity: 1;
+  pointer-events: auto;
 }
-.fab.onbx {
+.fab .btn {
+  white-space: nowrap;
+  min-height: 48px;
+  padding: 0 26px;
+  box-shadow: 0 12px 30px -14px rgba(var(--noir-rgb), 0.55);
+}
+.fab.onbx .btn {
   background: var(--pierre);
   border-color: var(--pierre);
   color: var(--bx);
+}
+.fab .fab__wa {
+  position: relative;
+  width: 48px;
+  padding: 0;
+}
+.fab__wa svg {
+  width: 22px;
+  height: 22px;
+}
+/* Le point vert : on reconnaît WhatsApp sans le logo. */
+.fab__wa i {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #25d366;
+  box-shadow: 0 0 0 2px var(--bx);
+}
+.fab.onbx .fab__wa i {
+  box-shadow: 0 0 0 2px var(--pierre);
 }
 
 /* ───── Ouverture : la porte cochère ───── */
@@ -3332,6 +3359,156 @@ html[dir='rtl'] .film h3 {
   }
   .film__cadre {
     aspect-ratio: 16 / 9;
+    max-height: none;
+  }
+}
+
+/* ───── Trois compositions, pour que deux films voisins ne se ressemblent pas ───── */
+
+/* Arche : le film dans la forme du logo, plus étroit, le texte à côté. */
+.film--arche {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  max-width: calc(1180px + var(--cl) + var(--cr));
+}
+.film--arche.flip {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+}
+.film--arche .film__cadre {
+  aspect-ratio: 3 / 4;
+  width: min(100%, 460px);
+  justify-self: center;
+  border-radius: 999px 999px 2px 2px;
+}
+.film--arche .film__cadre::after {
+  border-radius: 999px 999px 0 0;
+}
+.film--arche .coin {
+  inset-inline-end: 50%;
+  transform: translateX(50%);
+  justify-items: center;
+}
+html[dir='rtl'] .film--arche .coin {
+  transform: translateX(-50%);
+}
+
+/* Large : d'un bord à l'autre, le texte posé sur l'image, comme une affiche de cinéma. */
+.film--large {
+  display: block;
+  position: relative;
+  max-width: none;
+  padding: 0;
+  margin-block: clamp(44px, 6vw, 96px);
+}
+.film--large .film__cadre {
+  aspect-ratio: 21 / 9;
+  min-height: 460px;
+  max-height: 86vh;
+  max-height: 86svh;
+  width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+.film--large .film__cadre::after {
+  inset: 14px;
+}
+/* Un voile en bas, pour lire le texte sur le film */
+.film--large .film__cadre::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    rgba(var(--noir-rgb), 0.88) 0%,
+    rgba(var(--noir-rgb), 0.55) 34%,
+    rgba(var(--noir-rgb), 0) 66%
+  );
+}
+.film--large .film__texte {
+  position: absolute;
+  z-index: 3;
+  inset-inline-start: max(var(--cs), calc((100vw - var(--wrap)) / 2));
+  bottom: clamp(32px, 5vw, 80px);
+  width: min(38rem, calc(100% - var(--cs) - var(--ce)));
+  text-shadow: 0 1px 16px rgba(var(--noir-rgb), 0.4);
+}
+.film--large .coin {
+  bottom: auto;
+  top: 28px;
+  inset-inline-end: max(var(--ce), calc((100vw - var(--wrap)) / 2));
+}
+
+/* Ouverture de chapitre posée de côté : le titre en bas, au début de la ligne. */
+.chapitre__tete.cote {
+  place-items: end start;
+  text-align: start;
+}
+.chapitre__tete.cote .wrap {
+  width: 100%;
+}
+.chapitre__tete.cote .k {
+  align-items: flex-start;
+}
+.chapitre__tete.cote h2,
+.chapitre__tete.cote .lead {
+  margin-inline: 0;
+}
+
+@media (max-width: 900px) {
+  .film--arche,
+  .film--arche.flip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .film--arche .film__cadre {
+    width: min(82%, 380px);
+    aspect-ratio: 3 / 4;
+    max-height: none;
+  }
+  .film--arche .film__texte {
+    text-align: center;
+  }
+  .film--arche .ln {
+    margin-inline: auto;
+  }
+  .film--arche .chapitre__tete .k,
+  .film--arche .k {
+    justify-content: center;
+  }
+}
+@media (max-width: 760px) {
+  /* Sur téléphone, le film large occupe presque tout l'écran, le texte posé dessus. */
+  .film--large .film__cadre {
+    aspect-ratio: 4 / 5;
+    min-height: 0;
+    max-height: 88svh;
+  }
+  .film--large .film__cadre::after {
+    inset: 8px;
+  }
+  /* Le texte monte plus haut sur un écran étroit : le voile aussi. */
+  .film--large .film__cadre::before {
+    background: linear-gradient(
+      0deg,
+      rgba(var(--noir-rgb), 0.92) 0%,
+      rgba(var(--noir-rgb), 0.72) 42%,
+      rgba(var(--noir-rgb), 0) 78%
+    );
+  }
+  .film--large .film__texte {
+    inset-inline: var(--gl) var(--gr);
+    width: auto;
+    bottom: 26px;
+  }
+  .film--large .coin {
+    top: 18px;
+    inset-inline-end: var(--ce);
+  }
+}
+@media (max-height: 520px) {
+  .film--large .film__cadre {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
     max-height: none;
   }
 }

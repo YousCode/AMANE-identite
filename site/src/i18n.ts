@@ -110,6 +110,8 @@ type Extra = {
   waGo: string;
   /** Si l'envoi échoue : la même demande, envoyée par WhatsApp. */
   waAlt: string;
+  /** Premier message proposé par le bouton WhatsApp de la barre du téléphone. */
+  waHi: string;
   /** Demande en trois étapes */
   stepNames: [string, string, string];
   next: string;
@@ -189,6 +191,7 @@ const extra: Record<Lang, Extra> = {
     wa: 'Écrire sur WhatsApp',
     waGo: 'Poursuivre sur WhatsApp',
     waAlt: 'Envoyer cette demande par WhatsApp',
+    waHi: 'Bonjour Amane, je vous écris depuis amane.paris.',
     stepNames: ['L’occasion', 'Le moment', 'Vous joindre'],
     next: 'Continuer',
     back: 'Retour',
@@ -298,6 +301,7 @@ const extra: Record<Lang, Extra> = {
     wa: 'Write on WhatsApp',
     waGo: 'Continue on WhatsApp',
     waAlt: 'Send this request on WhatsApp',
+    waHi: "Hello Amane, I'm writing from amane.paris.",
     stepNames: ['The occasion', 'The moment', 'Reaching you'],
     next: 'Continue',
     back: 'Back',
@@ -401,6 +405,7 @@ const extra: Record<Lang, Extra> = {
     wa: 'Escribir por WhatsApp',
     waGo: 'Continuar por WhatsApp',
     waAlt: 'Enviar esta solicitud por WhatsApp',
+    waHi: 'Hola Amane, les escribo desde amane.paris.',
     stepNames: ['La ocasión', 'El momento', 'Su contacto'],
     next: 'Continuar',
     back: 'Atrás',
@@ -507,6 +512,7 @@ const extra: Record<Lang, Extra> = {
     wa: 'راسلنا عبر واتساب',
     waGo: 'تابع عبر واتساب',
     waAlt: 'أرسل هذا الطلب عبر واتساب',
+    waHi: 'مرحبًا Amane، أكتب إليكم من amane.paris.',
     stepNames: ['المناسبة', 'الموعد', 'للتواصل معك'],
     next: 'متابعة',
     back: 'رجوع',

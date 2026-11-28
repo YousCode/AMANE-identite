@@ -117,9 +117,10 @@ export function Chapitre({ d, lang, index, children }: Props & { index: number; 
   const c = CHAPTERS[index];
   const id = `chapitre-${c.id}`;
   const film = SERVICES.find((s) => s.id === c.services[0])!.film;
+  // Un chapitre sur deux pose son titre en bas, côté début de ligne, plutôt qu'au centre.
   return (
     <section className="chapitre" id={id} data-tone="dark" aria-labelledby={`${id}-t`}>
-      <header className="chapitre__tete" data-drift>
+      <header className={`chapitre__tete${index % 2 ? ' cote' : ''}`} data-drift>
         <img
           className="chapitre__fond"
           src={asset(`img/${film}-poster.jpg`)}
@@ -158,15 +159,35 @@ type FilmProps = {
   flip?: boolean;
   /** Mention sous le texte (liste des cabinets partenaires). */
   note?: string;
+  /**
+   * Composition, pour que deux films voisins ne se ressemblent pas :
+   *  cadre  le film dans un cadre fileté, le texte à côté
+   *  arche  le film dans l'arche du logo, plus étroite, le texte à côté
+   *  large  le film d'un bord à l'autre de l'écran, le texte posé dessus
+   */
+  forme?: 'cadre' | 'arche' | 'large';
 };
 
 /**
  * Un service : son film dans un cadre fileté d'or, et à côté (en dessous sur téléphone) ce qu'il propose.
  * Le logotype reste dans l'angle du cadre, quel que soit le recadrage.
  */
-export function Film({ id, name, portrait, kicker, title, line, cta, onAsk, rank, flip, note }: FilmProps) {
+export function Film({
+  id,
+  name,
+  portrait,
+  kicker,
+  title,
+  line,
+  cta,
+  onAsk,
+  rank,
+  flip,
+  note,
+  forme = 'cadre',
+}: FilmProps) {
   return (
-    <article className={`film${flip ? ' flip' : ''}`} id={id} aria-labelledby={`${id}-t`}>
+    <article className={`film film--${forme}${flip ? ' flip' : ''}`} id={id} aria-labelledby={`${id}-t`}>
       <div className="film__cadre rv">
         <Loop name={name} portrait={portrait} />
         <div className="coin" aria-hidden="true">

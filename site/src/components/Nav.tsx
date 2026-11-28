@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { LANGS, LANG_META, type Dict, type Lang } from '../i18n';
 import { MarkA } from '../brand';
+import { WHATSAPP } from '../config';
 import { smooth, useScrollFrame } from '../ui';
 
 type Tone = 'dark' | 'bx' | 'page';
@@ -153,9 +154,27 @@ export function Nav({ d, lang }: { d: Dict; lang: Lang }) {
         </div>
       </div>
 
-      <a className={`btn fab${fabOn ? ' on' : ''}${fab.dark ? ' onbx' : ''}`} href="#demande" tabIndex={fabOn ? 0 : -1}>
-        {d.cta}
-      </a>
+      {/* Barre du téléphone : la demande, et WhatsApp en un geste. */}
+      <div className={`fab${fabOn ? ' on' : ''}${fab.dark ? ' onbx' : ''}`} aria-hidden={!fabOn}>
+        <a className="btn" href="#demande" tabIndex={fabOn ? 0 : -1}>
+          {d.cta}
+        </a>
+        {WHATSAPP && (
+          <a
+            className="btn fab__wa"
+            href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(d.waHi)}`}
+            target="_blank"
+            rel="noopener"
+            aria-label={d.wa}
+            tabIndex={fabOn ? 0 : -1}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+              <path d="M4.5 19.5l1.1-3.6A7.8 7.8 0 1 1 8.4 18.6z" strokeLinejoin="round" />
+            </svg>
+            <i aria-hidden="true" />
+          </a>
+        )}
+      </div>
     </>
   );
 }

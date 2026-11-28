@@ -12,6 +12,8 @@ import { Realisations } from './components/Realisations';
 import { Chapitre, Film, Flotte, Footer, Maison, Questions, Rituel, ServicesIndex } from './components/Sections';
 import { RequestForm } from './components/RequestForm';
 
+const FORMES = ['cadre', 'large', 'arche'] as const;
+
 export function App({ lang }: { lang: Lang }) {
   const d = dict(lang);
   const num = numerals(lang);
@@ -35,6 +37,15 @@ export function App({ lang }: { lang: Lang }) {
     document.querySelectorAll('.rv').forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
+
+  // Les films se suivent sans se ressembler : trois compositions en alternance, dans l'ordre de la page,
+  // et l'image change de côté d'un film à cadre (ou en arche) au suivant.
+  let k = 0;
+  let side = 0;
+  const mise = () => {
+    const forme = FORMES[k++ % FORMES.length];
+    return { forme, flip: forme !== 'large' && side++ % 2 === 1 };
+  };
 
   return (
     <>
@@ -66,7 +77,7 @@ export function App({ lang }: { lang: Lang }) {
                   cta={d.ask}
                   onAsk={() => setService(i)}
                   rank={num[ci]}
-                  flip={s.flip}
+                  {...mise()}
                   note={s.id === 'esthetique' ? cabinets : undefined}
                 />
               );
@@ -85,7 +96,7 @@ export function App({ lang }: { lang: Lang }) {
                 line={d.ip}
                 cta={d.cta}
                 rank={num[ci]}
-                flip
+                {...mise()}
               />
             )}
           </Chapitre>
