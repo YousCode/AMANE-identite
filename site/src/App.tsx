@@ -62,7 +62,7 @@ export function App({ lang }: { lang: Lang }) {
         <ServicesIndex d={d} lang={lang} />
         {CHAPTERS.map((c, ci) => (
           <Chapitre key={c.id} d={d} lang={lang} index={ci}>
-            {c.services.map((id) => {
+            {c.services.map((id, si) => {
               const i = SERVICES.findIndex((s) => s.id === id);
               const s = SERVICES[i];
               return (
@@ -78,6 +78,7 @@ export function App({ lang }: { lang: Lang }) {
                   onAsk={() => setService(i)}
                   rank={num[ci]}
                   {...mise()}
+                  ouvre={si === 0}
                   note={s.id === 'esthetique' ? cabinets : undefined}
                 />
               );

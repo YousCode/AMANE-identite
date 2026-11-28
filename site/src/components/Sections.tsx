@@ -131,6 +131,8 @@ export function Chapitre({ d, lang, index, children }: Props & { index: number; 
           <Title id={`${id}-t`} html={title} />
           <p className="lead rv">{text}</p>
         </div>
+        {/* Un filet d'or se trace au défilement et descend vers le film qui s'ouvre dessous. */}
+        <span className="chapitre__filet" aria-hidden="true" />
       </header>
       <div className="chapitre__films">{children}</div>
     </section>
@@ -159,6 +161,11 @@ type FilmProps = {
    *  large  le film d'un bord à l'autre de l'écran, le texte posé dessus
    */
   forme?: 'cadre' | 'arche' | 'large';
+  /**
+   * Premier film d'un chapitre : il arrive derrière deux vantaux bordeaux scellés du cachet,
+   * qui s'écartent au défilement pour le révéler (styles.css, « Vantaux »).
+   */
+  ouvre?: boolean;
 };
 
 /**
@@ -178,11 +185,23 @@ export function Film({
   flip,
   note,
   forme = 'cadre',
+  ouvre,
 }: FilmProps) {
   return (
-    <article className={`film film--${forme}${flip ? ' flip' : ''}`} id={id} aria-labelledby={`${id}-t`}>
+    <article
+      className={`film film--${forme}${flip ? ' flip' : ''}${ouvre ? ' film--ouvre' : ''}`}
+      id={id}
+      aria-labelledby={`${id}-t`}
+    >
       <div className="film__cadre rv">
         <Loop name={name} portrait={portrait} />
+        {ouvre && (
+          <span className="vantaux" aria-hidden="true">
+            <i className="vantail g" />
+            <i className="vantail d" />
+            <Sceau className="vantaux__sceau" />
+          </span>
+        )}
         <div className="coin" aria-hidden="true">
           {rank && (
             <p className="rang">
