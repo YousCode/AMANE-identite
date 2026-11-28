@@ -142,14 +142,14 @@ export function RequestForm({
   const sent = status === 'ok';
 
   return (
-    <section className="sec pierre demande" id="demande" data-tone="page" aria-labelledby="at">
+    <section className="sec demande" id="demande" data-tone="dark" aria-labelledby="at">
       <div className="wrap two">
         <div className="demande__cote">
           <p className="k eb rv">{d.ak}</p>
           <Title id="at" html={d.at} />
           <p className="lead rv">{d.ap}</p>
 
-          <div className="rv" aria-hidden="true">
+          <div className="demande__billet rv" aria-hidden="true">
             <div className={`billet${sent ? ' scelle' : ''}`}>
               <div className="billet__plaque">
                 <MarkA />
@@ -170,7 +170,7 @@ export function RequestForm({
             <div className="contact rv">
               {WHATSAPP && (
                 <a
-                  className="link"
+                  className="btn onbx wa"
                   href={waLink(WA_HELLO[lang](options[service] ?? d.other))}
                   target="_blank"
                   rel="noopener"

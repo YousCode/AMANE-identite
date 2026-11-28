@@ -4245,149 +4245,123 @@ html:not(.js) .vantaux {
   }
 }
 
-/* ───── Nos services : une carte par service ───── */
-.sec.services {
-  padding-top: clamp(72px, 9vw, 140px);
-  padding-bottom: clamp(72px, 9vw, 140px);
-}
-.services__tete {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: clamp(20px, 4vw, 72px);
-  align-items: end;
-}
-.services__tete .lead {
-  margin-top: 0;
-}
-.services__grille {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: clamp(18px, 2.2vw, 32px);
-  margin-top: clamp(40px, 5vw, 72px);
-  list-style: none;
-}
-.service {
-  display: flex;
-  flex-direction: column;
-  background: var(--pierre);
-  border: 1px solid var(--filet);
-  transition:
-    border-color 0.5s var(--ease),
-    box-shadow 0.5s var(--ease);
-}
-.service:hover {
-  border-color: rgba(var(--or-rgb), 0.7);
-  box-shadow: 0 30px 60px -40px rgba(var(--bx-rgb), 0.55);
-}
-.service__image {
+/* ───── La maison : le manifeste, puis l'arche qui s'ouvre sur Paris ─────
+   Les mots du manifeste s'allument au défilement ; l'arche s'élargit jusqu'à l'écran (src/story.ts). */
+.maison {
   position: relative;
-  display: block;
-  aspect-ratio: 4 / 3;
+  background: var(--papier);
+  padding: clamp(96px, 12vw, 190px) 0 clamp(80px, 10vw, 150px);
+}
+.maison__recit {
+  max-width: min(1120px, calc(100% - var(--cl) - var(--cr)));
+  margin: 0 auto;
+  text-align: center;
+}
+.maison__titre {
+  max-width: 17ch;
+  margin: 0 auto;
+  font-size: clamp(38px, 5.4vw, max(88px, 4.4vw));
+  line-height: 1.03;
+  letter-spacing: -0.015em;
+}
+html[dir='rtl'] .maison__titre {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.maison__texte {
+  max-width: 32ch;
+  margin: clamp(28px, 3.4vw, 52px) auto 0;
+  font-family: var(--display);
+  font-size: clamp(22px, 2.3vw, max(38px, 1.9vw));
+  line-height: 1.42;
+  color: var(--noir);
+}
+.maison__ecran {
+  position: relative;
+  margin-top: clamp(64px, 8vw, 128px);
+}
+.maison__fenetre {
+  position: relative;
+  height: min(86svh, 58vw);
+  min-height: 440px;
   overflow: hidden;
   background: var(--lie);
 }
-/* L'image se règle au défilement (src/story.ts) : pas de transition CSS qui la retarderait. */
-.service__image img {
+.maison__fenetre video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.service__chap {
+.maison__ecran .maison__sceau {
   position: absolute;
-  inset-inline-start: 14px;
-  bottom: 12px;
-  padding: 4px 12px;
-  background: rgba(var(--lie-rgb), 0.78);
-  color: var(--pierre);
-  font-size: 11px;
-  letter-spacing: var(--track-k);
-  text-transform: uppercase;
+  z-index: 2;
+  left: 50%;
+  top: 0;
+  width: clamp(84px, 8vw, 130px);
+  height: auto;
+  transform: translate(-50%, -50%);
 }
-.service__corps {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: clamp(18px, 1.8vw, 26px);
+.maison__ecran figcaption {
+  max-width: var(--wrap);
+  margin: 18px auto 0;
+  padding: 0 var(--cr) 0 var(--cl);
+  font-size: 13.5px;
+  color: var(--gris);
+  text-align: center;
 }
-.service h3 {
-  font-size: clamp(24px, 1.9vw, 32px);
-  line-height: 1.15;
-}
-.service h3 a:hover {
-  color: var(--bx);
-}
-.service p {
-  margin-top: 10px;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--encre);
-}
-.service__actions {
-  display: flex;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 20px;
-}
-.service__actions .btn {
-  flex: 1;
-  min-height: 46px;
-  padding: 0 16px;
-  font-size: 11.5px;
-}
-.service__actions .service__wa {
-  position: relative;
-  flex: 0 0 46px;
-  padding: 0;
-}
-.service__wa svg {
-  width: 20px;
-  height: 20px;
-}
-.service__wa i {
-  position: absolute;
-  top: 9px;
-  inset-inline-end: 9px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--or);
+.maison .promises {
+  margin-top: clamp(56px, 7vw, 110px);
+  padding: 0 var(--cr) 0 var(--cl);
 }
 @media (max-width: 760px) {
-  .services__tete {
-    grid-template-columns: 1fr;
+  .maison__fenetre {
+    height: 74svh;
+    min-height: 0;
   }
-  .services__grille {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+  .maison__texte {
+    max-width: none;
   }
-  .service__image {
-    aspect-ratio: 4 / 5;
-  }
-  .service__corps {
-    padding: 14px 12px 12px;
-  }
-  .service h3 {
-    font-size: 19px;
-  }
-  .service p {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    font-size: 13.5px;
-  }
-  .service__actions {
-    flex-direction: column;
-    padding-top: 14px;
-  }
-  .service__actions .btn {
-    min-height: 44px;
-    padding: 0 8px;
-    font-size: 10.5px;
-    letter-spacing: 0.12em;
-  }
-  .service__actions .service__wa {
-    flex-basis: 44px;
-    width: 100%;
+}
+
+/* ───── La demande : le dernier chapitre, sur le bordeaux de la porte ─────
+   Le site s'ouvre et se referme sur la même couleur. Le formulaire est une carte de papier, bien lisible ;
+   WhatsApp est un vrai bouton. Le billet décoratif reste sur grand écran. */
+.sec.demande {
+  background: var(--lie);
+  color: var(--pierre);
+}
+.demande__cote > .k {
+  color: rgba(var(--pierre-rgb), 0.7);
+}
+.demande__cote h2,
+.demande__cote h2 em {
+  color: var(--pierre);
+}
+.demande__cote .lead {
+  color: rgba(var(--pierre-rgb), 0.84);
+}
+.demande .card {
+  background: var(--papier);
+  color: var(--encre);
+  box-shadow:
+    0 0 0 1px rgba(var(--or-rgb), 0.4),
+    0 60px 110px -60px rgba(0, 0, 0, 0.65);
+}
+.demande .contact {
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: clamp(26px, 3vw, 40px);
+}
+.demande .contact .link {
+  color: var(--pierre);
+}
+.demande .contact .btn.wa {
+  min-height: 50px;
+}
+@media (max-width: 1020px) {
+  .demande__billet {
+    display: none;
   }
 }

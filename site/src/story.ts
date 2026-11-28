@@ -214,12 +214,41 @@ export function startStory(): () => void {
       // ─── La maison ───
       const maison = document.getElementById('maison');
       if (maison) {
-        const vue = own(maison.querySelector('.maison__vue'))[0];
-        gsap.from(vue, {
-          ...(grand ? { clipPath: 'inset(100% 0% 0% 0%)' } : { y: 60, opacity: 0 }),
-          ease: 'power2.out',
-          scrollTrigger: { trigger: vue, start: 'top 90%', end: 'top 45%', scrub: 0.6 },
-        });
+        // Le manifeste : ses mots s'allument un à un, au rythme du défilement, comme une voix qui raconte.
+        const texte = maison.querySelector('.maison__texte');
+        gsap.fromTo(
+          $('.mm', maison),
+          { opacity: 0.12 },
+          {
+            opacity: 1,
+            stagger: 0.1,
+            ease: 'none',
+            scrollTrigger: { trigger: texte, start: 'top 82%', end: 'bottom 48%', scrub: true },
+          },
+        );
+        // L'arche s'élargit jusqu'à occuper l'écran : on entre dans Paris.
+        const fenetre = maison.querySelector('.maison__fenetre');
+        const entree = { trigger: fenetre, start: 'top 88%', end: 'top 12%', scrub: true };
+        gsap.fromTo(
+          fenetre,
+          {
+            clipPath: grand
+              ? 'inset(0% 37% 0% 37% round 999px 999px 0px 0px)'
+              : 'inset(0% 15% 0% 15% round 999px 999px 0px 0px)',
+          },
+          { clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)', ease: 'none', scrollTrigger: entree },
+        );
+        gsap.fromTo(
+          fenetre?.querySelector('video') ?? [],
+          { scale: 1.3 },
+          { scale: 1, ease: 'none', scrollTrigger: entree },
+        );
+        // Le cachet tourne et s'efface quand l'arche s'ouvre.
+        gsap.fromTo(
+          maison.querySelector('.maison__sceau'),
+          { xPercent: -50, yPercent: -50, rotation: -25, opacity: 1 },
+          { rotation: 40, opacity: 0, ease: 'none', scrollTrigger: { ...entree, end: 'top 35%' } },
+        );
         const promesses = own($('.promises > div', maison));
         gsap.from(promesses, {
           opacity: 0,
@@ -230,27 +259,6 @@ export function startStory(): () => void {
           scrollTrigger: { trigger: maison.querySelector('.promises'), start: 'top 85%', once: true },
         });
       }
-
-      // ─── Nos services : les cartes se posent en vague, leur image se règle comme une focale ───
-      $('#services .service').forEach((carte, k) => {
-        gsap.from(carte, {
-          opacity: 0,
-          y: 70,
-          duration: 1,
-          delay: (k % (grand ? 4 : 2)) * 0.1,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: carte, start: 'top 92%', once: true },
-        });
-        gsap.fromTo(
-          carte.querySelector('.service__image img'),
-          { scale: 1.25 },
-          {
-            scale: 1,
-            ease: 'none',
-            scrollTrigger: { trigger: carte, start: 'top bottom', end: 'top 35%', scrub: true },
-          },
-        );
-      });
 
       // ─── La flotte : les voitures se rangent, chacune avec un léger angle ───
       const voitures = own($('#flotte .fleet figure'));

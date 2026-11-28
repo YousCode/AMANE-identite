@@ -1,14 +1,18 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { CHAPTERS, FLEET, SERVICES, SLOGAN, numerals, type Dict, type Lang } from '../i18n';
+import { CHAPTERS, FLEET, SLOGAN, numerals, type Dict, type Lang } from '../i18n';
 import { Logotype, Sceau } from '../brand';
-import { WHATSAPP, asset } from '../config';
-import { WA_HELLO, waLink } from '../whatsapp';
+import { asset } from '../config';
 import { Rich, Title } from '../ui';
 import { Loop } from './Loop';
 
 type Props = { d: Dict; lang: Lang };
 
-/** Deuxième écran : qui est Amane. Le film des arcades de Rivoli tient dans l'arche du logo, scellé par le cachet. */
+/**
+ * Deuxième temps de l'histoire, juste après la porte : la maison se présente.
+ * Un manifeste en grand, dont les mots s'allument au fil du défilement, comme une voix qui raconte ;
+ * puis l'arche du logo, où passent les arcades de Rivoli, s'élargit jusqu'à occuper l'écran :
+ * on entre dans Paris, et le premier chapitre commence. Le mouvement est mené par src/story.ts.
+ */
 export function Maison({ d, lang }: Props) {
   const num = numerals(lang);
   const promises: [string, string][] = [
@@ -17,27 +21,26 @@ export function Maison({ d, lang }: Props) {
     [d.p3t, d.p3],
   ];
   return (
-    <section className="sec maison" id="maison" data-tone="page" aria-labelledby="mt">
-      <div className="wrap">
-        <div className="maison__haut">
-          <div>
-            <p className="k eb rv">{d.mk}</p>
-            <Title id="mt" html={d.mt} />
-            <p className="lead rv">{d.mp}</p>
-            <a className="link rv" href="#services">
-              {d.cta2}
-            </a>
-          </div>
-          <figure className="maison__vue rv">
-            <div className="maison__cadre" data-drift>
-              <div className="arche">
-                <Loop name="rivoli" />
-              </div>
-              <Sceau className="maison__sceau" />
-            </div>
-            <figcaption>{d.bp}</figcaption>
-          </figure>
+    <section className="maison" id="maison" data-tone="page" aria-labelledby="mt">
+      <div className="maison__recit">
+        <p className="k eb rv">{d.mk}</p>
+        <Title id="mt" html={d.mt} className="maison__titre" />
+        <p className="maison__texte">
+          {d.mp.split(/\s+/).map((mot, i) => (
+            <span className="mm" key={i}>
+              {mot}{' '}
+            </span>
+          ))}
+        </p>
+      </div>
+      <figure className="maison__ecran">
+        <div className="maison__fenetre">
+          <Loop name="rivoli" />
         </div>
+        <Sceau className="maison__sceau" />
+        <figcaption>{d.bp}</figcaption>
+      </figure>
+      <div className="wrap">
         <div className="promises">
           {promises.map(([t, p], i) => (
             <div className="rv" key={i}>
@@ -47,78 +50,6 @@ export function Maison({ d, lang }: Props) {
             </div>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-/**
- * Nos services : une carte par service, dans l'ordre des chapitres. L'image mène au film du service ;
- * « Demander ce service » le choisit dans le formulaire ; WhatsApp ouvre la conversation, le service déjà nommé.
- */
-export function ServicesIndex({ d, lang, onService }: Props & { onService: (i: number) => void }) {
-  const num = numerals(lang);
-  const cartes = CHAPTERS.flatMap((c, ci) =>
-    c.services.map((id) => ({ ci, i: SERVICES.findIndex((s) => s.id === id) })),
-  );
-  return (
-    <section className="sec services" id="services" data-tone="page" aria-labelledby="st">
-      <div className="wrap">
-        <div className="services__tete">
-          <div>
-            <p className="k eb rv">{d.sk}</p>
-            <Title id="st" html={d.st} />
-          </div>
-          <p className="lead rv">{d.sn}</p>
-        </div>
-        <ol className="services__grille">
-          {cartes.map(({ ci, i }) => {
-            const s = SERVICES[i];
-            const [nom, ligne] = d[s.key];
-            return (
-              <li className="service" key={s.id}>
-                <a className="service__image" href={`#${s.id}`} tabIndex={-1} aria-hidden="true">
-                  <img
-                    src={asset(`img/${s.film}-poster.jpg`)}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    width={960}
-                    height={540}
-                  />
-                  <span className="service__chap">
-                    {d.chap} {num[ci]}
-                  </span>
-                </a>
-                <div className="service__corps">
-                  <h3>
-                    <a href={`#${s.id}`}>{nom}</a>
-                  </h3>
-                  <p>{ligne}</p>
-                  <div className="service__actions">
-                    <a className="btn" href="#demande" onClick={() => onService(i)}>
-                      {d.ask}
-                    </a>
-                    {WHATSAPP && (
-                      <a
-                        className="btn ghost service__wa"
-                        href={waLink(WA_HELLO[lang](nom))}
-                        target="_blank"
-                        rel="noopener"
-                        aria-label={`${d.wa} — ${nom}`}
-                      >
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                          <path d="M4.5 19.5l1.1-3.6A7.8 7.8 0 1 1 8.4 18.6z" strokeLinejoin="round" />
-                        </svg>
-                        <i aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
       </div>
     </section>
   );
