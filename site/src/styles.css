@@ -4003,37 +4003,106 @@ html:not(.js) .vitrine__plan {
   }
 }
 
-/* ───── Ouverture de chapitre en scène, et vantaux du premier film ─────
-   Trois temps, tous liés au défilement du navigateur (animation-timeline : view()), donc fluides et
-   réversibles : rien n'est épinglé, le doigt garde la main.
-   1. Le chiffre du chapitre monte et s'éclaire derrière le titre ; un filet d'or descend vers le film.
-   2. Le premier film du chapitre arrive fermé par deux vantaux bordeaux, scellés du cachet de la maison.
-   3. Les vantaux s'écartent, le cachet s'efface, et le film se pose.
-   Sans prise en charge de ces animations, les vantaux s'ouvrent à l'arrivée du film dans l'écran. */
-.chapitre__tete {
-  padding-bottom: clamp(96px, 11vw, 170px);
-}
-.chapitre__filet {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  height: clamp(64px, 8vw, 130px);
-  background: linear-gradient(180deg, var(--or), rgba(var(--or-rgb), 0));
-  transform-origin: top;
-}
-.chapitre__tete.cote .chapitre__filet {
-  left: auto;
-  inset-inline-start: max(var(--cs), calc((100vw - var(--wrap)) / 2));
-}
-.film--ouvre {
-  padding-top: clamp(16px, 2vw, 32px);
-}
-.film--ouvre.film--large {
-  margin-top: clamp(16px, 2vw, 32px);
+/* ───── Le récit en mouvement ─────
+   Les mouvements sont menés par src/story.ts (GSAP + ScrollTrigger), au rythme du défilement du navigateur :
+   rien n'est épinglé, aucun défilement adouci, le doigt garde la main. Ici, seulement les formes et les couleurs. */
+
+/* Chaque chapitre est un peu plus chaud que le précédent : la nuit de l'arrivée cède au velours.
+   --ton va de 0 (chapitre I) à 1 (chapitre VII), posé par src/components/Sections.tsx. */
+.chapitre {
+  background: var(--lie);
+  background: color-mix(in srgb, var(--bx) calc(var(--ton, 0) * 80%), var(--lie));
 }
 
-/* Les vantaux */
+/* Ouverture de chapitre : une ligne, sobre. Un filet d'or, le chiffre en italique, le titre, une phrase. */
+.chapitre__tete {
+  display: block;
+  padding: clamp(76px, 8vw, 124px) var(--cr) clamp(34px, 4vw, 60px) var(--cl);
+  text-align: start;
+  border-top: 0;
+  overflow: visible;
+}
+.chapitre__regle {
+  display: block;
+  height: 1px;
+  max-width: var(--wrap);
+  margin: 0 auto clamp(26px, 3vw, 44px);
+  background: linear-gradient(90deg, var(--or), rgba(var(--or-rgb), 0.12));
+  transform-origin: left;
+}
+html[dir='rtl'] .chapitre__regle {
+  background: linear-gradient(270deg, var(--or), rgba(var(--or-rgb), 0.12));
+  transform-origin: right;
+}
+.chapitre__grille {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(18px, 3vw, 56px);
+  align-items: end;
+  max-width: var(--wrap);
+  margin: 0 auto;
+}
+.chapitre__num {
+  position: static;
+  transform: none;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(58px, 6.4vw, 112px);
+  line-height: 0.82;
+  letter-spacing: 0;
+  color: var(--or);
+  -webkit-text-stroke: 0;
+  white-space: nowrap;
+  user-select: none;
+}
+.chapitre__tete .k {
+  display: block;
+  margin-bottom: 14px;
+  color: rgba(var(--pierre-rgb), 0.66);
+}
+.chapitre__tete .k::before {
+  display: none;
+}
+.chapitre__tete h2 {
+  margin: 0;
+  max-width: none;
+  font-size: clamp(34px, 3.7vw, max(62px, 3.1vw));
+  line-height: 1.04;
+}
+.chapitre__tete .lead {
+  margin: 0;
+  max-width: 40ch;
+  font-size: clamp(15.5px, 1.05vw, max(18px, 0.86vw));
+  line-height: 1.7;
+  color: rgba(var(--pierre-rgb), 0.78);
+}
+@media (max-width: 900px) {
+  .chapitre__grille {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .chapitre__tete .lead {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 760px) {
+  .chapitre__tete {
+    padding: 60px var(--gr) 22px var(--gl);
+  }
+  .chapitre__num {
+    font-size: 54px;
+  }
+  .chapitre__tete h2 {
+    font-size: clamp(30px, 8.4vw, 40px);
+  }
+}
+
+/* Les films : leur mouvement est mené au défilement ; aucune transition CSS ne doit le retarder. */
+.js .film__cadre video {
+  transition: none;
+}
+
+/* Les vantaux du premier film de chaque chapitre : la porte cochère, en bordeaux et filets d'or */
 .vantaux {
   position: absolute;
   inset: 0;
@@ -4046,7 +4115,6 @@ html:not(.js) .vitrine__plan {
   top: 0;
   bottom: 0;
   width: 50.5%;
-  transition: transform 1.7s var(--ease-io) 0.15s;
 }
 .vantail.g {
   left: 0;
@@ -4058,7 +4126,6 @@ html:not(.js) .vitrine__plan {
   background: linear-gradient(270deg, var(--lie) 0%, var(--bx) 100%);
   box-shadow: inset 1px 0 0 rgba(var(--or-rgb), 0.75);
 }
-/* Les moulures de la porte cochère, en filets d'or */
 .vantail::before,
 .vantail::after {
   content: '';
@@ -4081,141 +4148,21 @@ html:not(.js) .vitrine__plan {
   width: clamp(64px, 7vw, 108px);
   height: auto;
   transform: translate(-50%, -50%);
-  transition:
-    opacity 0.7s var(--ease),
-    transform 1.2s var(--ease);
 }
-.film__cadre.in .vantail.g {
-  transform: translateX(-101%);
+/* Sans script : la porte est ouverte. */
+html:not(.js) .vantaux {
+  display: none;
 }
-.film__cadre.in .vantail.d {
-  transform: translateX(101%);
-}
-.film__cadre.in .vantaux__sceau {
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(1.3);
-}
-/* Dans l'arche, les vantaux suivent sa forme (le cadre les découpe déjà). */
 
+/* La page d'un site défile dans sa fenêtre (vitrine) : frise nommée, voir « Vitrine des sites ». */
 @supports (animation-timeline: view()) {
-  /* Les cadres coupent ce qui dépasse (overflow) : ils deviendraient la référence de view() pour leur
-     contenu. Chaque animation suit donc une frise nommée, posée sur le cadre lui-même, qui suit la page. */
-  .chapitre__tete {
-    view-timeline: --tete block;
-  }
-  .film__cadre {
-    view-timeline: --cadre block;
-  }
   .vitrine__fenetre {
     view-timeline: --fenetre block;
   }
-  .js .chapitre__num {
-    animation: chapitre-num linear both;
-    animation-timeline: --tete;
-    animation-range: entry 10% cover 50%;
-  }
-  .js .chapitre__tete.cote .chapitre__num {
-    animation-name: chapitre-num-cote;
-  }
-  .js .chapitre__filet {
-    animation: chapitre-filet linear both;
-    animation-timeline: --tete;
-    animation-range: entry 60% cover 70%;
-  }
-  /* Les vantaux s'ouvrent pendant que le film monte dans l'écran, et se referment si l'on remonte. */
-  .js .vantail,
-  .js .vantaux__sceau {
-    transition: none;
-    animation: linear both;
-    animation-timeline: --cadre;
-    animation-range: entry 35% cover 52%;
-  }
-  .js .vantail.g {
-    animation-name: vantail-g;
-  }
-  .js .vantail.d {
-    animation-name: vantail-d;
-  }
-  .js .vantaux__sceau {
-    animation-name: vantaux-sceau;
-    animation-range: entry 30% cover 40%;
-  }
-  .js .film--ouvre video {
-    transition: none;
-    animation: film-pose linear both;
-    animation-timeline: --cadre;
-    animation-range: entry 35% cover 60%;
-  }
 }
-@keyframes chapitre-num {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -18%) scale(0.82);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, -46%) scale(1);
-  }
-}
-@keyframes chapitre-num-cote {
-  from {
-    opacity: 0;
-    transform: translateY(-18%) scale(0.82);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(-46%) scale(1);
-  }
-}
-@keyframes chapitre-filet {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-@keyframes vantail-g {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-101%);
-  }
-}
-@keyframes vantail-d {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(101%);
-  }
-}
-@keyframes vantaux-sceau {
-  from {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.35);
-  }
-}
-@keyframes film-pose {
-  from {
-    transform: scale(1.18);
-  }
-  to {
-    transform: scale(1);
-  }
-}
+
 @media (prefers-reduced-motion: reduce) {
   .vantaux {
     display: none;
-  }
-  .js .chapitre__num,
-  .js .chapitre__filet,
-  .js .film--ouvre video {
-    animation: none;
   }
 }

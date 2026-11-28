@@ -21,6 +21,19 @@ export function App({ lang }: { lang: Lang }) {
   const cabinets = CABINETS.length ? `${d.eList} : ${CABINETS.join(' · ')}` : undefined;
 
   useScenes();
+  // Le récit en mouvement (src/story.ts, avec GSAP) : chargé à part, une fois la page affichée.
+  // Ce qu'il anime quitte l'apparition simple ci-dessous.
+  useEffect(() => {
+    let dead = false;
+    let undo: (() => void) | undefined;
+    import('./story').then(({ startStory }) => {
+      if (!dead) undo = startStory();
+    });
+    return () => {
+      dead = true;
+      undo?.();
+    };
+  }, []);
 
   // Apparition des blocs à l'entrée dans l'écran, une seule fois.
   // Le défilement reste celui du navigateur (molette, pavé, doigt) : aucun lissage ajouté par-dessus.

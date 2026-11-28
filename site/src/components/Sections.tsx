@@ -1,4 +1,4 @@
-import { useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
+import { useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react';
 import type { ReactNode } from 'react';
 import { CHAPTERS, FLEET, SERVICES, SLOGAN, numerals, type Dict, type Lang } from '../i18n';
 import { Logotype, Sceau } from '../brand';
@@ -109,30 +109,37 @@ export function ServicesIndex({ d, lang }: Props) {
 }
 
 /**
- * Un chapitre : une page de titre (le numéro immense filé d'or, le titre, une phrase), sans image :
- * chaque film reste la seule image de son passage. Puis ses films, l'un après l'autre, sur le bordeaux profond de la maison.
- * Tout se lit en défilant, rien n'est épinglé.
+ * Un chapitre : une ouverture sobre sur une ligne (un filet d'or, le chiffre en italique, le titre, une phrase),
+ * puis ses films. Chaque chapitre est un peu plus chaud que le précédent (--ton) : la nuit de l'arrivée cède
+ * au velours. Le mouvement d'entrée change d'un chapitre à l'autre (src/story.ts, data-entree).
  */
 export function Chapitre({ d, lang, index, children }: Props & { index: number; children: ReactNode }) {
   const [title, text] = d.chapters[index];
   const c = CHAPTERS[index];
   const id = `chapitre-${c.id}`;
-  // Un chapitre sur deux pose son titre au début de la ligne, et son numéro de l'autre côté.
+  const num = numerals(lang)[index];
   return (
-    <section className="chapitre" id={id} data-tone="dark" aria-labelledby={`${id}-t`}>
-      <header className={`chapitre__tete${index % 2 ? ' cote' : ''}`}>
-        <span className="chapitre__num" aria-hidden="true">
-          {numerals(lang)[index]}
-        </span>
-        <div className="wrap">
-          <p className="k rv">
-            {d.chap} {numerals(lang)[index]}
-          </p>
-          <Title id={`${id}-t`} html={title} />
-          <p className="lead rv">{text}</p>
+    <section
+      className="chapitre"
+      id={id}
+      data-tone="dark"
+      aria-labelledby={`${id}-t`}
+      style={{ '--ton': (index / (CHAPTERS.length - 1)).toFixed(3) } as CSSProperties}
+    >
+      <header className="chapitre__tete" data-entree={index % 4}>
+        <span className="chapitre__regle" aria-hidden="true" />
+        <div className="chapitre__grille">
+          <span className="chapitre__num" aria-hidden="true">
+            {num}
+          </span>
+          <div>
+            <p className="k">
+              {d.chap} {num}
+            </p>
+            <Title id={`${id}-t`} html={title} />
+          </div>
+          <p className="lead">{text}</p>
         </div>
-        {/* Un filet d'or se trace au défilement et descend vers le film qui s'ouvre dessous. */}
-        <span className="chapitre__filet" aria-hidden="true" />
       </header>
       <div className="chapitre__films">{children}</div>
     </section>
