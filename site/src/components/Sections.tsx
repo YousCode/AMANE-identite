@@ -4,6 +4,7 @@ import { Logotype, Sceau } from '../brand';
 import { asset } from '../config';
 import { Rich, Title } from '../ui';
 import { Loop } from './Loop';
+import { PAGES } from '../seo';
 
 type Props = { d: Dict; lang: Lang };
 
@@ -306,6 +307,13 @@ export function Footer({ d }: { d: Dict }) {
         <a className="link" href="#demande">
           {d.cta}
         </a>
+      </nav>
+      <nav className="pied__services" aria-label="Nos services à Paris">
+        {PAGES.map((p) => (
+          <a key={p.slug} href={`/${p.slug}/`}>
+            {p.h1}
+          </a>
+        ))}
       </nav>
       <p className="cp">© 2026 Amane</p>
     </footer>

@@ -11,7 +11,7 @@ const dist = path.join(root, 'dist');
 // même un déploiement d'aperçu doit désigner le domaine officiel. SITE_URL permet de la remplacer (tests locaux).
 const site = (process.env.SITE_URL || 'https://amane.paris').replace(/\/+$/, '');
 
-const { render, LANGS, LANG_META } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
+const { render, renderPages, LANGS, LANG_META } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 if (!template.includes('<!--app-->') || !template.includes('<!--head-->'))
   throw new Error('Gabarit index.html : repères absents');
@@ -27,6 +27,15 @@ for (const lang of LANGS) {
   fs.writeFileSync(out, page);
   console.log(`${LANG_META[lang].path.padEnd(5)} ${(Buffer.byteLength(page) / 1024).toFixed(1)} Ko`);
 }
+
+// Pages de service (référencement), en français : /<slug>/index.html.
+const pages = renderPages(site);
+for (const p of pages) {
+  const out = path.join(dist, p.slug, 'index.html');
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, p.html);
+}
+console.log(`${pages.length} pages de service`);
 
 const today = new Date().toISOString().slice(0, 10);
 const alternates = LANGS.map(
@@ -44,6 +53,7 @@ ${alternates}
     <xhtml:link rel="alternate" hreflang="x-default" href="${site}/"/>
   </url>`,
 ).join('\n')}
+${pages.map((p) => `  <url>\n    <loc>${site}/${p.slug}/</loc>\n    <lastmod>${today}</lastmod>\n  </url>`).join('\n')}
 </urlset>
 `,
 );

@@ -181,7 +181,7 @@ export function Hero({ d }: { d: Dict }) {
         <div className="copy">
           <p className="k">{d.hk}</p>
           <Title as="p" className="devise" lang="en" html={SLOGAN[0]} />
-          <Title as="h1" id="h1" html={d.h1} />
+          <Title as="h1" id="h1" html={d.h1} cache={d.metaTitle.split('|')[0].trim()} />
           <a className="btn onbx rv" href="#demande">
             {d.cta}
           </a>

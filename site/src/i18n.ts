@@ -171,9 +171,9 @@ export type Dict = Base & Extra;
 
 const extra: Record<Lang, Extra> = {
   fr: {
-    metaTitle: 'Amane — Conciergerie privée à Paris | Voitures & chauffeurs',
+    metaTitle: 'Amane — Conciergerie de luxe à Paris | Chauffeur & voitures',
     metaDesc:
-      "Conciergerie privée à Paris : voitures d'exception, chauffeur, séjours, immobilier, tables et événements. Un seul interlocuteur, sur rendez-vous.",
+      "Conciergerie privée de luxe à Paris : chauffeur privé, location de voitures d'exception, van VIP aéroport, séjours, tables et événements. Réponse sous 24 h.",
     skip: 'Aller au contenu',
     langLabel: 'Langue',
     doorAlt: "Porte cochère bordeaux d'un immeuble haussmannien, à Paris, la nuit",

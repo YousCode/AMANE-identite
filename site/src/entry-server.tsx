@@ -2,6 +2,7 @@ import { renderToString } from 'react-dom/server';
 import { App } from './App';
 import { LANGS, LANG_META, SERVICES, dict, plain, type Lang } from './i18n';
 import { CONTACT_EMAIL, WHATSAPP } from './config';
+import { renderService, PAGES } from './PageService';
 import bodoni from '@fontsource/bodoni-moda/files/bodoni-moda-latin-400-normal.woff2?url';
 import jost from '@fontsource/jost/files/jost-latin-400-normal.woff2?url';
 
@@ -18,7 +19,8 @@ function structuredData(lang: Lang, site: string) {
     slogan: plain(d.h1),
     url,
     image: `${site}/og.jpg`,
-    logo: `${site}/favicon.svg`,
+    logo: `${site}/img/logo-amane.png`,
+    priceRange: '€€€€',
     address: { '@type': 'PostalAddress', addressLocality: 'Paris', postalCode: '75016', addressCountry: 'FR' },
     areaServed: [
       { '@type': 'City', name: 'Paris' },
@@ -111,6 +113,11 @@ function head(lang: Lang, site: string) {
 
 export function render(lang: Lang, site: string) {
   return { html: renderToString(<App lang={lang} />), head: head(lang, site), dir: LANG_META[lang].dir };
+}
+
+/** Pages de service (référencement) : HTML statique complet, une par service. */
+export function renderPages(site: string) {
+  return PAGES.map((p) => ({ slug: p.slug, html: renderService(p, site, { bodoni, jost }) }));
 }
 
 export { LANGS, LANG_META };

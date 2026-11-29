@@ -10,12 +10,15 @@ export function Title({
   id,
   className = '',
   lang,
+  cache,
 }: {
   as?: 'h1' | 'h2' | 'h3' | 'p';
   html: string;
   id?: string;
   className?: string;
   lang?: string;
+  /** Texte lu par les moteurs et les lecteurs d'écran, invisible à l'œil (ex. « Amane — Conciergerie privée à Paris »). */
+  cache?: string;
 }) {
   let i = 0;
   const words = (text: string, key: string): ReactNode[] =>
@@ -37,6 +40,7 @@ export function Title({
   return createElement(
     as,
     { id, lang, className: `split rv ${className}`.trim() },
+    cache ? <span className="vh" key="cache">{cache + ' — '}</span> : null,
     parts.map((part, k) => {
       const m = /^<em>(.*)<\/em>$/.exec(part);
       return m ? <em key={k}>{words(m[1], 'e' + k)}</em> : words(part, 'p' + k);

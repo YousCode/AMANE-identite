@@ -1321,6 +1321,20 @@ html[dir='rtl'] .f input[dir='ltr'] {
   flex-wrap: wrap;
   margin-top: 30px;
 }
+/* Les pages de service (référencement), en petit sous la navigation. */
+.pied .pied__services {
+  gap: 6px 18px;
+  margin: 26px auto 0;
+  max-width: 920px;
+  font-size: 13px;
+}
+.pied__services a {
+  color: rgba(var(--pierre-rgb), 0.72);
+  text-decoration: none;
+}
+.pied__services a:hover {
+  color: var(--or);
+}
 .pied .cp {
   margin-top: 36px;
   padding-top: 22px;
