@@ -1,6 +1,6 @@
 # Amane — dossier api/ de l'hébergement OVH.
 #
-# Seul lead.php doit répondre au web. Le dossier _lib/ contient le reste du
+# Seuls lead.php (formulaire) et crm.php (relais du CRM) répondent au web. Le dossier _lib/ contient le reste du
 # code : aucun accès HTTP direct, quelle que soit l'adresse demandée.
 #
 # Volontairement sans mod_rewrite : des règles de réécriture ici remplaceraient,

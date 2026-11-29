@@ -52,12 +52,14 @@ jobs:
           UTILISATEUR: ${{ vars.OVH_FTP_USER || secrets.OVH_FTP_USER }}
           MOT_DE_PASSE: ${{ secrets.OVH_FTP_PASSWORD || vars.OVH_FTP_PASSWORD }}
           DESTINATAIRE: ${{ vars.LEAD_TO_EMAIL || secrets.LEAD_TO_EMAIL }}
+          CRM: ${{ vars.CRM_URL || secrets.CRM_URL }}
         run: |
           ok=false; [ -n "$SERVEUR" ] && ok=true
           echo "ftp=$ok" >> "$GITHUB_OUTPUT"
-          f=false; [ -n "$DESTINATAIRE" ] && f=true
+          # La configuration est écrite dès que l'e-mail ou le CRM (formulaire, relais amane.paris/crm) est réglé.
+          f=false; { [ -n "$DESTINATAIRE" ] || [ -n "$CRM" ]; } && f=true
           echo "formulaire=$f" >> "$GITHUB_OUTPUT"
-          for n in SERVEUR UTILISATEUR MOT_DE_PASSE DESTINATAIRE; do
+          for n in SERVEUR UTILISATEUR MOT_DE_PASSE DESTINATAIRE CRM; do
             if [ -n "${!n}" ]; then echo "$n : renseigné"; else echo "$n : absent"; fi
           done
           if [ "$ok" = true ] && { [ -z "$UTILISATEUR" ] || [ -z "$MOT_DE_PASSE" ]; }; then

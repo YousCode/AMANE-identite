@@ -36,8 +36,6 @@ fs.copyFileSync(path.join(ovh, '.htaccess'), path.join(out, '.htaccess'));
 // Version de PHP du dossier (multisite OVH) : 8.3, sans passer par l'espace client.
 fs.copyFileSync(path.join(ovh, '.ovhconfig'), path.join(out, '.ovhconfig'));
 fs.cpSync(path.join(ovh, 'api'), path.join(out, 'api'), { recursive: true });
-// amane.paris/crm : la page qui affiche le CRM de l'équipe (voir .htaccess, règle 5).
-fs.copyFileSync(path.join(ovh, 'crm.html'), path.join(out, 'crm.html'));
 
 // Le modèle de configuration et les secrets ne doivent jamais se retrouver dans www/.
 const interdits = [];
