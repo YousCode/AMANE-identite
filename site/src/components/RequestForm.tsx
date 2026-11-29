@@ -12,11 +12,17 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,24}$/;
 const PAX = ['1', '2', '3', '4', '5', '6', '7', '8+'];
 const LOCALE: Record<Lang, string> = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', ar: 'ar' };
 const digits = (s: string) => (s.match(/\p{Nd}/gu) ?? []).length;
+/** 33778250786 → « +33 7 78 25 07 86 » (numéro français) ; les autres restent groupés par deux. */
+const phone = (n: string) =>
+  n.startsWith('33') && n.length === 11
+    ? `+33 ${n[2]} ${n.slice(3).replace(/(\d{2})(?=\d)/g, '$1 ')}`
+    : `+${n.replace(/(\d{2})(?=\d)/g, '$1 ')}`;
 
 /**
  * La demande, en trois temps courts : l'occasion, le moment, le contact.
- * À côté, une carte aux couleurs de la maison se compose à mesure des réponses ;
- * à l'envoi, elle reçoit le cachet de cire.
+ * La carte est un carton d'invitation : un médaillon au monogramme posé sur son bord, et en tête la demande qui se compose
+ * à mesure des réponses. À l'envoi, le médaillon reçoit le cachet de cire.
+ * À côté, les lignes directes : WhatsApp, téléphone, e-mail.
  */
 export function RequestForm({
   d,
@@ -141,53 +147,65 @@ export function RequestForm({
   const describedBy = (f: Field) => `${uid}-hint${error?.field === f ? ` ${uid}-err` : ''}`;
   const sent = status === 'ok';
 
+  const recap = [dateLabel, v.pax ? d.pax(v.pax) : '', v.nom.trim()].filter(Boolean);
+
   return (
     <section className="sec demande" id="demande" data-tone="dark" aria-labelledby="at">
-      <div className="wrap two">
+      <div className="demande__grille">
         <div className="demande__cote">
           <p className="k eb rv">{d.ak}</p>
           <Title id="at" html={d.at} />
           <p className="lead rv">{d.ap}</p>
 
-          <div className="demande__billet rv" aria-hidden="true">
-            <div className={`billet${sent ? ' scelle' : ''}`}>
-              <div className="billet__plaque">
-                <MarkA />
-                <p className="k">{d.cardTitle}</p>
-                <p className="billet__service">{options[service]}</p>
-                <ul>
-                  {dateLabel && <li>{dateLabel}</li>}
-                  {v.pax && <li>{d.pax(v.pax)}</li>}
-                  {v.nom.trim() && <li>{v.nom.trim()}</li>}
-                </ul>
-                {!dateLabel && !v.pax && !v.nom.trim() && <p className="billet__vide">{d.cardEmpty}</p>}
-              </div>
-              <Sceau className="billet__sceau" />
-            </div>
-          </div>
-
           {(WHATSAPP || CONTACT_EMAIL) && (
-            <div className="contact rv">
-              {WHATSAPP && (
-                <a
-                  className="btn onbx wa"
-                  href={waLink(WA_HELLO[lang](options[service] ?? d.other))}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  {d.wa}
-                </a>
-              )}
-              {CONTACT_EMAIL && (
-                <a className="link" href={`mailto:${CONTACT_EMAIL}`} dir="ltr">
-                  {CONTACT_EMAIL}
-                </a>
-              )}
+            <div className="lignes">
+              <p className="k">{d.direct}</p>
+              <ul>
+                {WHATSAPP && (
+                  <li>
+                    <a className="ligne ligne--wa" href={waLink(WA_HELLO[lang](options[service] ?? d.other))} target="_blank" rel="noopener">
+                      <span className="ligne__nom">WhatsApp</span>
+                      <span className="ligne__val" dir="ltr">{phone(WHATSAPP)}</span>
+                      <i className="ligne__fleche" aria-hidden="true" />
+                    </a>
+                  </li>
+                )}
+                {WHATSAPP && (
+                  <li>
+                    <a className="ligne" href={`tel:+${WHATSAPP}`}>
+                      <span className="ligne__nom">{d.lTel}</span>
+                      <span className="ligne__val" dir="ltr">{phone(WHATSAPP)}</span>
+                      <i className="ligne__fleche" aria-hidden="true" />
+                    </a>
+                  </li>
+                )}
+                {CONTACT_EMAIL && (
+                  <li>
+                    <a className="ligne" href={`mailto:${CONTACT_EMAIL}`}>
+                      <span className="ligne__nom">{d.lEmail}</span>
+                      <span className="ligne__val" dir="ltr">{CONTACT_EMAIL}</span>
+                      <i className="ligne__fleche" aria-hidden="true" />
+                    </a>
+                  </li>
+                )}
+              </ul>
             </div>
           )}
         </div>
 
-        <div className="card rv" ref={panel}>
+        <div className={`card${sent ? ' scellee' : ''}`} ref={panel}>
+          {/* La demande se compose ici, à mesure des réponses ; à l'envoi, elle reçoit le cachet. */}
+          <span className="medaillon" aria-hidden="true">
+            <MarkA />
+            <Sceau className="medaillon__sceau" />
+          </span>
+          <div className="recap" aria-hidden="true">
+            <p className="k">{d.cardTitle}</p>
+            <p className="recap__service">{options[service] ?? d.other}</p>
+            <p className="recap__details">{recap.length ? recap.join(' · ') : d.cardEmpty}</p>
+            <span className="ornement" />
+          </div>
+
           {sent ? (
             <div className="done" role="status">
               <Title as="h3" html={d.okT} className="in" />
@@ -208,24 +226,30 @@ export function RequestForm({
             </div>
           ) : (
             <form onSubmit={submit} noValidate>
-              <ol className="etapes" aria-label={d.ak}>
-                {d.stepNames.map((name, i) => (
-                  <li
-                    key={i}
-                    className={i === step ? 'on' : i < step ? 'vu' : undefined}
-                    aria-current={i === step ? 'step' : undefined}
-                  >
-                    <b aria-hidden="true">{num[i]}</b>
-                    <span>{name}</span>
-                  </li>
-                ))}
-              </ol>
+              <div className="progression">
+                <p className="progression__ou" aria-hidden="true">
+                  {d.etape} {num[step]} / {num[2]}
+                  <span> · {d.stepNames[step]}</span>
+                </p>
+                <ol className="etapes" aria-label={d.ak}>
+                  {d.stepNames.map((name, i) => (
+                    <li
+                      key={i}
+                      className={i === step ? 'on' : i < step ? 'vu' : undefined}
+                      aria-current={i === step ? 'step' : undefined}
+                    >
+                      <b aria-hidden="true">{num[i]}</b>
+                      <span>{name}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
 
               <fieldset className="etape" hidden={step !== 0}>
                 <legend data-focus tabIndex={-1}>
                   {d.l3}
                 </legend>
-                <div className="choix">
+                <div className="choix choix--tuiles">
                   {options.map((o, i) => (
                     <label key={i}>
                       <input type="radio" name="service" checked={service === i} onChange={() => onService(i)} />

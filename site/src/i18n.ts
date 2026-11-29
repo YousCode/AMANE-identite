@@ -114,6 +114,10 @@ type Extra = {
   waHi: string;
   /** Demande en trois étapes */
   stepNames: [string, string, string];
+  /** Au-dessus des lignes WhatsApp, téléphone et e-mail, à côté du formulaire. */
+  direct: string;
+  /** Devant « I / III » dans la progression du formulaire. */
+  etape: string;
   next: string;
   back: string;
   cardTitle: string;
@@ -193,6 +197,8 @@ const extra: Record<Lang, Extra> = {
     waAlt: 'Envoyer cette demande par WhatsApp',
     waHi: 'Bonjour Amane, je vous écris depuis amane.paris.',
     stepNames: ['L’occasion', 'Le moment', 'Vous joindre'],
+    direct: 'Ou directement',
+    etape: 'Étape',
     next: 'Continuer',
     back: 'Retour',
     cardTitle: 'Votre demande',
@@ -303,6 +309,8 @@ const extra: Record<Lang, Extra> = {
     waAlt: 'Send this request on WhatsApp',
     waHi: "Hello Amane, I'm writing from amane.paris.",
     stepNames: ['The occasion', 'The moment', 'Reaching you'],
+    direct: 'Or directly',
+    etape: 'Step',
     next: 'Continue',
     back: 'Back',
     cardTitle: 'Your request',
@@ -407,6 +415,8 @@ const extra: Record<Lang, Extra> = {
     waAlt: 'Enviar esta solicitud por WhatsApp',
     waHi: 'Hola Amane, les escribo desde amane.paris.',
     stepNames: ['La ocasión', 'El momento', 'Su contacto'],
+    direct: 'O directamente',
+    etape: 'Paso',
     next: 'Continuar',
     back: 'Atrás',
     cardTitle: 'Su solicitud',
@@ -514,6 +524,8 @@ const extra: Record<Lang, Extra> = {
     waAlt: 'أرسل هذا الطلب عبر واتساب',
     waHi: 'مرحبًا Amane، أكتب إليكم من amane.paris.',
     stepNames: ['المناسبة', 'الموعد', 'للتواصل معك'],
+    direct: 'أو مباشرةً',
+    etape: 'الخطوة',
     next: 'متابعة',
     back: 'رجوع',
     cardTitle: 'طلبك',
