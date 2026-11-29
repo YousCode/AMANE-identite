@@ -4852,3 +4852,55 @@ html[dir='rtl'] .etapes li::after {
   font-size: 15px;
   color: var(--gris);
 }
+
+/* ───── Prologue immersif ─────
+   La section est plus haute que l'écran ; son image reste collée à l'écran (sticky : natif, rien n'est
+   épinglé par script). src/components/Hero.tsx écrit, au défilement :
+   --porte (la porte s'ouvre), --texte (le texte s'efface), --passe (on passe le seuil), --fondu (vers le papier).
+   Sans script ou avec « réduire les animations », la classe « immersif » n'est pas posée : un seul écran. */
+.hero.immersif {
+  height: 240vh;
+  height: 240svh;
+}
+.hero.immersif .pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+}
+.hero.immersif .door {
+  transform: scale(calc(1 + var(--porte, 0) * 0.06 + var(--passe, 0) * 0.85));
+  transform-origin: 50% 56%;
+  will-change: transform;
+}
+.hero.immersif canvas.door {
+  filter: brightness(calc(1 + var(--passe, 0) * 0.22));
+}
+.hero.immersif .pin::after {
+  opacity: calc(1 - var(--porte, 0) * 0.45 - var(--passe, 0) * 0.4);
+}
+.hero.immersif .copy {
+  opacity: calc(1 - var(--texte, 0));
+  transform: translateY(calc(var(--texte, 0) * -70px)) scale(calc(1 - var(--texte, 0) * 0.05));
+  will-change: transform, opacity;
+}
+.hero.immersif .defiler {
+  opacity: calc(1 - var(--texte, 0) * 3);
+}
+/* La cour se fond dans le papier de la maison : la section suivante commence sans couture. */
+.hero.immersif .pin::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--papier);
+  opacity: var(--fondu, 0);
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .hero.immersif {
+    height: 210vh;
+    height: 210svh;
+  }
+}

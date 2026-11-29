@@ -46,21 +46,7 @@ export function startStory(): () => void {
     mm.add({ grand: '(min-width: 761px)', petit: '(max-width: 760px)' }, (ctx) => {
       const grand = !!ctx.conditions?.grand;
 
-      // ─── Prologue : en quittant la porte, le texte s'élève et s'efface, on entre. ───
-      const hero = document.getElementById('haut');
-      if (hero) {
-        gsap.to(hero.querySelector('.copy'), {
-          yPercent: -18,
-          opacity: 0,
-          ease: 'none',
-          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom 30%', scrub: true },
-        });
-        gsap.to(hero.querySelector('.defiler'), {
-          opacity: 0,
-          ease: 'none',
-          scrollTrigger: { trigger: hero, start: 'top top', end: '20% top', scrub: true },
-        });
-      }
+      // Le prologue (la porte qui s'ouvre au défilement) est mené par src/components/Hero.tsx.
 
       // ─── Chapitres : quatre entrées, en alternance ───
       $('.chapitre__tete').forEach((tete) => {

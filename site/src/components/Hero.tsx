@@ -4,7 +4,6 @@ import { Rich, Title, reducedMotion } from '../ui';
 import { asset } from '../config';
 
 const FRAMES = 48;
-const OPEN_MS = 2800;
 const frameUrl = (n: number) => asset(`frames/f_${String(n).padStart(3, '0')}.jpg`);
 /** Adoucissement « smootherstep » : la porte démarre et s'arrête sans à-coup. */
 const ease = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
@@ -88,9 +87,14 @@ function drawFrame(cv: HTMLCanvasElement, index: number) {
   cv.style.opacity = '1';
 }
 
+const clamp = (x: number) => Math.min(1, Math.max(0, x));
+
 /**
- * Prologue : « Arrive as a Guest. » Un seul écran. Le rideau s'écarte, puis la porte cochère
- * s'ouvre d'elle-même sur la cour éclairée. Le défilement reste celui du navigateur, du premier geste.
+ * Prologue : « Arrive as a Guest. » Une ouverture immersive, au rythme du défilement du navigateur.
+ * La section est plus haute que l'écran et son image reste collée à l'écran (position: sticky, natif :
+ * rien n'est épinglé par script, le doigt garde la main). En descendant, la porte cochère s'ouvre,
+ * le texte s'efface, on passe le seuil (la caméra avance dans la cour), puis la cour se fond dans le papier
+ * de la maison. Au repos, après le rideau, la porte s'entrouvre d'elle-même pour inviter à entrer.
  */
 export function Hero({ d }: { d: Dict }) {
   const section = useRef<HTMLElement>(null);
@@ -100,38 +104,64 @@ export function Hero({ d }: { d: Dict }) {
     const el = section.current;
     const cv = canvas.current;
     if (!el || !cv || reducedMotion()) return;
+    el.classList.add('immersif');
     let dead = false;
     let raf = 0;
-    let shown = 0;
-    const show = (i: number) => {
-      shown = i;
-      drawFrame(cv, i);
+    let shown = -1;
+    let invite = 0; // la porte entrouverte au repos (0 → 0,14)
+    let pret = false;
+
+    const render = () => {
+      raf = 0;
+      if (dead) return;
+      const r = el.getBoundingClientRect();
+      const span = Math.max(1, r.height - innerHeight);
+      const p = clamp(-r.top / span);
+      // 0 → 0,6 : la porte s'ouvre ; 0,45 → 1 : on passe le seuil ; 0,8 → 1 : la cour se fond dans le papier.
+      const porte = Math.max(invite, ease(clamp(p / 0.6)));
+      const passe = ease(clamp((p - 0.45) / 0.55));
+      el.style.setProperty('--porte', porte.toFixed(3));
+      el.style.setProperty('--passe', passe.toFixed(3));
+      el.style.setProperty('--texte', clamp(p / 0.26).toFixed(3));
+      el.style.setProperty('--fondu', clamp((p - 0.8) / 0.2).toFixed(3));
+      const i = Math.round(porte * (FRAMES - 1));
+      if (pret && i !== shown) {
+        shown = i;
+        drawFrame(cv, i);
+      }
     };
+    const ask = () => {
+      if (!raf) raf = requestAnimationFrame(render);
+    };
+
     Promise.all([loadFrames(), curtainOpen()]).then(() => {
       if (dead) return;
-      // Déjà descendu dans la page : la porte est simplement ouverte, sans animation hors de vue.
-      if (scrollY > innerHeight) {
-        el.style.setProperty('--porte', '1');
-        return show(FRAMES - 1);
-      }
+      pret = true;
+      shown = -1;
+      // La porte s'entrouvre d'elle-même, doucement, le temps que les vantaux du rideau quittent l'écran.
       let t0 = 0;
-      const tick = (now: number) => {
+      const entrouvre = (now: number) => {
         if (dead) return;
         if (!t0) t0 = now;
-        const p = ease(Math.min(1, (now - t0) / OPEN_MS));
-        el.style.setProperty('--porte', p.toFixed(3));
-        show(Math.round(p * (FRAMES - 1)));
-        if (p < 1) raf = requestAnimationFrame(tick);
+        invite = 0.14 * ease(Math.min(1, (now - t0) / 1600));
+        render();
+        if (invite < 0.14) requestAnimationFrame(entrouvre);
       };
-      // Le temps que les vantaux du rideau quittent l'écran.
-      setTimeout(() => (raf = requestAnimationFrame(tick)), 350);
+      setTimeout(() => requestAnimationFrame(entrouvre), 350);
     });
-    const onResize = () => shown && show(shown);
+    render();
+    addEventListener('scroll', ask, { passive: true });
+    const onResize = () => {
+      shown = -1;
+      ask();
+    };
     addEventListener('resize', onResize);
     return () => {
       dead = true;
       cancelAnimationFrame(raf);
+      removeEventListener('scroll', ask);
       removeEventListener('resize', onResize);
+      el.classList.remove('immersif');
     };
   }, []);
 
