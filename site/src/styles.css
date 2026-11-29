@@ -4422,34 +4422,179 @@ html[dir='rtl'] .ligne:focus-visible .ligne__fleche {
   height: 38px;
   width: auto;
 }
-.medaillon__sceau {
+/* ───── Cachet de cire ─────
+   Une goutte de cire bordeaux aux bords irréguliers, l'empreinte du sceau Amane en relief.
+   À l'envoi (.scellee), le cachet tombe sur le médaillon, s'écrase, et une onde d'or s'en échappe. */
+.cire {
   position: absolute;
-  inset: -4px;
-  width: calc(100% + 8px);
-  height: auto;
-  padding: 8px;
-  border-radius: 50%;
-  background: var(--lie);
-  color: var(--pierre);
-  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.75);
+  inset: -10px;
+  display: grid;
+  place-items: center;
+  border-radius: 47% 53% 51% 49% / 53% 46% 54% 47%;
+  background: radial-gradient(circle at 34% 28%, #b13a48 0%, #8a2230 30%, #5b1622 62%, #3b0c15 100%);
+  box-shadow:
+    inset 0 3px 5px rgba(255, 255, 255, 0.22),
+    inset 0 -7px 12px rgba(0, 0, 0, 0.45),
+    0 14px 26px -10px rgba(0, 0, 0, 0.75);
   opacity: 0;
+  pointer-events: none;
+}
+/* La cire déborde un peu en s'écrasant : une seconde goutte, plus large, sous la première */
+.cire::before {
+  content: '';
+  position: absolute;
+  inset: -7%;
+  z-index: -1;
+  border-radius: 52% 48% 45% 55% / 47% 55% 45% 53%;
+  background: radial-gradient(circle at 60% 70%, #4a101b, #5b1622 70%);
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.6);
+}
+/* Un reflet sur la cire */
+.cire::after {
+  content: '';
+  position: absolute;
+  left: 18%;
+  top: 12%;
+  width: 34%;
+  height: 20%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+  transform: rotate(-24deg);
+}
+.cire__empreinte {
+  width: 78%;
+  height: auto;
+  color: #b03a49;
+  filter: drop-shadow(0 -1px 0 rgba(255, 225, 205, 0.4)) drop-shadow(0 1.5px 0.5px rgba(0, 0, 0, 0.6));
   transform: rotate(-9deg);
 }
-.card.scellee .medaillon__sceau {
-  opacity: 1;
-  animation: cachet 0.9s cubic-bezier(0.2, 1.4, 0.3, 1) both;
+.medaillon__onde {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1px solid var(--or);
+  opacity: 0;
+  pointer-events: none;
 }
-@keyframes cachet {
-  from {
-    transform: scale(2.4) rotate(-34deg);
+.card.scellee .cire {
+  animation: apposer 1s cubic-bezier(0.3, 1.3, 0.4, 1) both;
+}
+.card.scellee .medaillon__onde {
+  animation: onde 1.1s 0.38s var(--ease) both;
+}
+.card.scellee {
+  animation: impact 0.5s 0.36s ease-out both;
+}
+@keyframes apposer {
+  0% {
     opacity: 0;
+    transform: translateY(-70px) scale(2.1) rotate(-34deg);
+  }
+  38% {
+    opacity: 1;
+    transform: translateY(0) scale(0.86, 0.8) rotate(-6deg);
+  }
+  58% {
+    transform: scale(1.06, 1.08) rotate(-10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+@keyframes onde {
+  from {
+    opacity: 0.9;
+    transform: scale(0.9);
   }
   to {
-    transform: scale(1) rotate(-9deg);
-    opacity: 1;
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+@keyframes impact {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(3px);
+  }
+  60% {
+    transform: translateY(-1px);
   }
 }
 
+/* Un trait de lumière passe de temps en temps sur le filet d'or du médaillon */
+.medaillon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 80%, rgba(var(--or-rgb), 0.55) 88%, transparent 96%);
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 64%, #000 70%, transparent 72%);
+  mask: radial-gradient(circle, transparent 62%, #000 64%, #000 70%, transparent 72%);
+  animation: lueur 6s linear infinite;
+  pointer-events: none;
+}
+@keyframes lueur {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Votre demande, animée : le service s'écrit à chaque choix, les détails arrivent un à un, l'ornement se trace */
+.recap__service {
+  animation: ecrire 0.7s var(--ease) both;
+}
+@keyframes ecrire {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(6px);
+    letter-spacing: 0.06em;
+  }
+}
+.recap__details > span {
+  display: inline;
+  animation: detail 0.6s calc(var(--i, 0) * 0.08s) var(--ease) both;
+}
+.recap__details b {
+  font-weight: 400;
+  color: var(--or);
+}
+@keyframes detail {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+.ornement {
+  animation: tracer 1.2s 0.2s var(--ease) both;
+}
+@keyframes tracer {
+  from {
+    clip-path: inset(0 50% 0 50%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card.scellee .cire {
+    animation: none;
+    opacity: 1;
+    transform: rotate(-8deg);
+  }
+  .card.scellee,
+  .card.scellee .medaillon__onde,
+  .medaillon::after,
+  .recap__service,
+  .recap__details > span,
+  .ornement {
+    animation: none;
+  }
+}
 /* La demande qui se compose : centrée, comme l'en-tête d'un carton d'invitation */
 .recap {
   display: grid;
@@ -4748,9 +4893,6 @@ html[dir='rtl'] .etapes li::after {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card.scellee .medaillon__sceau {
-    animation: none;
-  }
   .choix--tuiles label:hover span {
     transform: none;
   }

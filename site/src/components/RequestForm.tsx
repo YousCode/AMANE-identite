@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from 'react';
 import { REQUEST_IDS, SERVICES, numerals, type Dict, type Lang } from '../i18n';
 import { CONTACT_EMAIL, WHATSAPP } from '../config';
 import { WA_HELLO, waLink } from '../whatsapp';
@@ -195,14 +195,30 @@ export function RequestForm({
 
         <div className={`card${sent ? ' scellee' : ''}`} ref={panel}>
           {/* La demande se compose ici, à mesure des réponses ; à l'envoi, elle reçoit le cachet. */}
+          {/* Le médaillon au monogramme ; à l'envoi, la cire Amane y est apposée (styles.css, « Cachet de cire »). */}
           <span className="medaillon" aria-hidden="true">
             <MarkA />
-            <Sceau className="medaillon__sceau" />
+            <span className="cire">
+              <Sceau className="cire__empreinte" />
+            </span>
+            <i className="medaillon__onde" />
           </span>
           <div className="recap" aria-hidden="true">
             <p className="k">{d.cardTitle}</p>
-            <p className="recap__service">{options[service] ?? d.other}</p>
-            <p className="recap__details">{recap.length ? recap.join(' · ') : d.cardEmpty}</p>
+            {/* La clé change avec la réponse : le mot s'efface et le nouveau s'écrit, comme à la plume. */}
+            <p className="recap__service" key={service}>
+              {options[service] ?? d.other}
+            </p>
+            <p className="recap__details">
+              {recap.length
+                ? recap.map((x, i) => (
+                    <span key={x} style={{ '--i': i } as CSSProperties}>
+                      {i > 0 && <b> · </b>}
+                      {x}
+                    </span>
+                  ))
+                : <span key="vide">{d.cardEmpty}</span>}
+            </p>
             <span className="ornement" />
           </div>
 
