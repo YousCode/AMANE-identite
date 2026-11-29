@@ -10,9 +10,17 @@ import DEUX_K from '../films-2k.json';
  *
  * Sur grand écran (au moins 2300 pixels réels de large), les films qui en ont une reçoivent leur
  * version 1440p (`<nom>-2k.webm`, liste dans src/films-2k.json, écrite par scripts/encoder-films.sh),
- * sauf si le visiteur a demandé à économiser ses données.
+ * sauf si le visiteur a demandé à économiser ses données. Si l'appareil perd plus de 15 % des images
+ * (films à 60 i/s trop lourds à décoder), le film passe à la version suivante sans revenir au début :
+ * 1440p → 1080p WebM → MP4, et la suite de la visite garde ce palier.
  */
+// Palier de décodage pour la suite de la visite, relevé quand un film perd trop d'images à la lecture :
+// 0 = 1440p permis, 1 = 1080p WebM, 2 = MP4 (H.264, décodé par la puce de presque tous les appareils).
+let palier = 0;
+// Le navigateur ne lit pas le MP4 (sans H.264) : le palier 2 n'existe pas pour lui.
+let mp4Ko = false;
 const grandEcran = () =>
+  palier === 0 &&
   innerWidth * Math.min(devicePixelRatio || 1, 2) >= 2300 &&
   !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 
@@ -52,14 +60,24 @@ export function Loop({ name, portrait = '' }: { name: string; portrait?: string 
           if (loaded === n) return;
           loaded = n;
           const grand = canWebm && (DEUX_K as string[]).includes(n) && grandEcran();
-          // Repli en cascade : 1440p → 1080p WebM → MP4.
+          // Repli en cascade si un fichier ne se lit pas : 1440p → 1080p WebM → MP4, et du MP4 vers le WebM
+          // si l'on y était venu par le palier (navigateur sans H.264).
+          let webmKo = false;
           v.onerror = () => {
-            if (!canWebm || loaded !== n || v.src.endsWith('.mp4')) return;
-            v.src = asset(v.src.endsWith('-2k.webm') ? `video/${n}.webm` : `video/${n}.mp4`);
+            if (loaded !== n || !canWebm) return;
+            if (v.src.endsWith('-2k.webm')) v.src = asset(`video/${n}.webm`);
+            else if (v.src.endsWith('.webm')) {
+              webmKo = true;
+              v.src = asset(`video/${n}.mp4`);
+            } else if (!webmKo) {
+              mp4Ko = true;
+              palier = Math.min(palier, 1);
+              v.src = asset(`video/${n}.webm`);
+            } else return;
             sync();
           };
           v.preload = 'auto'; // à un écran de distance, on commence à télécharger
-          v.src = asset(`video/${n}${grand ? '-2k' : ''}.${canWebm ? 'webm' : 'mp4'}`);
+          v.src = asset(`video/${n}${grand ? '-2k' : ''}.${canWebm && palier < 2 ? 'webm' : 'mp4'}`);
           sync();
         } else if (loaded) {
           loaded = '';
@@ -78,6 +96,28 @@ export function Loop({ name, portrait = '' }: { name: string; portrait?: string 
       },
       { threshold: 0.1 },
     );
+    // Version trop lourde pour cet appareil : palier suivant, au même instant du film.
+    let check = 0;
+    const onPlaying = () => {
+      clearTimeout(check);
+      const src = v.src;
+      if (!src.endsWith('.webm') || typeof v.getVideoPlaybackQuality !== 'function') return;
+      const q0 = v.getVideoPlaybackQuality();
+      check = window.setTimeout(() => {
+        const q = v.getVideoPlaybackQuality();
+        const total = q.totalVideoFrames - q0.totalVideoFrames;
+        if (v.paused || v.src !== src || total < 60) return;
+        if ((q.droppedVideoFrames - q0.droppedVideoFrames) / total <= 0.15) return;
+        const deuxK = src.endsWith('-2k.webm');
+        if (!deuxK && mp4Ko) return;
+        palier = Math.max(palier, deuxK ? 1 : 2);
+        const t = v.currentTime;
+        v.src = src.replace(deuxK ? /-2k\.webm$/ : /\.webm$/, deuxK ? '.webm' : '.mp4');
+        v.addEventListener('loadedmetadata', () => (v.currentTime = t), { once: true });
+        sync();
+      }, 3000);
+    };
+    v.addEventListener('playing', onPlaying);
     const onHide = () => {
       if (!still) sync();
     };
@@ -85,6 +125,8 @@ export function Loop({ name, portrait = '' }: { name: string; portrait?: string 
     [poster, near, visible].forEach((o) => o.observe(v));
     return () => {
       [poster, near, visible].forEach((o) => o.disconnect());
+      v.removeEventListener('playing', onPlaying);
+      clearTimeout(check);
       document.removeEventListener('visibilitychange', onHide);
     };
   }, [name, portrait]);
