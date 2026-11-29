@@ -3,6 +3,10 @@
 // (« chauffeur privé Paris », « location voiture de luxe Paris »…) et renvoie vers la demande.
 
 export type PageService = {
+  /** Langue de la page ; le chemin est /<slug>/ en français, /en/<slug>/ en anglais. */
+  lang?: 'fr' | 'en';
+  /** Slug de la même page dans l'autre langue (hreflang). */
+  alt?: string;
   slug: string;
   /** Identifiant du service dans SERVICES (i18n.ts) : ancre de la page d'accueil. */
   service: string;
@@ -19,6 +23,7 @@ export type PageService = {
 
 export const PAGES: PageService[] = [
   {
+    alt: 'private-chauffeur-paris',
     slug: 'chauffeur-prive-paris',
     service: 'chauffeur',
     image: 'volant-poster',
@@ -43,6 +48,7 @@ export const PAGES: PageService[] = [
     ],
   },
   {
+    alt: 'luxury-car-rental-paris',
     slug: 'location-voiture-luxe-paris',
     service: 'voitures',
     image: 'jour-montaigne-poster',
@@ -67,6 +73,7 @@ export const PAGES: PageService[] = [
     ],
   },
   {
+    alt: 'vip-van-paris',
     slug: 'van-vip-paris',
     service: 'van',
     image: 'van-poster',
@@ -91,6 +98,7 @@ export const PAGES: PageService[] = [
     ],
   },
   {
+    alt: 'luxury-concierge-paris',
     slug: 'conciergerie-de-luxe-paris',
     service: 'conciergerie',
     image: 'cour-poster',
@@ -284,9 +292,126 @@ export const PAGES: PageService[] = [
   },
 ];
 
+/** Pages anglaises : les services les plus recherchés par la clientèle internationale. */
+export const PAGES_EN: PageService[] = [
+  {
+    lang: 'en',
+    alt: 'chauffeur-prive-paris',
+    slug: 'private-chauffeur-paris',
+    service: 'chauffeur',
+    image: 'volant-poster',
+    title: 'Private Chauffeur in Paris, by the Hour or the Day | Amane',
+    desc: 'Private chauffeur service in Paris for an evening, a day of meetings or your whole stay. Discreet, punctual drivers speaking English, French and Arabic.',
+    h1: 'Private chauffeur in Paris',
+    k: 'Amane concierge · Paris',
+    intro: [
+      'A driver who knows Paris, its discreet entrances and its timing, attentive without ever being in the way. Amane provides professional chauffeurs for an evening out, a day of meetings or the length of your stay.',
+      'Sedan, SUV or van: the car is chosen for the occasion and the number of passengers. Your contact handles the route, the waiting times and last-minute changes; all you have to do is step in.',
+    ],
+    points: [
+      ['Chauffeur at your disposal', 'By the hour, half-day or full day, with a dedicated driver waiting between appointments.'],
+      ['Airport transfers', 'Personal meet and greet at Charles de Gaulle, Orly and Le Bourget, with flight tracking and luggage help.'],
+      ['Three languages', 'Our chauffeurs speak English, French and Arabic; tell us your language in the request.'],
+      ['Discretion', 'Smart attire, water and chargers on board, and nothing shared about your movements.'],
+    ],
+    faq: [
+      ['How much does a private chauffeur in Paris cost?', 'Every service is quoted: duration, vehicle and schedule. The proposal details everything before you confirm, with no surprises.'],
+      ['Can I book a chauffeur for the same day?', 'Yes, subject to availability. Message us on WhatsApp with the time: we often reply within the hour.'],
+      ['Can the chauffeur drive us outside Paris?', 'Yes: Île-de-France, Normandy, Deauville or elsewhere in France and Europe, on request.'],
+    ],
+  },
+  {
+    lang: 'en',
+    alt: 'location-voiture-luxe-paris',
+    slug: 'luxury-car-rental-paris',
+    service: 'voitures',
+    image: 'jour-montaigne-poster',
+    title: 'Luxury Car Rental in Paris, Delivered to You | Amane',
+    desc: 'Exotic and luxury car rental in Paris: Lamborghini Urus, Ferrari 296, Mercedes G 63, BMW M5, V-Class. Delivered to your address, with or without a chauffeur.',
+    h1: 'Luxury car rental in Paris',
+    k: 'Exceptional cars · Paris',
+    intro: [
+      'A Ferrari for the weekend, a G 63 for the week, a sedan for your meetings: Amane rents exceptional cars in Paris, delivered to the address of your choice, your hotel or the airport.',
+      'Every car is prepared, cleaned and checked before the keys are handed over. Drive yourself, or leave the wheel to one of our chauffeurs.',
+    ],
+    points: [
+      ['The fleet', 'Lamborghini Urus SE, Ferrari 296 GTB, Mercedes G 63, BMW M5 Touring and Mercedes V-Class VIP.'],
+      ['Delivery and collection', 'At your address, your hotel or the Paris airports, at the agreed time.'],
+      ['With or without a chauffeur', 'Drive yourself, or let a professional chauffeur drive you.'],
+      ['Clear conditions', 'A valid driving licence, ID and a card pre-authorisation deposit, stated in the proposal.'],
+    ],
+    faq: [
+      ['What do I need to rent a luxury car without a chauffeur?', 'A valid driving licence, ID and a security deposit by card pre-authorisation. The exact conditions are in the proposal.'],
+      ['How long can I rent for?', 'From one day to several weeks. The price depends on the car, the duration and the planned mileage.'],
+      ['Can the car be delivered to the airport?', 'Yes: Charles de Gaulle, Orly or Le Bourget, or straight to your hotel.'],
+    ],
+  },
+  {
+    lang: 'en',
+    alt: 'van-vip-paris',
+    slug: 'vip-van-paris',
+    service: 'van',
+    image: 'van-poster',
+    title: 'VIP Van with Chauffeur in Paris, Airport Transfers | Amane',
+    desc: 'Mercedes V-Class VIP van with chauffeur in Paris: CDG, Orly and Le Bourget transfers, families and groups of up to 7 passengers. Quote within 24 hours.',
+    h1: 'VIP van with chauffeur in Paris',
+    k: 'Transfers & airports · Paris',
+    intro: [
+      'A lounge on wheels for families, teams and group arrivals: the Amane VIP van seats up to seven passengers with their luggage, driven by a professional chauffeur.',
+      'Meet and greet at arrivals, water on board, child seats on request: the ride from the airport to your address becomes the first moment of your stay.',
+    ],
+    points: [
+      ['Airports', 'Charles de Gaulle, Orly and Le Bourget, with flight tracking and a personal welcome.'],
+      ['Up to 7 passengers', 'Mercedes V-Class VIP, facing seats and plenty of room for luggage.'],
+      ['At your disposal', 'For a day of visits, an event or a group trip.'],
+      ['Families', 'Child seats and boosters on request, to mention when booking.'],
+    ],
+    faq: [
+      ['How many passengers fit in the VIP van?', 'Up to seven passengers with their luggage. For more, we arrange several vehicles.'],
+      ['Does the chauffeur track the flight if it is delayed?', 'Yes, the pick-up time follows the actual arrival of the flight.'],
+      ['Can I book a return trip?', 'Yes, and several rides during your stay: everything comes in a single proposal.'],
+    ],
+  },
+  {
+    lang: 'en',
+    alt: 'conciergerie-de-luxe-paris',
+    slug: 'luxury-concierge-paris',
+    service: 'conciergerie',
+    image: 'cour-poster',
+    title: 'Luxury Concierge in Paris, One Point of Contact | Amane',
+    desc: 'Private luxury concierge in Paris: palaces, restaurants, tickets, cars, chauffeurs and last-minute wishes. One point of contact, in four languages.',
+    h1: 'Luxury concierge in Paris',
+    k: 'Private concierge · Paris',
+    intro: [
+      'Every door in Paris, one key. Amane is a private concierge: a single point of contact who arranges your stay, your travel and your wishes, in Paris and beyond.',
+      'A fully booked palace, an impossible table, match tickets, a gift to deliver tonight: you ask, we find the door, and keep you informed until the end.',
+    ],
+    points: [
+      ['One point of contact', 'The same person follows your request, from the first message to the last detail.'],
+      ['All of Paris', 'Hotels, restaurants, boutiques, events, transport: an address book open to you.'],
+      ['Four languages', 'We answer in English, French, Spanish and Arabic.'],
+      ['Responsiveness', 'Reply within twenty-four hours, often within the hour, and on WhatsApp for anything urgent.'],
+    ],
+    faq: [
+      ['What is a luxury concierge service?', 'A service that takes care of your requests in Paris: bookings, travel, stays, gifts and events. You have a single point of contact.'],
+      ['Is there a membership fee?', 'No: each request receives its own quoted proposal.'],
+      ['How do I make a request?', 'Through the form on the site or on WhatsApp: the occasion, the date, the number of guests. We come back to you with a proposal.'],
+    ],
+  },
+];
+
 /** Le déroulé commun, en trois temps. */
 export const ETAPES: [string, string][] = [
   ['Vous écrivez', 'Par le formulaire ou sur WhatsApp : l’occasion, la date, le nombre de personnes.'],
   ['Nous composons', 'Votre interlocuteur vous adresse une proposition détaillée, sous vingt-quatre heures.'],
   ['Vous profitez', 'Tout est réglé ; votre interlocuteur reste joignable jusqu’au bout.'],
 ];
+export const ETAPES_EN: [string, string][] = [
+  ['You write', 'Through the form or on WhatsApp: the occasion, the date, the number of guests.'],
+  ['We compose', 'Your contact sends you a detailed proposal within twenty-four hours.'],
+  ['You enjoy', 'Everything is arranged; your contact stays reachable until the end.'],
+];
+
+/** Chemin public d'une page de service. */
+export const chemin = (p: PageService) => (p.lang === 'en' ? `/en/${p.slug}/` : `/${p.slug}/`);
+export const TOUTES = (): PageService[] => [...PAGES, ...PAGES_EN];

@@ -4,7 +4,7 @@ import { Logotype, Sceau } from '../brand';
 import { asset } from '../config';
 import { Rich, Title } from '../ui';
 import { Loop } from './Loop';
-import { PAGES } from '../seo';
+import { PAGES, PAGES_EN, chemin } from '../seo';
 
 type Props = { d: Dict; lang: Lang };
 
@@ -283,7 +283,9 @@ export function Prestations({ items, cta }: { items: Prestation[]; cta: string }
     </ul>
   );
 }
-export function Footer({ d }: { d: Dict }) {
+export function Footer({ d, lang = 'fr' }: { d: Dict; lang?: string }) {
+  // Pages de service : en français sur l'accueil français, en anglais sur les autres langues.
+  const pages = lang === 'fr' ? PAGES : PAGES_EN;
   return (
     <footer className="pied" data-tone="bx">
       <Logotype className="pied__logo" />
@@ -308,9 +310,9 @@ export function Footer({ d }: { d: Dict }) {
           {d.cta}
         </a>
       </nav>
-      <nav className="pied__services" aria-label="Nos services à Paris">
-        {PAGES.map((p) => (
-          <a key={p.slug} href={`/${p.slug}/`}>
+      <nav className="pied__services" aria-label={lang === 'fr' ? 'Nos services à Paris' : 'Our services in Paris'}>
+        {pages.map((p) => (
+          <a key={p.slug} href={chemin(p)}>
             {p.h1}
           </a>
         ))}

@@ -122,7 +122,7 @@ export function App({ lang }: { lang: Lang }) {
         <Questions d={d} lang={lang} />
         <Epilogue d={d} />        <RequestForm d={d} lang={lang} service={service} onService={setService} />
       </main>
-      <Footer d={d} />
+      <Footer d={d} lang={lang} />
     </>
   );
 }

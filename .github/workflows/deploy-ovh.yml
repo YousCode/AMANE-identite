@@ -97,6 +97,13 @@ jobs:
           # Offre OVH 100 Mo : les films en MP4 seulement (environ 50 Mo en tout). Mettre la variable
           # VITE_FILMS_MP4 à 0 dans GitHub une fois l'hébergement passé à une offre plus grande.
           VITE_FILMS_MP4: ${{ vars.VITE_FILMS_MP4 || '1' }}
+          # Mesure Google (facultatif) : GA4_ID (G-…), GADS_ID (AW-…) et les étiquettes de conversion.
+          # Vides : aucune mesure, aucun bandeau de consentement.
+          GA4_ID: ${{ vars.GA4_ID }}
+          GADS_ID: ${{ vars.GADS_ID }}
+          GADS_CONV_DEMANDE: ${{ vars.GADS_CONV_DEMANDE }}
+          GADS_CONV_WHATSAPP: ${{ vars.GADS_CONV_WHATSAPP }}
+          GADS_CONV_APPEL: ${{ vars.GADS_CONV_APPEL }}
 
       - name: Envoi sur OVH
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

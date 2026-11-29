@@ -12,6 +12,26 @@ const dist = path.join(root, 'dist');
 const site = (process.env.SITE_URL || 'https://amane.paris').replace(/\/+$/, '');
 
 const { render, renderPages, LANGS, LANG_META } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
+
+// Mesure (public/mesure.js) : active seulement si un identifiant Google est fourni au build
+// (variables GitHub GA4_ID, GADS_ID, GADS_CONV_DEMANDE, GADS_CONV_WHATSAPP, GADS_CONV_APPEL).
+const env = (k, re) => {
+  const v = String(process.env[k] || '').trim();
+  return re.test(v) ? v : '';
+};
+const mesure = {
+  ga4: env('GA4_ID', /^G-[A-Z0-9]{4,20}$/),
+  ads: env('GADS_ID', /^AW-\d{6,15}$/),
+  convDemande: env('GADS_CONV_DEMANDE', /^[A-Za-z0-9_-]{4,40}$/),
+  convWhatsapp: env('GADS_CONV_WHATSAPP', /^[A-Za-z0-9_-]{4,40}$/),
+  convAppel: env('GADS_CONV_APPEL', /^[A-Za-z0-9_-]{4,40}$/),
+};
+const balisesMesure =
+  mesure.ga4 || mesure.ads
+    ? `<script>window.AMANE_MESURE=${JSON.stringify(mesure)}</script><script src="/mesure.js" defer></script>\n`
+    : '';
+console.log(balisesMesure ? `mesure active (${[mesure.ga4, mesure.ads].filter(Boolean).join(', ')})` : 'mesure inactive (aucun identifiant)');
+const avecMesure = (html) => (balisesMesure ? html.replace('</head>', balisesMesure + '</head>') : html);
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 if (!template.includes('<!--app-->') || !template.includes('<!--head-->'))
   throw new Error('Gabarit index.html : repères absents');
@@ -24,16 +44,16 @@ for (const lang of LANGS) {
     .replace('<!--app-->', html);
   const out = path.join(dist, LANG_META[lang].path, 'index.html');
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, page);
+  fs.writeFileSync(out, avecMesure(page));
   console.log(`${LANG_META[lang].path.padEnd(5)} ${(Buffer.byteLength(page) / 1024).toFixed(1)} Ko`);
 }
 
 // Pages de service (référencement), en français : /<slug>/index.html.
 const pages = renderPages(site);
 for (const p of pages) {
-  const out = path.join(dist, p.slug, 'index.html');
+  const out = path.join(dist, p.path, 'index.html');
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, p.html);
+  fs.writeFileSync(out, avecMesure(p.html));
 }
 console.log(`${pages.length} pages de service`);
 
@@ -53,7 +73,7 @@ ${alternates}
     <xhtml:link rel="alternate" hreflang="x-default" href="${site}/"/>
   </url>`,
 ).join('\n')}
-${pages.map((p) => `  <url>\n    <loc>${site}/${p.slug}/</loc>\n    <lastmod>${today}</lastmod>\n  </url>`).join('\n')}
+${pages.map((p) => `  <url>\n    <loc>${site}${p.path}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`).join('\n')}
 </urlset>
 `,
 );

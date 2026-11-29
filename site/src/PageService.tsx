@@ -1,6 +1,26 @@
 import { renderToString } from 'react-dom/server';
 import { Logotype, Sprite } from './brand';
-import { PAGES, ETAPES, type PageService } from './seo';
+import { PAGES, PAGES_EN, ETAPES, ETAPES_EN, chemin, TOUTES, type PageService } from './seo';
+
+/** Textes de l'interface des pages de service. */
+const UI = {
+  fr: {
+    accueil: '/', demande: '/#demande', services: '/#services', questions: '/#questions',
+    nServices: 'Services', nQuestions: 'Questions', nDemande: 'Demande', cta: 'Faire une demande',
+    essentiel: 'L’essentiel', pour: 'Ce que nous faisons pour vous', comment: 'Comment ça se passe',
+    faq: 'Questions fréquentes', autres: 'Nos autres services à Paris', appelT: 'Une demande, un interlocuteur',
+    appelP: 'Réponse sous vingt-quatre heures, souvent dans l’heure.', pied: 'Amane · Conciergerie privée à Paris · © 2026',
+    message: (h: string) => `Bonjour Amane, je souhaite une proposition : ${h}.`, locale: 'fr_FR', etapes: ETAPES,
+  },
+  en: {
+    accueil: '/en/', demande: '/en/#demande', services: '/en/#services', questions: '/en/#questions',
+    nServices: 'Services', nQuestions: 'Questions', nDemande: 'Request', cta: 'Make a request',
+    essentiel: 'In short', pour: 'What we do for you', comment: 'How it works',
+    faq: 'Frequently asked questions', autres: 'Our other services in Paris', appelT: 'One request, one point of contact',
+    appelP: 'Reply within twenty-four hours, often within the hour.', pied: 'Amane · Private concierge in Paris · © 2026',
+    message: (h: string) => `Hello Amane, I would like a proposal: ${h}.`, locale: 'en_GB', etapes: ETAPES_EN,
+  },
+};
 import { WHATSAPP } from './config';
 import { waLink } from './whatsapp';
 
@@ -61,19 +81,21 @@ footer em{font-family:'Bodoni Moda',serif;color:var(--or)}
 `;
 
 function Page({ p }: { p: PageService }) {
-  const autres = PAGES.filter((x) => x.slug !== p.slug);
-  const message = `Bonjour Amane, je souhaite une proposition : ${p.h1}.`;
+  const L = UI[p.lang || 'fr'];
+  const memes = p.lang === 'en' ? PAGES_EN : PAGES;
+  const autres = memes.filter((x) => x.slug !== p.slug);
+  const message = L.message(p.h1);
   return (
     <>
       <Sprite />
       <header className="tete">
-        <a className="logo" href="/" aria-label="Amane, accueil">
+        <a className="logo" href={L.accueil} aria-label="Amane">
           <Logotype />
         </a>
         <nav aria-label="Navigation">
-          <a className="lien" href="/#services">Services</a>
-          <a className="lien" href="/#questions">Questions</a>
-          <a className="btn" href="/#demande">Demande</a>
+          <a className="lien" href={L.services}>{L.nServices}</a>
+          <a className="lien" href={L.questions}>{L.nQuestions}</a>
+          <a className="btn" href={L.demande}>{L.nDemande}</a>
         </nav>
       </header>
       <div className="hero">
@@ -82,7 +104,7 @@ function Page({ p }: { p: PageService }) {
           <h1>{p.h1}</h1>
           <p className="lead">{p.intro[0]}</p>
           <div className="actions">
-            <a className="btn" href="/#demande">Faire une demande</a>
+            <a className="btn" href={L.demande}>{L.cta}</a>
             {WHATSAPP && (
               <a className="btn ghost" href={waLink(message)} rel="noopener">
                 WhatsApp
@@ -96,14 +118,14 @@ function Page({ p }: { p: PageService }) {
       </div>
       <main>
         <p className="ariane">
-          <a href="/">Amane</a> › <a href="/#services">Services</a> › {p.h1}
+          <a href={L.accueil}>Amane</a> › <a href={L.services}>{L.nServices}</a> › {p.h1}
         </p>
         <section className="intro">
-          <h2>L’essentiel</h2>
+          <h2>{L.essentiel}</h2>
           <p>{p.intro[1]}</p>
         </section>
         <section>
-          <h2>Ce que nous faisons pour vous</h2>
+          <h2>{L.pour}</h2>
           <ul className="points">
             {p.points.map(([t, x]) => (
               <li key={t}>
@@ -114,9 +136,9 @@ function Page({ p }: { p: PageService }) {
           </ul>
         </section>
         <section>
-          <h2>Comment ça se passe</h2>
+          <h2>{L.comment}</h2>
           <ol className="etapes">
-            {ETAPES.map(([t, x]) => (
+            {L.etapes.map(([t, x]) => (
               <li key={t}>
                 <b>{t}</b>
                 {x}
@@ -125,7 +147,7 @@ function Page({ p }: { p: PageService }) {
           </ol>
         </section>
         <section className="faq">
-          <h2>Questions fréquentes</h2>
+          <h2>{L.faq}</h2>
           {p.faq.map(([q, a]) => (
             <details key={q}>
               <summary>{q}</summary>
@@ -134,21 +156,21 @@ function Page({ p }: { p: PageService }) {
           ))}
         </section>
         <section className="autres">
-          <h2>Nos autres services à Paris</h2>
+          <h2>{L.autres}</h2>
           <ul>
             {autres.map((x) => (
               <li key={x.slug}>
-                <a href={`/${x.slug}/`}>{x.h1}</a>
+                <a href={chemin(x)}>{x.h1}</a>
               </li>
             ))}
           </ul>
         </section>
       </main>
       <div className="appel">
-        <h2>Une demande, un interlocuteur</h2>
-        <p>Réponse sous vingt-quatre heures, souvent dans l’heure.</p>
+        <h2>{L.appelT}</h2>
+        <p>{L.appelP}</p>
         <div className="actions">
-          <a className="btn" href="/#demande">Faire une demande</a>
+          <a className="btn" href={L.demande}>{L.cta}</a>
           {WHATSAPP && (
             <a className="btn ghost" href={waLink(message)} rel="noopener">
               WhatsApp
@@ -160,14 +182,14 @@ function Page({ p }: { p: PageService }) {
         <p>
           <em>Arrive as a Guest. Leave with a Story.</em>
         </p>
-        <p>Amane · Conciergerie privée à Paris · © 2026</p>
+        <p>{L.pied}</p>
       </footer>
     </>
   );
 }
-
 function donnees(p: PageService, site: string) {
-  const url = `${site}/${p.slug}/`;
+  const url = site + chemin(p);
+  const L = UI[p.lang || 'fr'];
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -186,14 +208,14 @@ function donnees(p: PageService, site: string) {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Amane', item: `${site}/` },
+          { '@type': 'ListItem', position: 1, name: 'Amane', item: site + L.accueil },
           { '@type': 'ListItem', position: 2, name: p.h1, item: url },
         ],
       },
       {
         '@type': 'FAQPage',
         '@id': `${url}#faq`,
-        inLanguage: 'fr',
+        inLanguage: p.lang || 'fr',
         mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
       },
     ],
@@ -202,10 +224,18 @@ function donnees(p: PageService, site: string) {
 
 /** La page complète d'un service, en HTML statique (sans JavaScript). */
 export function renderService(p: PageService, site: string, fonts: { bodoni: string; jost: string }) {
-  const url = `${site}/${p.slug}/`;
+  const lang = p.lang || 'fr';
+  const url = site + chemin(p);
   const body = renderToString(<Page p={p} />);
+  // Versions dans l'autre langue (hreflang) : la page française sert de version par défaut.
+  const jumelle = p.alt ? TOUTES().find((x) => x.slug === p.alt && (x.lang || 'fr') !== lang) : undefined;
+  const fr = lang === 'fr' ? p : jumelle;
+  const hreflang = jumelle
+    ? [p, jumelle].map((x) => `<link rel="alternate" hreflang="${x.lang || 'fr'}" href="${site + chemin(x)}">`).join('\n') +
+      (fr ? `\n<link rel="alternate" hreflang="x-default" href="${site + chemin(fr)}">` : '')
+    : '';
   return `<!doctype html>
-<html lang="fr" dir="ltr">
+<html lang="${lang}" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -213,6 +243,7 @@ export function renderService(p: PageService, site: string, fonts: { bodoni: str
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.desc)}">
 <link rel="canonical" href="${url}">
+${hreflang}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Amane">
@@ -220,7 +251,7 @@ export function renderService(p: PageService, site: string, fonts: { bodoni: str
 <meta property="og:description" content="${esc(p.desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${site}/img/${p.image}.jpg">
-<meta property="og:locale" content="fr_FR">
+<meta property="og:locale" content="${UI[lang].locale}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" href="${fonts.bodoni}" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="${fonts.jost}" crossorigin>
@@ -234,4 +265,4 @@ ${body}
 `;
 }
 
-export { PAGES };
+export { PAGES, TOUTES, chemin };

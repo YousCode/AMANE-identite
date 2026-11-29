@@ -115,6 +115,7 @@ export function RequestForm({
       if (r.ok) {
         moved.current = true;
         setAck(false);
+        window.dispatchEvent(new CustomEvent('amane:demande')); // mesure (public/mesure.js), si activée
         return setStatus('ok');
       }
       if (known[j.error]) {
@@ -148,6 +149,7 @@ export function RequestForm({
       }
       moved.current = true;
       setAck(Boolean(j.ack));
+      window.dispatchEvent(new CustomEvent('amane:demande'));
       setStatus('ok');
     } catch {
       setStatus('idle');

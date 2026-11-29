@@ -2,7 +2,7 @@ import { renderToString } from 'react-dom/server';
 import { App } from './App';
 import { LANGS, LANG_META, SERVICES, dict, plain, type Lang } from './i18n';
 import { CONTACT_EMAIL, WHATSAPP } from './config';
-import { renderService, PAGES } from './PageService';
+import { renderService, TOUTES, chemin } from './PageService';
 import bodoni from '@fontsource/bodoni-moda/files/bodoni-moda-latin-400-normal.woff2?url';
 import jost from '@fontsource/jost/files/jost-latin-400-normal.woff2?url';
 
@@ -117,7 +117,7 @@ export function render(lang: Lang, site: string) {
 
 /** Pages de service (référencement) : HTML statique complet, une par service. */
 export function renderPages(site: string) {
-  return PAGES.map((p) => ({ slug: p.slug, html: renderService(p, site, { bodoni, jost }) }));
+  return TOUTES().map((p) => ({ path: chemin(p), html: renderService(p, site, { bodoni, jost }) }));
 }
 
 export { LANGS, LANG_META };
