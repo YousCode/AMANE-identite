@@ -4734,6 +4734,331 @@ html[dir='rtl'] .etapes li::after {
   border-color: rgba(var(--or-rgb), 0.55);
 }
 
+/* ───── La demande, version ludique ─────
+   Les services sont distribués comme des cartes, chacune avec son enseigne ; le concierge répond d'un mot ;
+   un jeton d'or avance sur la piste ; les places se remplissent ; le cachet fait jaillir des paillettes. */
+
+/* La donne : les tuiles arrivent une à une, de biais, comme des cartes qu'on distribue */
+.etape:not([hidden]) .choix--tuiles label {
+  animation: donne 0.55s calc(0.05s + var(--i, 0) * 0.045s) cubic-bezier(0.2, 1.1, 0.35, 1) both;
+}
+@keyframes donne {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(-5deg) scale(0.94);
+  }
+}
+.choix--tuiles span {
+  overflow: hidden;
+  padding-inline-end: 34px;
+}
+/* L'enseigne, dans l'angle : discrète, elle s'anime au survol et rougit d'or au choix */
+.enseigne {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 8px;
+  font-style: normal;
+  font-size: 15px;
+  line-height: 1;
+  color: rgba(var(--or-rgb), 0.75);
+  transition:
+    transform 0.45s cubic-bezier(0.3, 1.6, 0.4, 1),
+    color 0.35s var(--ease);
+}
+.choix--tuiles label:hover .enseigne {
+  transform: rotate(-14deg) scale(1.2);
+}
+.choix--tuiles input:checked + span .enseigne {
+  color: var(--or);
+  animation: enseigne 0.6s cubic-bezier(0.3, 1.6, 0.4, 1) both;
+}
+@keyframes enseigne {
+  0% {
+    transform: scale(0.4) rotate(-90deg);
+  }
+  60% {
+    transform: scale(1.45) rotate(10deg);
+  }
+  100% {
+    transform: scale(1.15) rotate(0);
+  }
+}
+/* La carte choisie se soulève, un reflet d'or la traverse */
+.choix--tuiles input:checked + span {
+  transform: translateY(-3px) rotate(-0.6deg);
+}
+.choix--tuiles input:checked + span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(var(--or-rgb), 0.38) 50%, transparent 65%);
+  transform: translateX(-110%);
+  animation: reflet 0.9s 0.1s var(--ease) both;
+  pointer-events: none;
+}
+@keyframes reflet {
+  to {
+    transform: translateX(110%);
+  }
+}
+.choix--tuiles label:active span {
+  transform: scale(0.97);
+}
+
+/* Le mot du concierge, sous le service : il s'écrit, puis reste en sourdine */
+.recap__mot {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--or);
+  animation: mot 1.6s var(--ease) both;
+}
+@keyframes mot {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+    letter-spacing: 0.12em;
+  }
+  25% {
+    opacity: 1;
+    transform: none;
+    letter-spacing: 0;
+  }
+}
+html[dir='rtl'] .recap__mot {
+  font-style: normal;
+}
+
+/* La piste : un jeton d'or (losange) au bout de l'étape en cours */
+.piste {
+  position: relative;
+}
+.jeton {
+  position: absolute;
+  top: 1px;
+  inset-inline-start: calc((100% + 10px) * (var(--s, 0) + 1) / 3 - 10px);
+  width: 11px;
+  height: 11px;
+  background: var(--or);
+  box-shadow:
+    0 0 0 3px var(--papier),
+    0 0 14px rgba(var(--or-rgb), 0.8);
+  transform: translate(-50%, -50%) rotate(45deg);
+  transition: inset-inline-start 0.8s cubic-bezier(0.3, 1.35, 0.4, 1);
+  animation: jeton 2.4s ease-in-out infinite;
+}
+html[dir='rtl'] .jeton {
+  transform: translate(50%, -50%) rotate(45deg);
+}
+@keyframes jeton {
+  50% {
+    box-shadow:
+      0 0 0 3px var(--papier),
+      0 0 22px rgba(var(--or-rgb), 1);
+  }
+}
+
+/* Raccourcis de date */
+.quand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 10px;
+}
+.quand button {
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid rgba(var(--or-rgb), 0.55);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--encre);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  animation: donne 0.5s calc(0.1s + var(--i, 0) * 0.06s) cubic-bezier(0.2, 1.1, 0.35, 1) both;
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+.quand button:hover {
+  border-color: var(--bx);
+  transform: translateY(-2px);
+}
+.quand button[aria-pressed='true'] {
+  background: var(--bx);
+  border-color: var(--bx);
+  color: var(--pierre);
+}
+.quand button:focus-visible {
+  outline: 1px solid var(--bx);
+  outline-offset: 3px;
+}
+
+/* Le nombre de passagers devient choisi au doigt : les boutons rebondissent, les places se remplissent */
+.choix.serre input:checked + span {
+  animation: rebond 0.45s cubic-bezier(0.3, 1.7, 0.4, 1);
+}
+@keyframes rebond {
+  40% {
+    transform: scale(1.18);
+  }
+}
+.places {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  min-height: 30px;
+  margin-top: 14px;
+}
+/* Une silhouette : la tête et les épaules */
+.places i {
+  position: relative;
+  width: 16px;
+  height: 22px;
+  opacity: 0.22;
+  transition: opacity 0.3s var(--ease);
+}
+.places i::before,
+.places i::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  background: var(--gris);
+  transform: translateX(-50%);
+  transition: background-color 0.3s var(--ease);
+}
+.places i::before {
+  top: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.places i::after {
+  bottom: 0;
+  width: 16px;
+  height: 11px;
+  border-radius: 8px 8px 2px 2px;
+}
+.places i.on {
+  opacity: 1;
+  animation: assis 0.5s calc(var(--i, 0) * 0.05s) cubic-bezier(0.3, 1.7, 0.4, 1) both;
+}
+.places i.on::before,
+.places i.on::after {
+  background: var(--bx);
+}
+.places b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--bx);
+  animation: assis 0.5s 0.4s cubic-bezier(0.3, 1.7, 0.4, 1) both;
+}
+@keyframes assis {
+  from {
+    transform: translateY(10px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Le bouton d'envoi, à la dernière étape : un reflet d'or passe de temps en temps */
+.demande .send .btn {
+  position: relative;
+  overflow: hidden;
+}
+.demande .send .btn.pret::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(var(--or-rgb), 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: brille 3.2s 0.6s ease-in-out infinite;
+}
+@keyframes brille {
+  35%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+/* Pendant l'envoi, trois points qui patientent */
+.demande .send .btn.envoi::after {
+  content: '';
+  width: 22px;
+  height: 6px;
+  background:
+    radial-gradient(circle, currentColor 2px, transparent 2.5px) 0 50% / 8px 6px repeat-x;
+  animation: patiente 0.9s steps(3) infinite;
+}
+@keyframes patiente {
+  from {
+    width: 6px;
+  }
+  to {
+    width: 30px;
+  }
+}
+
+/* Les paillettes : à l'envoi, douze éclats d'or jaillissent du cachet */
+.paillette {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  background: var(--or);
+  opacity: 0;
+  pointer-events: none;
+  transform: rotate(var(--a)) translateY(0) rotate(45deg);
+}
+.paillette:nth-child(3n) {
+  width: 4px;
+  height: 4px;
+  margin: -2px;
+  border-radius: 50%;
+}
+.card.scellee .paillette {
+  animation: paillette 1.1s calc(0.36s + var(--k, 0) * 0.015s) cubic-bezier(0.15, 0.8, 0.3, 1) both;
+}
+@keyframes paillette {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateY(-20px) rotate(45deg) scale(0.4);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(-96px) rotate(225deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etape:not([hidden]) .choix--tuiles label,
+  .choix--tuiles input:checked + span .enseigne,
+  .choix--tuiles input:checked + span::after,
+  .recap__mot,
+  .jeton,
+  .quand button,
+  .choix.serre input:checked + span,
+  .places i.on,
+  .places b,
+  .demande .send .btn.pret::after,
+  .card.scellee .paillette {
+    animation: none;
+  }
+  .jeton {
+    transition: none;
+  }
+  .choix--tuiles input:checked + span::after {
+    display: none;
+  }
+}
+
 /* L'envoi : retour à gauche, le bouton à droite ; l'erreur et le repli WhatsApp sur toute la largeur */
 .demande .send {
   justify-content: flex-start;
@@ -4823,7 +5148,13 @@ html[dir='rtl'] .etapes li::after {
     min-height: 58px;
     padding: 8px 10px;
     padding-inline-start: 34px;
+    padding-inline-end: 24px;
     font-size: 16px;
+  }
+  .enseigne {
+    inset-inline-end: 8px;
+    top: 6px;
+    font-size: 13px;
   }
   .choix--tuiles span::before {
     inset-inline-start: 11px;

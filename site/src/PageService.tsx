@@ -201,8 +201,22 @@ function donnees(p: PageService, site: string) {
         url,
         image: `${site}/img/${p.image}.jpg`,
         serviceType: p.h1,
-        areaServed: [{ '@type': 'City', name: 'Paris' }, { '@type': 'AdministrativeArea', name: 'Île-de-France' }],
-        provider: { '@id': `${site}/#amane` },
+        areaServed: [
+          ...(p.zone ? [{ '@type': 'Place', name: p.zone, address: { '@type': 'PostalAddress', postalCode: '75016', addressLocality: 'Paris', addressCountry: 'FR' } }] : []),
+          { '@type': 'City', name: 'Paris' },
+          { '@type': 'AdministrativeArea', name: 'Île-de-France' },
+        ],
+        // L'entreprise est décrite en entier sur l'accueil ; ici, l'essentiel pour que la page se suffise.
+        provider: {
+          '@type': 'LocalBusiness',
+          '@id': `${site}/#amane`,
+          name: 'Amane',
+          url: `${site}/`,
+          image: `${site}/og.jpg`,
+          logo: `${site}/img/logo-amane.png`,
+          priceRange: '€€€€',
+          address: { '@type': 'PostalAddress', addressLocality: 'Paris', postalCode: '75016', addressCountry: 'FR' },
+        },
         availableLanguage: ['fr', 'en', 'es', 'ar'],
       },
       {

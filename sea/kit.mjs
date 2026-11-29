@@ -46,6 +46,14 @@ const CAMPAGNES = [
         titres: ['Conciergerie de luxe à Paris', 'Amane · Conciergerie privée', 'Un seul interlocuteur', 'Palaces, tables, voitures', 'Toutes les portes de Paris', 'Réponse sous 24 h', 'En quatre langues', 'Réservez sur WhatsApp', 'Séjours clé en main', 'Chauffeur et voitures', 'Tables introuvables', 'Envies de dernière minute', 'Sans abonnement', 'Sur devis, sans surprise', 'Demandez votre proposition'],
         descriptions: ['Palaces, tables, billets, voitures, chauffeurs : un seul interlocuteur à Paris.', 'Vous demandez, nous trouvons la porte. Réponse sous 24 h, souvent dans l’heure.', 'Conciergerie privée en français, anglais, espagnol et arabe. Sans abonnement.', 'Séjours, événements, envies de dernière minute : écrivez-nous sur WhatsApp.'],
       },
+      {
+        nom: 'Paris 16',
+        url: `${SITE}/conciergerie-paris-16/`,
+        chemins: ['paris-16', 'conciergerie'],
+        mots: ['conciergerie paris 16', 'conciergerie 16e', 'conciergerie 75016', 'chauffeur privé paris 16', 'chauffeur 16e arrondissement', 'chauffeur passy', 'conciergerie passy', 'chauffeur trocadéro', 'conciergerie luxe 16e arrondissement', 'vtc luxe paris 16'],
+        titres: ['Conciergerie Paris 16e', 'Installés dans le 16e', 'Passy, Auteuil, Trocadéro', 'Chauffeur dans le 16e', 'Souvent le jour même', 'Amane · Conciergerie privée', 'Voitures livrées chez vous', 'Soirs de match au Parc', 'Transferts CDG, Orly, Bourget', 'Un seul interlocuteur', 'Réponse sous 24 h', 'Réservez sur WhatsApp', 'Tables et séjours sur mesure', 'Quatre langues', 'Demandez votre proposition'],
+        descriptions: ['Conciergerie privée installée dans le 16e : chauffeur, voitures, tables, séjours.', 'Passy, Auteuil, Trocadéro, avenue Foch : nous sommes à quelques minutes de vous.', 'Soirs de match, Roland-Garros, dîners : voiture et chauffeur organisés pour vous.', 'Réponse sous 24 h, souvent dans l’heure. Écrivez-nous sur WhatsApp.'],
+      },
     ],
   },
   {
@@ -97,6 +105,7 @@ const LIENS = [
   ['fr', 'Chauffeur privé', 'Pour une soirée ou un séjour', 'Chauffeurs FR, EN, AR', `${SITE}/chauffeur-prive-paris/`],
   ['fr', 'Voitures de luxe', 'Urus, Ferrari, G 63, M5', 'Livrées à votre adresse', `${SITE}/location-voiture-luxe-paris/`],
   ['fr', 'Van VIP aéroport', 'CDG, Orly, Le Bourget', 'Jusqu’à 7 passagers', `${SITE}/van-vip-paris/`],
+  ['fr', 'Dans le 16e', 'Passy, Auteuil, Trocadéro', 'Installés dans le quartier', `${SITE}/conciergerie-paris-16/`],
   ['fr', 'Faire une demande', 'Réponse sous 24 h', 'Un seul interlocuteur', `${SITE}/#demande`],
   ['en', 'Private chauffeur', 'For an evening or a stay', 'Drivers EN, FR, AR', `${SITE}/en/private-chauffeur-paris/`],
   ['en', 'Luxury cars', 'Urus, Ferrari, G 63, M5', 'Delivered to your door', `${SITE}/en/luxury-car-rental-paris/`],

@@ -12,6 +12,34 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,24}$/;
 const PAX = ['1', '2', '3', '4', '5', '6', '7', '8+'];
 const LOCALE: Record<Lang, string> = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', ar: 'ar' };
 const digits = (s: string) => (s.match(/\p{Nd}/gu) ?? []).length;
+
+/** Les services sont distribués comme les cartes du jeu Amane : chaque tuile porte une enseigne. */
+const ENSEIGNES = ['♠', '♥', '♦', '♣'];
+/** Un mot de la maison à chaque choix, comme une réponse du concierge. */
+const MOTS: Record<Lang, string[]> = {
+  fr: ['Excellent choix.', 'Avec plaisir.', 'C’est noté.', 'Belle idée.'],
+  en: ['Excellent choice.', 'With pleasure.', 'Noted.', 'Lovely idea.'],
+  es: ['Excelente elección.', 'Con mucho gusto.', 'Anotado.', 'Buena idea.'],
+  ar: ['اختيار ممتاز.', 'بكل سرور.', 'تم التسجيل.', 'فكرة جميلة.'],
+};
+/** Raccourcis de date. */
+const QUAND: Record<Lang, [string, string, string]> = {
+  fr: ['Aujourd’hui', 'Demain', 'Ce week-end'],
+  en: ['Today', 'Tomorrow', 'This weekend'],
+  es: ['Hoy', 'Mañana', 'Este fin de semana'],
+  ar: ['اليوم', 'غدًا', 'نهاية الأسبوع'],
+};
+/** Date locale au format AAAA-MM-JJ, décalée de n jours. */
+const jour = (n: number) => {
+  const t = new Date();
+  t.setDate(t.getDate() + n);
+  return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+};
+/** Aujourd'hui, demain, et le samedi qui vient (aujourd'hui si l'on est déjà le week-end). */
+const raccourcis = () => {
+  const j = new Date().getDay();
+  return [jour(0), jour(1), jour(j === 6 || j === 0 ? 0 : 6 - j)];
+};
 /** 33663289918 → « +33 6 63 28 99 18 » (numéro français) ; les autres restent groupés par deux. */
 const phone = (n: string) =>
   n.startsWith('33') && n.length === 11
@@ -41,6 +69,8 @@ export function RequestForm({
   const [error, setError] = useState<{ text: string; field?: Field; wa?: boolean } | null>(null);
   const [ack, setAck] = useState(false);
   const [v, setV] = useState({ message: '', date: '', pax: '', nom: '', email: '', tel: '', piege: '' });
+  // Nombre de choix faits par le visiteur : le mot du concierge change à chacun (aucun au chargement).
+  const [choix, setChoix] = useState(0);
   const uid = useId();
   const panel = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
@@ -182,6 +212,8 @@ export function RequestForm({
   const sent = status === 'ok';
 
   const recap = [dateLabel, v.pax ? d.pax(v.pax) : '', v.nom.trim()].filter(Boolean);
+  const pax = v.pax ? parseInt(v.pax, 10) : 0;
+  const dates = raccourcis();
 
   return (
     <section className="sec demande" id="demande" data-tone="dark" aria-labelledby="at">
@@ -234,6 +266,10 @@ export function RequestForm({
             <MarkA />
             <span className="cire" />
             <i className="medaillon__onde" />
+            {/* Des paillettes d'or jaillissent du cachet à l'envoi */}
+            {Array.from({ length: 12 }, (_, k) => (
+              <i className="paillette" key={k} style={{ '--a': `${k * 30 + (k % 2) * 12}deg`, '--k': k } as CSSProperties} />
+            ))}
           </span>
           <div className="recap" aria-hidden="true">
             <p className="k">{d.cardTitle}</p>
@@ -241,6 +277,11 @@ export function RequestForm({
             <p className="recap__service" key={service}>
               {options[service] ?? d.other}
             </p>
+            {choix > 0 && (
+              <p className="recap__mot" key={`mot-${choix}`}>
+                {MOTS[lang][(choix - 1) % MOTS[lang].length]}
+              </p>
+            )}
             <p className="recap__details">
               {recap.length
                 ? recap.map((x, i) => (
@@ -293,18 +334,22 @@ export function RequestForm({
                   {d.etape} {num[step]} / {num[2]}
                   <span> · {d.stepNames[step]}</span>
                 </p>
-                <ol className="etapes" aria-label={d.ak}>
-                  {d.stepNames.map((name, i) => (
-                    <li
-                      key={i}
-                      className={i === step ? 'on' : i < step ? 'vu' : undefined}
-                      aria-current={i === step ? 'step' : undefined}
-                    >
-                      <b aria-hidden="true">{num[i]}</b>
-                      <span>{name}</span>
-                    </li>
-                  ))}
-                </ol>
+                <div className="piste">
+                  <ol className="etapes" aria-label={d.ak}>
+                    {d.stepNames.map((name, i) => (
+                      <li
+                        key={i}
+                        className={i === step ? 'on' : i < step ? 'vu' : undefined}
+                        aria-current={i === step ? 'step' : undefined}
+                      >
+                        <b aria-hidden="true">{num[i]}</b>
+                        <span>{name}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  {/* Le jeton d'or avance au bout de l'étape en cours */}
+                  <span className="jeton" aria-hidden="true" style={{ '--s': step } as CSSProperties} />
+                </div>
               </div>
 
               <fieldset className="etape" hidden={step !== 0}>
@@ -313,9 +358,22 @@ export function RequestForm({
                 </legend>
                 <div className="choix choix--tuiles">
                   {options.map((o, i) => (
-                    <label key={i}>
-                      <input type="radio" name="service" checked={service === i} onChange={() => onService(i)} />
-                      <span>{o}</span>
+                    <label key={i} style={{ '--i': i } as CSSProperties}>
+                      <input
+                        type="radio"
+                        name="service"
+                        checked={service === i}
+                        onChange={() => {
+                          onService(i);
+                          setChoix((c) => c + 1);
+                        }}
+                      />
+                      <span>
+                        {o}
+                        <em className="enseigne" aria-hidden="true">
+                          {ENSEIGNES[i % ENSEIGNES.length]}
+                        </em>
+                      </span>
                     </label>
                   ))}
                 </div>
@@ -329,6 +387,19 @@ export function RequestForm({
                 <legend className="vh">{d.stepNames[1]}</legend>
                 <div className="f">
                   <label htmlFor={`${uid}-date`}>{d.l2}</label>
+                  <div className="quand" role="group" aria-label={d.l2}>
+                    {QUAND[lang].map((q, i) => (
+                      <button
+                        key={q}
+                        type="button"
+                        style={{ '--i': i } as CSSProperties}
+                        aria-pressed={v.date === dates[i] && (i < 2 || dates[2] !== dates[0])}
+                        onClick={() => setV((p) => ({ ...p, date: raccourcis()[i] }))}
+                      >
+                        {q}
+                      </button>
+                    ))}
+                  </div>
                   <input
                     id={`${uid}-date`}
                     type="date"
@@ -354,6 +425,13 @@ export function RequestForm({
                         <span>{n}</span>
                       </label>
                     ))}
+                  </div>
+                  {/* Les places se remplissent, une silhouette par passager */}
+                  <div className="places" aria-hidden="true" dir="ltr">
+                    {PAX.map((n, k) => (
+                      <i key={n} className={k < pax ? 'on' : undefined} style={{ '--i': k } as CSSProperties} />
+                    ))}
+                    {v.pax === '8+' && <b>+</b>}
                   </div>
                 </div>
               </fieldset>
@@ -420,7 +498,11 @@ export function RequestForm({
                     {d.back}
                   </button>
                 )}
-                <button className="btn" type="submit" aria-disabled={status === 'sending'}>
+                <button
+                  className={`btn${step === 2 && status !== 'sending' ? ' pret' : ''}${status === 'sending' ? ' envoi' : ''}`}
+                  type="submit"
+                  aria-disabled={status === 'sending'}
+                >
                   {step < 2 ? d.next : status === 'sending' ? d.sending : d.send}
                 </button>
                 <p className="err" id={`${uid}-err`} role="alert">

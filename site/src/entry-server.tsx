@@ -23,6 +23,7 @@ function structuredData(lang: Lang, site: string) {
     priceRange: '€€€€',
     address: { '@type': 'PostalAddress', addressLocality: 'Paris', postalCode: '75016', addressCountry: 'FR' },
     areaServed: [
+      { '@type': 'Place', name: 'Paris 16e arrondissement' },
       { '@type': 'City', name: 'Paris' },
       { '@type': 'AdministrativeArea', name: 'Île-de-France' },
     ],

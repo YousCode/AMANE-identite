@@ -19,7 +19,12 @@ export type PageService = {
   intro: [string, string];
   points: [string, string][];
   faq: [string, string][];
+  /** Page de quartier : zone desservie précise (données structurées), en plus de Paris. */
+  zone?: string;
 };
+
+/** Le 16e, où la maison est installée : les quartiers cités sur les pages locales. */
+const QUARTIERS_16 = 'Passy, Auteuil, Trocadéro, Victor-Hugo, avenue Foch, La Muette, Porte Dauphine, Chaillot';
 
 export const PAGES: PageService[] = [
   {
@@ -290,6 +295,58 @@ export const PAGES: PageService[] = [
       ['Combien coûte un film de marque ?', 'Sur devis, selon la durée, le nombre de jours de tournage et les lieux.'],
     ],
   },
+  {
+    alt: 'luxury-concierge-paris-16',
+    slug: 'conciergerie-paris-16',
+    service: 'conciergerie',
+    image: 'cour-poster',
+    zone: 'Paris 16e arrondissement',
+    title: 'Conciergerie de luxe Paris 16e : Passy, Auteuil, Trocadéro | Amane',
+    desc: 'Conciergerie privée installée dans le 16e arrondissement de Paris : chauffeur, voitures de luxe, tables, séjours et envies de dernière minute, de Passy à Auteuil.',
+    h1: 'Conciergerie de luxe dans le 16e arrondissement',
+    k: 'Paris 16e · Passy, Auteuil, Trocadéro',
+    intro: [
+      'Amane est installée dans le 16e arrondissement. Pour les résidents, les familles de passage et les clients des grands hôtels du quartier, nous sommes à quelques minutes : un chauffeur devant la porte, une table réservée ce soir, une voiture livrée demain matin.',
+      `${QUARTIERS_16} : nous connaissons les rues, les accès et les adresses du quartier, et un seul interlocuteur s’occupe de tout, en français, anglais, espagnol ou arabe.`,
+    ],
+    points: [
+      ['Sur place, vite', 'Installés dans le 16e, nous intervenons dans le quartier dans des délais courts, souvent le jour même.'],
+      ['Les grands rendez-vous du 16e', 'Soirs de match au Parc des Princes, quinzaine de Roland-Garros, dîners au Trocadéro : voiture, chauffeur et accès organisés.'],
+      ['Chauffeur et voitures', 'Chauffeur à disposition, transferts vers les aéroports, voitures d’exception livrées à votre adresse.'],
+      ['Toute la maison', 'Tables, séjours, cadeaux, personal shopping, événements privés : une seule demande suffit.'],
+    ],
+    faq: [
+      ['Où se trouve Amane ?', 'Dans le 16e arrondissement de Paris (75016). Nous intervenons dans tout Paris et en Île-de-France, et en priorité dans le 16e.'],
+      ['Pouvez-vous intervenir le jour même dans le 16e ?', 'Oui, selon les disponibilités : écrivez-nous sur WhatsApp, nous répondons souvent dans l’heure.'],
+      ['Organisez-vous les soirs de match au Parc des Princes ou à Roland-Garros ?', 'Oui : chauffeur aller-retour, dépose au plus près et attente pendant l’événement, et billets selon les disponibilités.'],
+    ],
+  },
+  {
+    alt: 'private-chauffeur-paris-16',
+    slug: 'chauffeur-prive-paris-16',
+    service: 'chauffeur',
+    image: 'volant-poster',
+    zone: 'Paris 16e arrondissement',
+    title: 'Chauffeur privé Paris 16e, prise en charge rapide | Amane',
+    desc: 'Chauffeur privé dans le 16e arrondissement : Passy, Auteuil, Trocadéro, avenue Foch. Transferts CDG, Orly, Le Bourget, mise à disposition à l’heure. Devis sous 24 h.',
+    h1: 'Chauffeur privé dans le 16e arrondissement',
+    k: 'Paris 16e · chauffeur & transferts',
+    intro: [
+      'Basés dans le 16e, nos chauffeurs vous prennent en charge devant chez vous ou à la sortie de votre hôtel, avenue Kléber, avenue d’Iéna, avenue Foch ou à Auteuil, pour un rendez-vous, une soirée ou un départ à l’aéroport.',
+      'Le Bourget et Orly sont en général à une demi-heure du quartier, Charles-de-Gaulle à un peu plus selon la circulation : nous calculons l’heure de départ pour vous, avec suivi du vol au retour.',
+    ],
+    points: [
+      ['Prise en charge rapide', `Dans tout le 16e : ${QUARTIERS_16}.`],
+      ['Aéroports et Le Bourget', 'Transferts vers Charles-de-Gaulle, Orly et l’aviation d’affaires du Bourget, accueil personnalisé au retour.'],
+      ['À l’heure ou à la journée', 'Un chauffeur dédié qui vous attend entre deux rendez-vous, berline, SUV ou van VIP.'],
+      ['Trois langues', 'Chauffeurs francophones, anglophones et arabophones, sur demande.'],
+    ],
+    faq: [
+      ['Combien de temps pour aller du 16e à l’aéroport ?', 'En général une demi-heure pour Orly et Le Bourget, et un peu plus pour Charles-de-Gaulle, selon l’heure et la circulation. Nous fixons l’heure de départ avec vous.'],
+      ['Peut-on réserver un chauffeur dans le 16e pour ce soir ?', 'Oui, selon les disponibilités. Écrivez-nous sur WhatsApp avec l’heure et l’adresse.'],
+      ['Quel est le prix d’un chauffeur privé dans le 16e ?', 'Sur devis, selon la durée, le véhicule et les trajets. La proposition détaille tout avant confirmation.'],
+    ],
+  },
 ];
 
 /** Pages anglaises : les services les plus recherchés par la clientèle internationale. */
@@ -396,6 +453,60 @@ export const PAGES_EN: PageService[] = [
       ['What is a luxury concierge service?', 'A service that takes care of your requests in Paris: bookings, travel, stays, gifts and events. You have a single point of contact.'],
       ['Is there a membership fee?', 'No: each request receives its own quoted proposal.'],
       ['How do I make a request?', 'Through the form on the site or on WhatsApp: the occasion, the date, the number of guests. We come back to you with a proposal.'],
+    ],
+  },
+  {
+    lang: 'en',
+    alt: 'conciergerie-paris-16',
+    slug: 'luxury-concierge-paris-16',
+    service: 'conciergerie',
+    image: 'cour-poster',
+    zone: 'Paris 16th arrondissement',
+    title: 'Luxury Concierge in Paris 16th: Passy, Trocadéro | Amane',
+    desc: 'Private luxury concierge based in the 16th arrondissement of Paris: chauffeurs, luxury cars, tables, stays and last-minute wishes, from Passy to Auteuil.',
+    h1: 'Luxury concierge in the 16th arrondissement',
+    k: 'Paris 16th · Passy, Auteuil, Trocadéro',
+    intro: [
+      'Amane is based in the 16th arrondissement. For residents, visiting families and guests of the neighbourhood’s grand hotels, we are minutes away: a chauffeur at the door, a table tonight, a car delivered tomorrow morning.',
+      `${QUARTIERS_16}: we know the streets, the entrances and the addresses, and one point of contact takes care of everything, in English, French, Spanish or Arabic.`,
+    ],
+    points: [
+      ['Close by, fast', 'Based in the 16th, we can often arrange things in the neighbourhood the same day.'],
+      ['The 16th’s big nights', 'Match nights at the Parc des Princes, the Roland-Garros fortnight, dinners at Trocadéro: car, chauffeur and access arranged.'],
+      ['Chauffeurs and cars', 'A chauffeur at your disposal, airport transfers, exceptional cars delivered to your address.'],
+      ['The whole house', 'Tables, stays, gifts, personal shopping, private events: one request is enough.'],
+    ],
+    faq: [
+      ['Where is Amane based?', 'In the 16th arrondissement of Paris (75016). We serve all of Paris and Île-de-France, with priority in the 16th.'],
+      ['Can you help the same day in the 16th?', 'Yes, subject to availability: message us on WhatsApp, we often reply within the hour.'],
+      ['Do you arrange match nights at the Parc des Princes or Roland-Garros?', 'Yes: return chauffeur, drop-off as close as possible and waiting during the event, and tickets subject to availability.'],
+    ],
+  },
+  {
+    lang: 'en',
+    alt: 'chauffeur-prive-paris-16',
+    slug: 'private-chauffeur-paris-16',
+    service: 'chauffeur',
+    image: 'volant-poster',
+    zone: 'Paris 16th arrondissement',
+    title: 'Private Chauffeur in Paris 16th, Fast Pick-Up | Amane',
+    desc: 'Private chauffeur in the 16th arrondissement: Passy, Auteuil, Trocadéro, avenue Foch. CDG, Orly and Le Bourget transfers, chauffeur by the hour. Quote in 24 h.',
+    h1: 'Private chauffeur in the 16th arrondissement',
+    k: 'Paris 16th · chauffeur & transfers',
+    intro: [
+      'Based in the 16th, our chauffeurs pick you up at your door or outside your hotel, on avenue Kléber, avenue d’Iéna, avenue Foch or in Auteuil, for a meeting, an evening out or a flight.',
+      'Le Bourget and Orly are usually about half an hour from the neighbourhood, Charles de Gaulle a little more depending on traffic: we work out the departure time for you, with flight tracking on your return.',
+    ],
+    points: [
+      ['Fast pick-up', `Across the 16th: ${QUARTIERS_16}.`],
+      ['Airports and Le Bourget', 'Transfers to Charles de Gaulle, Orly and Le Bourget business aviation, with a personal welcome on return.'],
+      ['By the hour or the day', 'A dedicated chauffeur waiting between appointments, in a sedan, SUV or VIP van.'],
+      ['Three languages', 'English, French and Arabic-speaking chauffeurs, on request.'],
+    ],
+    faq: [
+      ['How long from the 16th to the airport?', 'Usually about half an hour to Orly and Le Bourget, and a little more to Charles de Gaulle, depending on the time and traffic. We set the departure time with you.'],
+      ['Can I book a chauffeur in the 16th for tonight?', 'Yes, subject to availability. Message us on WhatsApp with the time and address.'],
+      ['How much is a private chauffeur in the 16th?', 'Quoted on request, depending on duration, vehicle and rides. The proposal details everything before you confirm.'],
     ],
   },
 ];
