@@ -11,7 +11,7 @@ const dist = path.join(root, 'dist');
 // même un déploiement d'aperçu doit désigner le domaine officiel. SITE_URL permet de la remplacer (tests locaux).
 const site = (process.env.SITE_URL || 'https://amane.paris').replace(/\/+$/, '');
 
-const { render, renderPages, LANGS, LANG_META } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
+const { render, renderPages, renderLegal, LANGS, LANG_META } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
 
 // Mesure (public/mesure.js) : active seulement si un identifiant Google est fourni au build
 // (variables GitHub GA4_ID, GADS_ID, GADS_CONV_DEMANDE, GADS_CONV_WHATSAPP, GADS_CONV_APPEL).
@@ -56,6 +56,12 @@ for (const p of pages) {
   fs.writeFileSync(out, avecMesure(p.html));
 }
 console.log(`${pages.length} pages de service`);
+
+// Mentions légales : la société, la facturation, les données personnelles.
+const legal = renderLegal(site);
+fs.mkdirSync(path.join(dist, legal.path), { recursive: true });
+fs.writeFileSync(path.join(dist, legal.path, 'index.html'), avecMesure(legal.html));
+console.log(`${legal.path} écrite`);
 
 const today = new Date().toISOString().slice(0, 10);
 const alternates = LANGS.map(

@@ -316,7 +316,7 @@ export const PAGES: PageService[] = [
       ['Toute la maison', 'Tables, séjours, cadeaux, personal shopping, événements privés : une seule demande suffit.'],
     ],
     faq: [
-      ['Où se trouve Amane ?', 'Dans le 16e arrondissement de Paris (75016). Nous intervenons dans tout Paris et en Île-de-France, et en priorité dans le 16e.'],
+      ['Où se trouve Amane ?', 'Au 55 avenue Marceau, dans le 16e arrondissement de Paris (75116). Nous intervenons dans tout Paris et en Île-de-France, et en priorité dans le 16e.'],
       ['Pouvez-vous intervenir le jour même dans le 16e ?', 'Oui, selon les disponibilités : écrivez-nous sur WhatsApp, nous répondons souvent dans l’heure.'],
       ['Organisez-vous les soirs de match au Parc des Princes ou à Roland-Garros ?', 'Oui : chauffeur aller-retour, dépose au plus près et attente pendant l’événement, et billets selon les disponibilités.'],
     ],
@@ -477,7 +477,7 @@ export const PAGES_EN: PageService[] = [
       ['The whole house', 'Tables, stays, gifts, personal shopping, private events: one request is enough.'],
     ],
     faq: [
-      ['Where is Amane based?', 'In the 16th arrondissement of Paris (75016). We serve all of Paris and Île-de-France, with priority in the 16th.'],
+      ['Where is Amane based?', 'At 55 avenue Marceau, in the 16th arrondissement of Paris (75116). We serve all of Paris and Île-de-France, with priority in the 16th.'],
       ['Can you help the same day in the 16th?', 'Yes, subject to availability: message us on WhatsApp, we often reply within the hour.'],
       ['Do you arrange match nights at the Parc des Princes or Roland-Garros?', 'Yes: return chauffeur, drop-off as close as possible and waiting during the event, and tickets subject to availability.'],
     ],

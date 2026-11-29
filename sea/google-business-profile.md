@@ -10,7 +10,8 @@ Créer la fiche sur https://business.google.com avec le compte Google qui gère 
 | Nom | **Amane** (le nom seul : ajouter « Paris 16 » ou des mots-clés au nom est interdit par Google et peut suspendre la fiche) |
 | Catégorie principale | **Service de conciergerie** |
 | Catégories secondaires | Service de chauffeur · Agence de location de voitures de luxe · Service de limousine · Organisateur d'événements |
-| Adresse | L'adresse réelle dans le 16e (elle doit pouvoir recevoir le courrier de validation). Si vous ne recevez pas de clients sur place : cocher « Je livre / me déplace chez mes clients » et **masquer l'adresse**. |
+| Adresse | **55 avenue Marceau, 75116 Paris** (siège d'AMANE AGENCY, identique au registre et au site). Si vous ne recevez pas de clients sur place : cocher « Je me déplace chez mes clients » et **masquer l'adresse** (elle sert quand même au classement local). |
+| Société (vérification) | AMANE AGENCY · SIREN 133 180 562 · TVA FR56133180562 (Google peut les demander pour valider la fiche) |
 | Zone desservie | Paris 16e · Paris · Neuilly-sur-Seine · Boulogne-Billancourt · Île-de-France |
 | Téléphone | +33 6 63 28 99 18 |
 | Site web | https://amane.paris/conciergerie-paris-16/ (la page du quartier convertit mieux que l'accueil) |

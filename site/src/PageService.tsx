@@ -21,8 +21,9 @@ const UI = {
     message: (h: string) => `Hello Amane, I would like a proposal: ${h}.`, locale: 'en_GB', etapes: ETAPES_EN,
   },
 };
-import { WHATSAPP } from './config';
+import { WHATSAPP, CONTACT_EMAIL } from './config';
 import { waLink } from './whatsapp';
+import { ADRESSE, ADRESSE_LD, LIGNE_LEGALE, SOCIETE } from './societe';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -77,6 +78,10 @@ h2{font:400 clamp(28px,3.4vw,42px)/1.15 'Bodoni Moda',Georgia,serif;color:var(--
 .ariane{font-size:13px;color:var(--gris);margin:0 0 28px}.ariane a{color:var(--gris)}
 footer{background:var(--encre);color:#C9B48C;text-align:center;padding:36px 20px;font-size:14px}
 footer em{font-family:'Bodoni Moda',serif;color:var(--or)}
+footer .legal{font-size:12px;color:#9C8A6A;max-width:60em;margin:14px auto 0;line-height:1.6}footer .legal a{color:#C9B48C}
+.mentions{max-width:820px}.mentions h1{color:var(--bx);margin:0 0 32px}.mentions section{margin-bottom:40px}.mentions h2{font-size:clamp(24px,2.6vw,30px)}
+.mentions dl{display:grid;grid-template-columns:minmax(0,14em) 1fr;gap:8px 20px;margin:18px 0}.mentions dt{color:var(--gris);font-size:14px;letter-spacing:.06em}.mentions dd{margin:0}
+@media (max-width:620px){.mentions dl{grid-template-columns:1fr;gap:2px}.mentions dd{margin-bottom:10px}}
 @media (max-width:820px){.hero{grid-template-columns:1fr}.hero figure{height:56vw;order:-1}.points,.etapes{grid-template-columns:1fr}.tete nav .lien{display:none}}
 `;
 
@@ -183,9 +188,147 @@ function Page({ p }: { p: PageService }) {
           <em>Arrive as a Guest. Leave with a Story.</em>
         </p>
         <p>{L.pied}</p>
+        <Legal lang={p.lang || 'fr'} />
       </footer>
     </>
   );
+}
+
+/** La ligne légale et le lien vers les mentions, en bas de chaque page. */
+function Legal({ lang }: { lang: 'fr' | 'en' }) {
+  return (
+    <p className="legal">
+      {LIGNE_LEGALE} · <a href="/mentions-legales/">{lang === 'en' ? 'Legal notice' : 'Mentions légales'}</a>
+    </p>
+  );
+}
+
+const tel = (n: string) => (n.startsWith('33') && n.length === 11 ? `+33 ${n[2]} ${n.slice(3).replace(/(\d{2})(?=\d)/g, '$1 ')}` : `+${n}`);
+
+/** Mentions légales, conditions de facturation et données personnelles. */
+function Mentions() {
+  const S = SOCIETE;
+  return (
+    <>
+      <Sprite />
+      <header className="tete">
+        <a className="logo" href="/" aria-label="Amane">
+          <Logotype />
+        </a>
+        <nav aria-label="Navigation">
+          <a className="btn" href="/#demande">Demande</a>
+        </nav>
+      </header>
+      <main className="mentions">
+        <p className="ariane">
+          <a href="/">Amane</a> › Mentions légales
+        </p>
+        <h1>Mentions légales</h1>
+        <section>
+          <h2>Éditeur du site</h2>
+          <p>
+            Le site amane.paris est édité par <b>{S.raison}</b>, {S.forme} au capital de {S.capital}, immatriculée au {S.rcs} sous le
+            numéro {S.siren}.
+          </p>
+          <dl>
+            <dt>Siège social</dt>
+            <dd>{ADRESSE}</dd>
+            <dt>SIRET</dt>
+            <dd>{S.siret}</dd>
+            <dt>N° de TVA intracommunautaire</dt>
+            <dd>{S.tva}</dd>
+            <dt>Code NAF</dt>
+            <dd>{S.naf}</dd>
+            <dt>Téléphone et WhatsApp</dt>
+            <dd>{tel(WHATSAPP)}</dd>
+            {CONTACT_EMAIL && (
+              <>
+                <dt>E-mail</dt>
+                <dd>{CONTACT_EMAIL}</dd>
+              </>
+            )}
+            <dt>Directeur de la publication</dt>
+            <dd>{S.directeur}</dd>
+          </dl>
+          <p>Amane est la marque commerciale d’{S.raison}.</p>
+        </section>
+        <section>
+          <h2>Hébergement</h2>
+          <p>Le site est hébergé par {S.hebergeur}.</p>
+        </section>
+        <section>
+          <h2>Devis, facturation et paiement</h2>
+          <p>
+            Chaque prestation fait l’objet d’un devis gratuit et détaillé, en euros, hors taxes et toutes taxes comprises (TVA 20 % sur les
+            prestations de services). Le devis vaut contrat dès son acceptation, en ligne ou par signature précédée de la mention « Bon pour
+            accord ».
+          </p>
+          <p>
+            Sauf mention contraire sur le devis : acompte de 30 % à la confirmation, solde à la remise des clés ou à la fin de la prestation ;
+            dépôt de garantie par pré-autorisation bancaire pour les locations de véhicules. Les factures sont payables à réception, au plus tard
+            à la date d’échéance qu’elles indiquent ; aucun escompte n’est accordé pour paiement anticipé.
+          </p>
+          <p>
+            En cas de retard de paiement, des pénalités sont dues au taux de trois fois le taux d’intérêt légal, ainsi que, pour les clients
+            professionnels, une indemnité forfaitaire de 40 € pour frais de recouvrement (articles L441-10 et D441-5 du Code de commerce).
+          </p>
+        </section>
+        <section>
+          <h2>Données personnelles</h2>
+          <p>
+            Les informations envoyées par le formulaire de demande ou sur WhatsApp (nom, coordonnées, détails de la demande) servent uniquement
+            à vous répondre, à établir les devis et factures et à organiser la prestation. Elles sont conservées le temps de la relation
+            commerciale, puis selon les durées légales de conservation des pièces comptables. Elles ne sont ni vendues ni cédées.
+          </p>
+          <p>
+            Vous pouvez demander l’accès, la rectification ou l’effacement de vos données, ou vous opposer à leur traitement, en écrivant à{' '}
+            {S.raison}, {ADRESSE}
+            {CONTACT_EMAIL ? `, ou à ${CONTACT_EMAIL}` : ''}. Vous pouvez aussi saisir la CNIL (cnil.fr).
+          </p>
+          <p>
+            Mesure d’audience : aucun cookie de mesure ni de publicité n’est déposé sans votre accord, donné ou refusé dans le bandeau
+            affiché à la première visite. Votre choix est conservé six mois.
+          </p>
+        </section>
+        <section>
+          <h2>Propriété intellectuelle</h2>
+          <p>
+            La marque Amane, le logotype, les textes, images et films de ce site sont protégés. Toute reproduction sans autorisation écrite
+            d’{S.raison} est interdite.
+          </p>
+        </section>
+      </main>
+      <footer>
+        <p>
+          <em>Arrive as a Guest. Leave with a Story.</em>
+        </p>
+        <Legal lang="fr" />
+      </footer>
+    </>
+  );
+}
+
+/** La page des mentions légales, en HTML statique. */
+export function renderMentions(site: string, fonts: { bodoni: string; jost: string }) {
+  const body = renderToString(<Mentions />);
+  return `<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3B0C15">
+<title>Mentions légales | Amane</title>
+<meta name="description" content="Mentions légales d’Amane, marque d’${esc(SOCIETE.raison)} (${esc(SOCIETE.rcs)} ${esc(SOCIETE.siren)}) : éditeur, hébergement, facturation et données personnelles.">
+<link rel="canonical" href="${site}/mentions-legales/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="${fonts.bodoni}" crossorigin>
+<style>@font-face{font-family:'Bodoni Moda';src:url(${fonts.bodoni}) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:Jost;src:url(${fonts.jost}) format('woff2');font-weight:300 500;font-display:swap}${CSS.replace(/\n/g, '')}</style>
+</head>
+<body>
+${body}
+</body>
+</html>
+`;
 }
 function donnees(p: PageService, site: string) {
   const url = site + chemin(p);
@@ -202,7 +345,7 @@ function donnees(p: PageService, site: string) {
         image: `${site}/img/${p.image}.jpg`,
         serviceType: p.h1,
         areaServed: [
-          ...(p.zone ? [{ '@type': 'Place', name: p.zone, address: { '@type': 'PostalAddress', postalCode: '75016', addressLocality: 'Paris', addressCountry: 'FR' } }] : []),
+          ...(p.zone ? [{ '@type': 'Place', name: p.zone }] : []),
           { '@type': 'City', name: 'Paris' },
           { '@type': 'AdministrativeArea', name: 'Île-de-France' },
         ],
@@ -215,7 +358,9 @@ function donnees(p: PageService, site: string) {
           image: `${site}/og.jpg`,
           logo: `${site}/img/logo-amane.png`,
           priceRange: '€€€€',
-          address: { '@type': 'PostalAddress', addressLocality: 'Paris', postalCode: '75016', addressCountry: 'FR' },
+          legalName: SOCIETE.raison,
+          vatID: SOCIETE.tva,
+          address: ADRESSE_LD,
         },
         availableLanguage: ['fr', 'en', 'es', 'ar'],
       },

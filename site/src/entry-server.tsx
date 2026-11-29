@@ -2,7 +2,8 @@ import { renderToString } from 'react-dom/server';
 import { App } from './App';
 import { LANGS, LANG_META, SERVICES, dict, plain, type Lang } from './i18n';
 import { CONTACT_EMAIL, WHATSAPP } from './config';
-import { renderService, TOUTES, chemin } from './PageService';
+import { renderService, renderMentions, TOUTES, chemin } from './PageService';
+import { ADRESSE_LD, SOCIETE } from './societe';
 import bodoni from '@fontsource/bodoni-moda/files/bodoni-moda-latin-400-normal.woff2?url';
 import jost from '@fontsource/jost/files/jost-latin-400-normal.woff2?url';
 
@@ -21,7 +22,11 @@ function structuredData(lang: Lang, site: string) {
     image: `${site}/og.jpg`,
     logo: `${site}/img/logo-amane.png`,
     priceRange: '€€€€',
-    address: { '@type': 'PostalAddress', addressLocality: 'Paris', postalCode: '75016', addressCountry: 'FR' },
+    legalName: SOCIETE.raison,
+    vatID: SOCIETE.tva,
+    taxID: SOCIETE.siren.replace(/\s/g, ''),
+    identifier: { '@type': 'PropertyValue', propertyID: 'SIRET', value: SOCIETE.siret.replace(/\s/g, '') },
+    address: ADRESSE_LD,
     areaServed: [
       { '@type': 'Place', name: 'Paris 16e arrondissement' },
       { '@type': 'City', name: 'Paris' },
@@ -119,6 +124,11 @@ export function render(lang: Lang, site: string) {
 /** Pages de service (référencement) : HTML statique complet, une par service. */
 export function renderPages(site: string) {
   return TOUTES().map((p) => ({ path: chemin(p), html: renderService(p, site, { bodoni, jost }) }));
+}
+
+/** Mentions légales (/mentions-legales/). */
+export function renderLegal(site: string) {
+  return { path: '/mentions-legales/', html: renderMentions(site, { bodoni, jost }) };
 }
 
 export { LANGS, LANG_META };

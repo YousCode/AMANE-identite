@@ -5,6 +5,7 @@ import { asset } from '../config';
 import { Rich, Title } from '../ui';
 import { Loop } from './Loop';
 import { PAGES, PAGES_EN, chemin } from '../seo';
+import { LIGNE_LEGALE } from '../societe';
 
 type Props = { d: Dict; lang: Lang };
 
@@ -317,7 +318,12 @@ export function Footer({ d, lang = 'fr' }: { d: Dict; lang?: string }) {
           </a>
         ))}
       </nav>
-      <p className="cp">© 2026 Amane</p>
+      <p className="cp">
+        © 2026 Amane · {LIGNE_LEGALE} ·{' '}
+        <a className="link" href="/mentions-legales/">
+          {lang === 'fr' ? 'Mentions légales' : lang === 'es' ? 'Aviso legal' : lang === 'ar' ? 'إشعار قانوني' : 'Legal notice'}
+        </a>
+      </p>
     </footer>
   );
 }
