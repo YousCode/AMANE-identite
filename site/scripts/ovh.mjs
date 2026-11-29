@@ -27,6 +27,11 @@ fs.rmSync(path.join(out, 'passages'), { recursive: true, force: true });
 const FILMS_RETIRES = ['van', 'm-van', 'jour-montaigne', 'volant', 'm-chauffeur', 'salon', 'reception', 'shopping', 'clinique', 'm-clinique', 'cour', 'cles'];
 for (const nom of FILMS_RETIRES)
   for (const f of [`${nom}.mp4`, `${nom}.webm`, `${nom}-2k.webm`]) fs.rmSync(path.join(out, 'video', f), { force: true });
+// Hébergement léger (offre OVH 100 Mo) : le site construit avec VITE_FILMS_MP4=1 ne lit que les MP4,
+// les WebM (1080p et 1440p) ne sont pas envoyés.
+if (process.env.VITE_FILMS_MP4 === '1')
+  for (const f of fs.readdirSync(path.join(out, 'video')))
+    if (f.endsWith('.webm')) fs.rmSync(path.join(out, 'video', f));
 fs.copyFileSync(path.join(ovh, '.htaccess'), path.join(out, '.htaccess'));
 // Version de PHP du dossier (multisite OVH) : 8.3, sans passer par l'espace client.
 fs.copyFileSync(path.join(ovh, '.ovhconfig'), path.join(out, '.ovhconfig'));

@@ -19,6 +19,9 @@ import DEUX_K from '../films-2k.json';
 let palier = 0;
 // Le navigateur ne lit pas le MP4 (sans H.264) : le palier 2 n'existe pas pour lui.
 let mp4Ko = false;
+// Hébergement léger (offre OVH 100 Mo) : seuls les MP4 sont envoyés, aucune version WebM n'est demandée.
+// Posé au build par VITE_FILMS_MP4=1 (.github/workflows/deploy-ovh.yml) ; à retirer avec une offre plus grande.
+const MP4_SEUL = import.meta.env.VITE_FILMS_MP4 === '1';
 const grandEcran = () =>
   palier === 0 &&
   innerWidth * Math.min(devicePixelRatio || 1, 2) >= 2300 &&
@@ -34,7 +37,7 @@ export function Loop({ name, portrait = '' }: { name: string; portrait?: string 
     v.muted = true;
     v.defaultMuted = true;
     const still = reducedMotion();
-    const canWebm = v.canPlayType('video/webm; codecs="vp9"') !== '';
+    const canWebm = !MP4_SEUL && v.canPlayType('video/webm; codecs="vp9"') !== '';
     const pick = () => (portrait && innerWidth < 761 && innerHeight > innerWidth ? portrait : name);
     let loaded = '';
     let shown = false;
