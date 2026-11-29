@@ -12,7 +12,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,24}$/;
 const PAX = ['1', '2', '3', '4', '5', '6', '7', '8+'];
 const LOCALE: Record<Lang, string> = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', ar: 'ar' };
 const digits = (s: string) => (s.match(/\p{Nd}/gu) ?? []).length;
-/** 33778250786 → « +33 7 78 25 07 86 » (numéro français) ; les autres restent groupés par deux. */
+/** 33663289918 → « +33 6 63 28 99 18 » (numéro français) ; les autres restent groupés par deux. */
 const phone = (n: string) =>
   n.startsWith('33') && n.length === 11
     ? `+33 ${n[2]} ${n.slice(3).replace(/(\d{2})(?=\d)/g, '$1 ')}`

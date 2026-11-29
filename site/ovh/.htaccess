@@ -36,10 +36,10 @@ AddType application/xml .xml
   # 4. Le formulaire du site appelle /api/lead : c'est le script PHP qui répond.
   RewriteRule ^api/lead/?$ api/lead.php [L]
 
-  # 5. Le CRM de l'équipe (dépôt AMANE-crm) tourne sur son serveur Node, à crm.amane.paris :
-  #    l'hébergement OVH ne fait pas tourner Node. amane.paris/crm y mène. Redirection temporaire (302),
-  #    pour pouvoir changer d'hébergeur sans que les navigateurs la gardent en mémoire.
-  RewriteRule ^crm(/.*)?$ https://crm.amane.paris$1 [R=302,L,NC]
+  # 5. Le CRM de l'équipe s'ouvre à amane.paris/crm, et l'adresse reste celle-là : crm.html l'affiche
+  #    en plein écran. Il tourne sur son serveur Node (dépôt AMANE-crm, Railway), que l'hébergement OVH
+  #    ne fait pas tourner ; crm.amane.paris n'en est que l'adresse technique.
+  RewriteRule ^crm(/.*)?$ crm.html [L,NC]
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -47,6 +47,10 @@ AddType application/xml .xml
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Le CRM (vocaux, photos) peut demander micro et appareil photo dans sa page.
+  <If "%{REQUEST_URI} =~ m#^/crm#i">
+    Header always set Permissions-Policy "camera=(self \"https://crm.amane.paris\"), microphone=(self \"https://crm.amane.paris\"), geolocation=()"
+  </If>
 
   # Pages : toujours revalidées, pour qu'une mise à jour soit visible tout de suite.
   <FilesMatch "\.(html|xml|txt)$">

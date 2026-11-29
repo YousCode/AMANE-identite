@@ -3,7 +3,7 @@
  * Le WhatsApp de la maison est le numéro par défaut : le site n'en perd jamais le lien, même sans variable.
  * Un e-mail vide masque sa ligne.
  */
-export const WHATSAPP = (String(import.meta.env.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, '') || '33778250786');
+export const WHATSAPP = (String(import.meta.env.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, '') || '33663289918');
 export const CONTACT_EMAIL = String(import.meta.env.VITE_CONTACT_EMAIL ?? '').trim();
 
 /** Préfixe des fichiers de public/ : « / » en production, « ./ » dans l'aperçu autonome. */
