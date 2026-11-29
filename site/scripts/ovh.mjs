@@ -21,6 +21,12 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(dist, out, { recursive: true });
 // Les passages (plans de caméra joués au défilement) ne sont plus utilisés par le site : 26 Mo en moins à envoyer.
 fs.rmSync(path.join(out, 'passages'), { recursive: true, force: true });
+// Depuis le récit en quatre chapitres, seul le premier service de chaque chapitre a son film :
+// les films des autres services (lignes courtes, sans vidéo) et celui du rituel ne sont plus affichés.
+// Ils restent dans public/video/ pour pouvoir revenir ; à remettre ici en sortant un nom de la liste.
+const FILMS_RETIRES = ['van', 'm-van', 'jour-montaigne', 'volant', 'm-chauffeur', 'salon', 'reception', 'shopping', 'clinique', 'm-clinique', 'cour', 'cles'];
+for (const nom of FILMS_RETIRES)
+  for (const f of [`${nom}.mp4`, `${nom}.webm`, `${nom}-2k.webm`]) fs.rmSync(path.join(out, 'video', f), { force: true });
 fs.copyFileSync(path.join(ovh, '.htaccess'), path.join(out, '.htaccess'));
 // Version de PHP du dossier (multisite OVH) : 8.3, sans passer par l'espace client.
 fs.copyFileSync(path.join(ovh, '.ovhconfig'), path.join(out, '.ovhconfig'));

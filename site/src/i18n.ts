@@ -131,9 +131,9 @@ type Extra = {
   s11: Triple;
   /** Intitulé de la liste des cabinets partenaires, quand elle est renseignée */
   eList: string;
-  /** Le récit : sept chapitres entre le prologue (la porte s'ouvre) et l'épilogue (elle se referme) */
+  /** Le récit : quatre chapitres entre le prologue (la porte s'ouvre) et l'épilogue (elle se referme) */
   chap: string;
-  chapters: [Pair, Pair, Pair, Pair, Pair, Pair, Pair];
+  chapters: [Pair, Pair, Pair, Pair];
   epK: string;
   epT: string;
   /** Fil du récit (colonne de droite) et invitation à défiler */
@@ -233,18 +233,18 @@ const extra: Record<Lang, Extra> = {
     chap: 'Chapitre',
     chapters: [
       [
-        'L’arrivée',
-        'Vous atterrissez, on vous attend déjà. Les bagages sont pris, la portière est ouverte, Paris commence.',
+        'Le voyage',
+        'Un jet privé à l’heure qui vous convient, un van au pied de la passerelle, la voiture ou le chauffeur qui vous ressemble. Paris commence dès l’atterrissage.',
       ],
-      ['La route', 'La voiture qui vous ressemble, ou un chauffeur qui connaît chaque rue. Vous choisissez le rythme.'],
-      ['L’adresse', 'Une suite pour quelques nuits, un appartement pour une saison, un bien pour la vie.'],
-      ['La table', 'La table qu’on ne trouve plus, le dîner qu’on n’oublie pas. Nous réservons, nous composons.'],
-      ['Le temps pour soi', 'Une matinée faubourg Saint-Honoré, un rendez-vous que personne n’a besoin de connaître.'],
-      ['L’image', 'Un film, un site, une campagne : nous donnons à votre maison l’image qu’elle mérite.'],
       [
-        'Tout le reste',
-        'Ce qui n’entre dans aucune case. Demandez : c’est souvent là que l’histoire devient la vôtre.',
+        'L’adresse',
+        'Une maison d’exception, un appartement pour une saison, une suite pour quelques nuits : nous ouvrons les portes, en toute discrétion.',
       ],
+      [
+        'Paris, à vous',
+        'La table qu’on ne trouve plus, la soirée qu’on n’oublie pas, une matinée faubourg Saint-Honoré. Et tout ce qui n’entre dans aucune case.',
+      ],
+      ['L’image', 'Un film, un site, une campagne : nous donnons à votre maison l’image qu’elle mérite.'],
     ],
     epK: 'Épilogue',
     epT: 'La porte se referme. <em>L’histoire, elle, vous suit.</em>',
@@ -344,13 +344,19 @@ const extra: Record<Lang, Extra> = {
     eList: 'Partner clinics',
     chap: 'Chapter',
     chapters: [
-      ['The arrival', 'You land; we are already waiting. Your luggage is taken, the door is open, Paris begins.'],
-      ['The road', 'The car that suits you, or a chauffeur who knows every street. You set the pace.'],
-      ['The address', 'A suite for a few nights, an apartment for a season, a property for life.'],
-      ['The table', 'The table no one can get, the dinner no one forgets. We reserve, we compose.'],
-      ['Time for yourself', 'A morning on the Faubourg Saint-Honoré, an appointment no one needs to know about.'],
+      [
+        'The journey',
+        'A private jet at the hour that suits you, a van at the foot of the airstairs, the car or chauffeur that suits you. Paris begins the moment you land.',
+      ],
+      [
+        'The address',
+        'An exceptional home, an apartment for a season, a suite for a few nights: we open the doors, discreetly.',
+      ],
+      [
+        'Paris, yours',
+        'The table no one can get, the evening no one forgets, a morning on the Faubourg Saint-Honoré. And everything that fits no category.',
+      ],
       ['The image', 'A film, a website, a campaign: we give your house the image it deserves.'],
-      ['Everything else', 'Whatever fits no category. Ask: that is often where the story becomes yours.'],
     ],
     epK: 'Epilogue',
     epT: 'The door closes. <em>The story stays with you.</em>',
@@ -450,16 +456,19 @@ const extra: Record<Lang, Extra> = {
     eList: 'Clínicas asociadas',
     chap: 'Capítulo',
     chapters: [
-      ['La llegada', 'Usted aterriza y ya le esperamos. El equipaje está recogido, la puerta abierta, París empieza.'],
-      ['El camino', 'El coche que va con usted, o un chófer que conoce cada calle. Usted marca el ritmo.'],
+      [
+        'El viaje',
+        'Un jet privado a la hora que le convenga, una furgoneta al pie de la escalerilla, el coche o el chófer que va con usted. París empieza al aterrizar.',
+      ],
       [
         'La dirección',
-        'Una suite para unas noches, un apartamento para una temporada, una propiedad para toda la vida.',
+        'Una casa excepcional, un apartamento para una temporada, una suite para unas noches: abrimos las puertas, con total discreción.',
       ],
-      ['La mesa', 'La mesa imposible, la cena inolvidable. Nosotros reservamos, nosotros componemos.'],
-      ['Tiempo para usted', 'Una mañana en el Faubourg Saint-Honoré, una cita que nadie necesita conocer.'],
+      [
+        'París, suyo',
+        'La mesa imposible, la velada inolvidable, una mañana en el Faubourg Saint-Honoré. Y todo lo que no cabe en ninguna casilla.',
+      ],
       ['La imagen', 'Una película, un sitio web, una campaña: damos a su casa la imagen que merece.'],
-      ['Todo lo demás', 'Lo que no cabe en ninguna casilla. Pídalo: a menudo ahí la historia se vuelve suya.'],
     ],
     epK: 'Epílogo',
     epT: 'La puerta se cierra. <em>La historia le acompaña.</em>',
@@ -555,13 +564,10 @@ const extra: Record<Lang, Extra> = {
     eList: 'العيادات الشريكة',
     chap: 'الفصل',
     chapters: [
-      ['الوصول', 'تهبط طائرتك ونحن في انتظارك. الحقائب في أيدٍ أمينة، والباب مفتوح، وباريس تبدأ.'],
-      ['الطريق', 'السيارة التي تشبهك، أو سائق يعرف كل شارع. وأنت من يحدّد الإيقاع.'],
-      ['العنوان', 'جناح لبضع ليالٍ، أو شقة لموسم، أو عقار للعمر.'],
-      ['المائدة', 'الطاولة التي يصعب حجزها، والعشاء الذي لا يُنسى. نحن نحجز ونرتّب.'],
-      ['وقت لك', 'صباح في فوبور سان أونوريه، وموعد لا يحتاج أحد إلى معرفته.'],
+      ['الرحلة', 'طائرة خاصة في الموعد الذي يناسبك، وفان عند سلّم الطائرة، والسيارة أو السائق الذي يشبهك. باريس تبدأ لحظة الهبوط.'],
+      ['العنوان', 'منزل استثنائي، أو شقة لموسم، أو جناح لبضع ليالٍ: نفتح لك الأبواب بكل تكتّم.'],
+      ['باريس لك', 'الطاولة التي يصعب حجزها، والسهرة التي لا تُنسى، وصباح في فوبور سان أونوريه. وكل ما لا يندرج تحت أي خانة.'],
       ['الصورة', 'فيلم، أو موقع، أو حملة: نمنح دارك الصورة التي تستحقها.'],
-      ['كل ما عدا ذلك', 'كل ما لا يندرج تحت أي خانة. اطلب: فهناك غالباً تصبح القصة قصتك.'],
     ],
     epK: 'الخاتمة',
     epT: 'يُغلق الباب. <em>والقصة ترافقك.</em>',
@@ -659,18 +665,15 @@ export const SERVICES = [
 export type ServiceId = (typeof SERVICES)[number]['id'];
 
 /**
- * Le récit : chaque chapitre réunit un ou deux services. L'ordre suit `chapters` dans les dictionnaires.
- * Son titre est posé sur un passage : le plan de caméra qui quitte le film précédent et arrive
- * exactement sur la première image du premier film du chapitre.
+ * Le récit, en quatre chapitres. L'ordre suit `chapters` dans les dictionnaires.
+ * Chaque chapitre s'ouvre sur un seul grand film (le premier service, ou l'arrivée pour le voyage),
+ * puis ses autres services en lignes courtes, sans film : la page reste courte et se lit vite.
  */
-export const CHAPTERS: { id: string; services: ServiceId[]; passage: string }[] = [
-  { id: 'arrivee', services: ['van'], passage: 'p01' },
-  { id: 'route', services: ['voitures', 'chauffeur'], passage: 'p03' },
-  { id: 'adresse', services: ['sejours', 'immobilier'], passage: 'p05' },
-  { id: 'table', services: ['tables', 'evenements'], passage: 'p07' },
-  { id: 'soi', services: ['shopping', 'esthetique'], passage: 'p09' },
-  { id: 'image', services: ['creation'], passage: 'p11' },
-  { id: 'reste', services: ['conciergerie'], passage: 'p12' },
+export const CHAPTERS: { id: string; services: ServiceId[] }[] = [
+  { id: 'voyage', services: ['van', 'voitures', 'chauffeur'] },
+  { id: 'adresse', services: ['immobilier', 'sejours'] },
+  { id: 'paris', services: ['tables', 'evenements', 'shopping', 'esthetique', 'conciergerie'] },
+  { id: 'image', services: ['creation'] },
 ];
 
 export const FLEET = [

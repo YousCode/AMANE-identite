@@ -274,8 +274,21 @@ export function startStory(): () => void {
         });
       }
 
-      // ─── Le rituel : chaque étape s'allume à son tour, au fil du défilement ───
-      own($('#rituel .step')).forEach((step) => {
+      // ─── Les autres services d'un chapitre : les lignes montent l'une après l'autre ───
+      $('.prestations').forEach((liste) => {
+        gsap.from(own($('.prestation', liste)), {
+          opacity: 0,
+          y: 44,
+          duration: 0.9,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: liste, start: 'top 86%', once: true },
+        });
+      });
+
+      // ─── Comment ça se passe : chaque étape s'allume à son tour, au fil du défilement ───
+      own($('#questions .step')).forEach((step) => {
         gsap.fromTo(
           step,
           { opacity: 0.18, x: -16 },

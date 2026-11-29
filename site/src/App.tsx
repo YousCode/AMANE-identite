@@ -7,9 +7,8 @@ import { Nav } from './components/Nav';
 import { Fil } from './components/Fil';
 import { Epilogue, Hero } from './components/Hero';
 import { Rideau } from './components/Rideau';
-import { Jeu } from './components/Jeu';
 import { Realisations } from './components/Realisations';
-import { Chapitre, Film, Flotte, Footer, Maison, Questions, Rituel } from './components/Sections';
+import { Chapitre, Film, Flotte, Footer, Maison, Prestations, Questions } from './components/Sections';
 import { RequestForm } from './components/RequestForm';
 
 const FORMES = ['cadre', 'large', 'arche'] as const;
@@ -51,15 +50,7 @@ export function App({ lang }: { lang: Lang }) {
     return () => io.disconnect();
   }, []);
 
-  // Les films se suivent sans se ressembler : trois compositions en alternance, dans l'ordre de la page,
-  // et l'image change de côté d'un film à cadre (ou en arche) au suivant.
-  let k = 0;
-  let side = 0;
-  const mise = () => {
-    const forme = FORMES[k++ % FORMES.length];
-    return { forme, flip: forme !== 'large' && side++ % 2 === 1 };
-  };
-
+  // Les quatre grands films ne se ressemblent pas : cadre, large, arche, cadre (src/components/Sections.tsx, Film).
   return (
     <>
       <Sprite />
@@ -72,57 +63,64 @@ export function App({ lang }: { lang: Lang }) {
       <main>
         <Hero d={d} />
         <Maison d={d} lang={lang} />
-        {/* « Services » dans le menu mène ici : les chapitres sont la carte de la maison. */}
+        {/* « Services » dans le menu mène ici : quatre chapitres, un grand film chacun, puis les autres services en lignes. */}
         <div id="services">
-          {CHAPTERS.map((c, ci) => (
-            <Chapitre key={c.id} d={d} lang={lang} index={ci}>
-              {c.services.map((id, si) => {
-                const i = SERVICES.findIndex((s) => s.id === id);
-                const s = SERVICES[i];
-                return (
+          {CHAPTERS.map((c, ci) => {
+            const items = c.services.map((id) => SERVICES.findIndex((s) => s.id === id));
+            // Le voyage s'ouvre sur l'arrivée (le jet, la passerelle) : tous ses services passent en lignes.
+            const lead = c.id === 'voyage' ? -1 : items[0];
+            const rest = c.id === 'voyage' ? items : items.slice(1);
+            return (
+              <Chapitre key={c.id} d={d} lang={lang} index={ci}>
+                {lead === -1 ? (
                   <Film
-                    key={s.id}
-                    id={s.id}
-                    name={s.film}
-                    portrait={s.portrait}
-                    kicker={d[s.key][2]}
-                    title={d[s.key][0]}
-                    line={d[s.key][1]}
-                    cta={d.ask}
-                    onAsk={() => setService(i)}
+                    id="monde"
+                    name="arrivee"
+                    kicker={d.intl}
+                    title={d.it}
+                    line={d.ip}
+                    cta={d.cta}
                     rank={num[ci]}
-                    {...mise()}
-                    ouvre={si === 0}
-                    note={s.id === 'esthetique' ? cabinets : undefined}
+                    forme={FORMES[ci % FORMES.length]}
+                    ouvre
                   />
-                );
-              })}
-              {/* La flotte clôt le chapitre de la route. */}
-              {c.id === 'route' && <Flotte d={d} />}
-              {/* Ce que la maison a créé : films, visuels et sites, à la suite du film « Création & marketing ». */}
-              {c.id === 'image' && <Realisations d={d} lang={lang} />}
-              {/* L'accueil à l'aéroport clôt le premier chapitre : ce n'est pas un service à part, c'est la promesse. */}
-              {ci === 0 && (
-                <Film
-                  id="monde"
-                  name="arrivee"
-                  kicker={d.intl}
-                  title={d.it}
-                  line={d.ip}
-                  cta={d.cta}
-                  rank={num[ci]}
-                  {...mise()}
+                ) : (
+                  <Film
+                    id={SERVICES[lead].id}
+                    name={SERVICES[lead].film}
+                    portrait={SERVICES[lead].portrait}
+                    kicker={d[SERVICES[lead].key][2]}
+                    title={d[SERVICES[lead].key][0]}
+                    line={d[SERVICES[lead].key][1]}
+                    cta={d.ask}
+                    onAsk={() => setService(lead)}
+                    rank={num[ci]}
+                    forme={FORMES[ci % FORMES.length]}
+                    flip={ci % 2 === 1}
+                    ouvre
+                  />
+                )}
+                <Prestations
+                  cta={d.ask}
+                  items={rest.map((i) => ({
+                    id: SERVICES[i].id,
+                    kicker: d[SERVICES[i].key][2],
+                    title: d[SERVICES[i].key][0],
+                    line: d[SERVICES[i].key][1],
+                    note: SERVICES[i].id === 'esthetique' ? cabinets : undefined,
+                    onAsk: () => setService(i),
+                  }))}
                 />
-              )}
-            </Chapitre>
-          ))}
+                {/* La flotte clôt le voyage ; les réalisations suivent le film de la création. */}
+                {c.id === 'voyage' && <Flotte d={d} />}
+                {c.id === 'image' && <Realisations d={d} lang={lang} />}
+              </Chapitre>
+            );
+          })}
         </div>
-        {/* Après les chapitres : comment l'histoire s'écrit, les questions, le souvenir, puis la porte se referme. */}
-        <Rituel d={d} lang={lang} />
-        <Questions d={d} />
-        <Jeu d={d} />
-        <Epilogue d={d} />
-        <RequestForm d={d} lang={lang} service={service} onService={setService} />
+        {/* Après les chapitres : comment ça se passe et les questions, puis la porte se referme. */}
+        <Questions d={d} lang={lang} />
+        <Epilogue d={d} />        <RequestForm d={d} lang={lang} service={service} onService={setService} />
       </main>
       <Footer d={d} />
     </>

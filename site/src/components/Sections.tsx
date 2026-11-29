@@ -57,7 +57,7 @@ export function Maison({ d, lang }: Props) {
 
 /**
  * Un chapitre : une ouverture sobre sur une ligne (un filet d'or, le chiffre en italique, le titre, une phrase),
- * puis ses films. Chaque chapitre est un peu plus chaud que le précédent (--ton) : la nuit de l'arrivée cède
+ * puis son grand film et ses autres services en lignes courtes. Chaque chapitre est un peu plus chaud que le précédent (--ton) : la nuit de l'arrivée cède
  * au velours. Le mouvement d'entrée change d'un chapitre à l'autre (src/story.ts, data-entree).
  */
 export function Chapitre({ d, lang, index, children }: Props & { index: number; children: ReactNode }) {
@@ -179,34 +179,6 @@ export function Film({
   );
 }
 
-export function Rituel({ d, lang }: Props) {
-  const num = numerals(lang);
-  return (
-    <section className="rituel" id="rituel" data-tone="bx" aria-labelledby="rt">
-      <div className="wrap two">
-        <div>
-          <p className="k eb rv">{d.rk}</p>
-          <Title id="rt" html={d.rt} />
-          <ol className="steps">
-            {d.steps.map(([t, p], i) => (
-              <li className="step rv" key={i}>
-                <b aria-hidden="true">{num[i]}</b>
-                <div>
-                  <strong>{t}</strong>
-                  <small>{p}</small>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="arche rv" data-drift>
-          <Loop name="cles" />
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function Flotte({ d }: { d: Dict }) {
   return (
     <section className="sec" id="flotte" data-tone="page" aria-labelledby="ft">
@@ -244,16 +216,30 @@ export function Flotte({ d }: { d: Dict }) {
 }
 
 /**
- * Le jeu de cartes de la maison. À l'arrivée dans l'écran, les cartes sortent du paquet face cachée,
- * s'ouvrent en éventail puis se retournent une à une. Au survol une carte se lève ; un clic la retourne.
+ * Comment ça se passe, puis les questions : à gauche les quatre temps d'une demande, à droite les réponses.
  */
-export function Questions({ d }: { d: Dict }) {
+export function Questions({ d, lang }: Props) {
+  const num = numerals(lang);
   return (
     <section className="sec" id="questions" data-tone="page" aria-labelledby="qt">
       <div className="wrap two">
         <div>
           <p className="k eb rv">{d.qk}</p>
           <Title id="qt" html={d.qt} />
+          <div className="deroule" aria-label={d.rk}>
+            <p className="k">{d.rk}</p>
+            <ol className="steps">
+              {d.steps.map(([t, p], i) => (
+                <li className="step rv" key={i}>
+                  <b aria-hidden="true">{num[i]}</b>
+                  <div>
+                    <strong>{t}</strong>
+                    <small>{p}</small>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
         <div className="qa">
           {d.qa.map(([q, a], i) => (
@@ -271,6 +257,31 @@ export function Questions({ d }: { d: Dict }) {
   );
 }
 
+/** Une prestation sans film : son nom, une phrase, et la demande. */
+type Prestation = { id: string; kicker: string; title: string; line: string; note?: string; onAsk: () => void };
+
+/**
+ * Les autres services d'un chapitre, après son grand film : des lignes courtes, côte à côte sur grand écran.
+ * Chacune garde son ancre (#voitures, #chauffeur…) et ouvre la demande sur son service.
+ */
+export function Prestations({ items, cta }: { items: Prestation[]; cta: string }) {
+  if (!items.length) return null;
+  return (
+    <ul className="prestations">
+      {items.map((p) => (
+        <li className="prestation rv" id={p.id} key={p.id}>
+          <p className="k">{p.kicker}</p>
+          <Title as="h3" id={`${p.id}-t`} html={p.title} />
+          <p className="ln">{p.line}</p>
+          {p.note && <p className="note">{p.note}</p>}
+          <a className="link prestation__ask" href="#demande" onClick={p.onAsk} aria-describedby={`${p.id}-t`}>
+            {cta}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
 export function Footer({ d }: { d: Dict }) {
   return (
     <footer className="pied" data-tone="bx">

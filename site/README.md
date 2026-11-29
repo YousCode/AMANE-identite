@@ -102,7 +102,7 @@ Sans Brevo, les e-mails partent par l'envoi intégré d'OVH. Brevo améliore leu
 
 ## Le récit
 
-La devise de la maison, « Arrive as a Guest. Leave with a Story. », structure la page : sa première moitié ouvre le site, la seconde le referme. Entre les deux, les services sont regroupés en sept chapitres (`CHAPTERS` dans `src/i18n.ts`) : l'arrivée, la route, l'adresse, la table, le temps pour soi, l'image, tout le reste.
+La devise de la maison, « Arrive as a Guest. Leave with a Story. », structure la page : sa première moitié ouvre le site, la seconde le referme. Entre les deux, les services sont regroupés en quatre chapitres (`CHAPTERS` dans `src/i18n.ts`) : le voyage, l'adresse, Paris à vous, l'image. Chacun s'ouvre sur un seul grand film, puis ses autres services en lignes courtes, sans film (`Prestations` dans `src/components/Sections.tsx`) : la page se lit en une vingtaine d'écrans sur téléphone. « Comment ça se passe » (les quatre temps d'une demande) est posé à côté des questions.
 
 ## Le défilement
 
@@ -144,7 +144,7 @@ La grille montre les créations faites pour Amane (films, jeu de cartes, site) e
 
 ## Le jeu de cartes
 
-`src/components/Jeu.tsx` pose une main de sept cartes sur un tapis. Les 54 cartes du jeu Amane sont dans `public/cartes/jeu/` (`H-V` = valet de cœur, `S-7` = sept de pique, `joker-1`…), rendues depuis le générateur du jeu (dépôt AMANE, `cartes/generateur/`) sans fond perdu.
+`src/components/Jeu.tsx` pose une main de sept cartes sur un tapis. Il n'est plus affiché sur la page d'accueil (pour la raccourcir) ; le composant reste prêt à être replacé. Les 54 cartes du jeu Amane sont dans `public/cartes/jeu/` (`H-V` = valet de cœur, `S-7` = sept de pique, `joker-1`…), rendues depuis le générateur du jeu (dépôt AMANE, `cartes/generateur/`) sans fond perdu.
 
 - **La main.** Les quatre figures de la maison sont toujours là : le Voiturier (valet), la Parisienne (dame), le Gentleman (roi) et le Majordome (joker), chacune dans une couleur tirée au hasard. Trois cartes sont tirées au hasard dans le reste du jeu, et l'ordre est mélangé. Jamais deux fois de suite la même main.
 - **La donne.** Quand le tapis arrive à l'écran, le paquet est distribué en éventail et les cartes se retournent une à une.

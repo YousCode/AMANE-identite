@@ -4755,3 +4755,100 @@ html[dir='rtl'] .etapes li::after {
     transform: none;
   }
 }
+
+/* ───── Les autres services d'un chapitre ─────
+   Après le grand film, des lignes courtes sur le papier : le nom en Bodoni, une phrase, la demande.
+   Trois côte à côte quand il y en a trois, deux sinon ; une seule colonne sur téléphone. */
+.prestations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(28px, 4vw, 72px);
+  width: min(var(--wrap), calc(100% - var(--cl) - var(--cr)));
+  margin: clamp(40px, 5vw, 80px) auto clamp(64px, 8vw, 128px);
+}
+.prestations:has(> :nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.prestations:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.prestation {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(24px, 2.4vw, 34px) 0 clamp(26px, 2.6vw, 36px);
+  border-top: 1px solid rgba(var(--or-rgb), 0.55);
+  color: var(--encre);
+}
+.prestation .k {
+  color: var(--bx);
+}
+.prestation h3 {
+  font-size: clamp(26px, 2.3vw, max(36px, 1.9vw));
+  line-height: 1.12;
+  color: var(--noir);
+}
+.prestation h3 em {
+  color: var(--bx);
+}
+.prestation .ln {
+  max-width: 44ch;
+  font-size: clamp(16px, 10px + 0.45vw, 19px);
+  line-height: 1.65;
+  color: var(--encre);
+}
+.prestation .note {
+  font-size: 14px;
+  color: var(--gris);
+}
+.prestation__ask {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 8px;
+  gap: 12px;
+  color: var(--bx);
+}
+.prestation__ask::after {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.4s var(--ease);
+}
+.prestation__ask:hover::after,
+.prestation__ask:focus-visible::after {
+  width: 34px;
+}
+@media (max-width: 900px) {
+  .prestations,
+  .prestations:has(> :nth-child(3):last-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prestation .ln {
+    max-width: none;
+  }
+}
+
+/* ───── Comment ça se passe : les quatre temps, à côté des questions ───── */
+.deroule {
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.deroule > .k {
+  color: var(--bx);
+}
+.deroule .steps {
+  margin-top: 14px;
+  border-top: 1px solid var(--filet);
+}
+.deroule .step {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--filet);
+}
+.deroule .step strong {
+  font-size: clamp(20px, 1.6vw, 24px);
+  color: var(--noir);
+}
+.deroule .step small {
+  font-size: 15px;
+  color: var(--gris);
+}
