@@ -60,7 +60,11 @@ $uri = (string) ($_SERVER['REQUEST_URI'] ?? '/');
 $chemin = (string) parse_url($uri, PHP_URL_PATH);
 $requete = (string) (parse_url($uri, PHP_URL_QUERY) ?? '');
 // Le serveur CRM sert lui-même la page à /crm : les chemins passent tels quels.
-if (preg_match('#^/crm(/.*)?$#i', $chemin)) {
+// /api/demande : le formulaire du site dépose la demande dans le CRM (route /api/lead du CRM,
+// qui accepte un appel de même origine : l'origine est vérifiée ci-dessous, l'IP du visiteur transmise).
+if (preg_match('#^/api/demande/?$#i', $chemin)) {
+    $cible = '/api/lead';
+} elseif (preg_match('#^/crm(/.*)?$#i', $chemin)) {
     $cible = '/crm' . substr($chemin, 4);
 } elseif (preg_match('#^/(api|d|espace)/#i', $chemin) && !preg_match('#^/api/(lead(\.php)?|crm\.php)/?$#i', $chemin)) {
     $cible = $chemin;

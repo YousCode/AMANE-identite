@@ -87,6 +87,44 @@ export function RequestForm({
 
     setStatus('sending');
     setError(null);
+    const known: Record<string, { text: string; field?: Field }> = {
+      contact_requis: { text: d.errContact, field: 'email' },
+      email_invalide: { text: d.errEmail, field: 'email' },
+      tel_invalide: { text: d.errTel, field: 'tel' },
+      trop_de_demandes: { text: d.errRate },
+      trop_de_tentatives: { text: d.errRate },
+    };
+    // 1. La demande va droit dans le CRM de la maison (amane.paris/api/demande, relayé par le serveur du site).
+    try {
+      const r = await fetch('/api/demande', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          nom: v.nom.trim(),
+          email,
+          tel,
+          service: REQUEST_IDS[service] ?? 'autre',
+          date: v.date,
+          passagers: v.pax,
+          langue: lang,
+          message: v.message.trim(),
+          website: v.piege,
+        }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) {
+        moved.current = true;
+        setAck(false);
+        return setStatus('ok');
+      }
+      if (known[j.error]) {
+        setStatus('idle');
+        return setError(known[j.error]);
+      }
+    } catch {
+      /* CRM injoignable : on passe au formulaire du site ci-dessous. */
+    }
+    // 2. Repli : le formulaire du site (e-mails), puis WhatsApp s'il n'est pas configuré.
     try {
       const r = await fetch('/api/lead', {
         method: 'POST',
@@ -105,12 +143,6 @@ export function RequestForm({
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) {
-        const known: Record<string, { text: string; field?: Field }> = {
-          contact_requis: { text: d.errContact, field: 'email' },
-          email_invalide: { text: d.errEmail, field: 'email' },
-          tel_invalide: { text: d.errTel, field: 'tel' },
-          trop_de_demandes: { text: d.errRate },
-        };
         setStatus('idle');
         return setError(known[j.error] ?? { text: d.errSend, wa: true });
       }
