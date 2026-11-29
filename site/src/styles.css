@@ -4042,6 +4042,19 @@ html:not(.js) .vitrine__plan {
 .film--arche .film__cadre {
   width: min(100%, 580px);
 }
+/* Tablette en hauteur et téléphone : une seule colonne, le film au-dessus, le texte en dessous
+   (les deux colonnes ci-dessus ne valent qu'à partir de 901 px). */
+@media (max-width: 900px) {
+  .film,
+  .film.flip,
+  .film--arche,
+  .film--arche.flip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .film--arche .film__cadre {
+    width: min(82%, 380px);
+  }
+}
 .film:not(.film--large) .k {
   color: var(--bx);
 }
@@ -4363,5 +4376,37 @@ html[dir='rtl'] .maison__titre {
 @media (max-width: 1020px) {
   .demande__billet {
     display: none;
+  }
+}
+
+/* ───── Le texte à toutes les tailles ─────
+   Les phrases grandissent avec les titres sur grand écran (16 px à 1 024 px, 20 px vers 1 920 px) ;
+   sur téléphone, rien sous 16 px pour lire, et les petites capitales passent à 12 px. */
+.film .ln,
+.chapitre__tete .lead,
+.maison .promises span,
+.step small {
+  font-size: clamp(16px, 10px + 0.52vw, 20.5px);
+}
+.k,
+.btn {
+  font-size: clamp(11px, 0.72vw, 13px);
+}
+html[dir='rtl'] .k,
+html[dir='rtl'] .btn {
+  font-size: clamp(14px, 0.9vw, 16px);
+}
+@media (max-width: 760px) {
+  .film .ln,
+  .chapitre__tete .lead {
+    font-size: 16px;
+  }
+  .k,
+  .btn {
+    font-size: 12px;
+  }
+  html[dir='rtl'] .k,
+  html[dir='rtl'] .btn {
+    font-size: 14px;
   }
 }
