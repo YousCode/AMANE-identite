@@ -1,9 +1,9 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from 'react';
 import { REQUEST_IDS, SERVICES, numerals, type Dict, type Lang } from '../i18n';
-import { CONTACT_EMAIL, WHATSAPP } from '../config';
+import { CONTACT_EMAIL, WHATSAPP, asset } from '../config';
 import { WA_HELLO, waLink } from '../whatsapp';
-import { MarkA, Sceau } from '../brand';
-import { Title } from '../ui';
+import { MarkA } from '../brand';
+import { Title, reducedMotion } from '../ui';
 
 type Status = 'idle' | 'sending' | 'ok';
 type Field = 'email' | 'tel';
@@ -198,9 +198,7 @@ export function RequestForm({
           {/* Le médaillon au monogramme ; à l'envoi, la cire Amane y est apposée (styles.css, « Cachet de cire »). */}
           <span className="medaillon" aria-hidden="true">
             <MarkA />
-            <span className="cire">
-              <Sceau className="cire__empreinte" />
-            </span>
+            <span className="cire" />
             <i className="medaillon__onde" />
           </span>
           <div className="recap" aria-hidden="true">
@@ -224,6 +222,20 @@ export function RequestForm({
 
           {sent ? (
             <div className="done" role="status">
+              {/* Le cachet de cire Amane apposé sur la demande (film généré avec Higgsfield) : joué une fois, il s'arrête sur le sceau. */}
+              <video
+                className="done__cachet"
+                src={asset('video/cachet.mp4')}
+                poster={asset('img/cachet-papier.jpg')}
+                playsInline
+                preload="auto"
+                aria-hidden="true"
+                ref={(el) => {
+                  if (!el) return;
+                  el.muted = true;
+                  if (!reducedMotion()) el.play().catch(() => {});
+                }}
+              />
               <Title as="h3" html={d.okT} className="in" />
               <p data-focus tabIndex={-1}>
                 {d.okP}
