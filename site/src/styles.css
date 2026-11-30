@@ -217,6 +217,17 @@ html[dir='rtl'] .link {
     color 0.45s var(--ease),
     border-color 0.45s var(--ease);
 }
+/* Un léger enfoncement au clic, comme un bouton qu'on presse */
+.btn:active {
+  transform: translateY(1px);
+  transition-duration: 0.08s;
+}
+/* Les ancres (#services, #demande…) s'arrêtent sous la barre de navigation fixe */
+section[id],
+[id^='chapitre-'],
+#rituel {
+  scroll-margin-top: 72px;
+}
 .btn:hover {
   background: var(--bx-c);
   border-color: var(--bx-c);
@@ -5171,11 +5182,13 @@ html[dir='rtl'] .jeton {
   /* Dans l'ordre : l'erreur, le bouton, le retour, le repli WhatsApp. */
   .demande .send {
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
     gap: 6px;
   }
   .demande .send .err {
     order: 0;
+    flex-basis: auto;
   }
   .demande .send .btn {
     order: 1;

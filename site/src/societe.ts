@@ -19,7 +19,7 @@ export const SOCIETE = {
 
 export const ADRESSE = `${SOCIETE.rue}, ${SOCIETE.cp} ${SOCIETE.ville}`;
 /** Ligne légale courte, pour les pieds de page. */
-export const LIGNE_LEGALE = `${SOCIETE.raison} · SAS au capital de ${SOCIETE.capital} · ${ADRESSE} · ${SOCIETE.rcs} ${SOCIETE.siren} · TVA ${SOCIETE.tva}`;
+export const LIGNE_LEGALE = `${SOCIETE.raison} SAS · ${ADRESSE} · ${SOCIETE.rcs} ${SOCIETE.siren} · TVA ${SOCIETE.tva}`;
 
 /** Adresse au format schema.org. */
 export const ADRESSE_LD = {

@@ -70,7 +70,7 @@
     var b = document.createElement('div');
     b.className = 'consentement';
     b.setAttribute('role', 'dialog');
-    b.setAttribute('aria-label', t[1]);
+    b.setAttribute('aria-label', String(t[0]).split('.')[0]);
     b.innerHTML = '<p></p><div><button type="button" data-ok="1"></button><button type="button" data-ok="0"></button></div>';
     b.querySelector('p').textContent = t[0];
     b.querySelector('[data-ok="1"]').textContent = t[1];
@@ -87,6 +87,20 @@
     });
     document.body.appendChild(b);
   }
+
+  // Retirer ou changer son choix aussi facilement que le donner (CNIL) : lien « Cookies » du pied de page.
+  window.amaneCookies = function () {
+    try { localStorage.removeItem(CLE); } catch (e) {}
+    if (pret) location.reload(); else if (!document.querySelector('.consentement')) bandeau();
+  };
+  function lienPied() {
+    document.querySelectorAll('[data-cookies]').forEach(function (el) {
+      el.hidden = false;
+      el.addEventListener('click', function (e) { e.preventDefault(); window.amaneCookies(); });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lienPied);
+  else lienPied();
 
   var choix = lire();
   if (choix === true) charger();

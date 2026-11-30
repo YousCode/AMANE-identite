@@ -301,7 +301,7 @@ export const PAGES: PageService[] = [
     service: 'conciergerie',
     image: 'cour-poster',
     zone: 'Paris 16e arrondissement',
-    title: 'Conciergerie de luxe Paris 16e : Passy, Auteuil, Trocadéro | Amane',
+    title: 'Conciergerie Paris 16e : Passy, Auteuil, Trocadéro | Amane',
     desc: 'Conciergerie privée installée dans le 16e arrondissement de Paris : chauffeur, voitures de luxe, tables, séjours et envies de dernière minute, de Passy à Auteuil.',
     h1: 'Conciergerie de luxe dans le 16e arrondissement',
     k: 'Paris 16e · Passy, Auteuil, Trocadéro',

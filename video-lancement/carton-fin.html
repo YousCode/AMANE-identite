@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
+  body {
+    background:
+      radial-gradient(ellipse 70% 45% at 50% 46%, rgba(142, 48, 67, 0.55), transparent 70%),
+      linear-gradient(180deg, #2a070e 0%, #4a111c 45%, #2a070e 100%);
+    color: #F6F1E8;
+    font-family: 'Jost', sans-serif;
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  /* Les arches de la maison, en filigrane */
+  .arches {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='300' viewBox='0 0 180 300'><path d='M20 300 V110 A70 70 0 0 1 160 110 V300' fill='none' stroke='%238E3043' stroke-width='2' opacity='.55'/><path d='M32 300 V112 A58 58 0 0 1 148 112 V300' fill='none' stroke='%238E3043' stroke-width='.8' opacity='.55'/></svg>");
+    background-size: 180px 300px;
+    opacity: .5;
+    -webkit-mask: radial-gradient(ellipse 60% 50% at 50% 50%, transparent 30%, #000 75%);
+            mask: radial-gradient(ellipse 60% 50% at 50% 50%, transparent 30%, #000 75%);
+  }
+  .bloc { position: relative; text-align: center; display: grid; justify-items: center; }
+  .cachet { width: 430px; height: auto; filter: drop-shadow(0 28px 36px rgba(0,0,0,.55)); transform: rotate(-8deg); }
+  .nom { font-family: 'Bodoni Moda', serif; font-size: 132px; letter-spacing: .32em; margin: 70px -0.32em 0 0; font-weight: 400; }
+  .metier { font-size: 26px; letter-spacing: .42em; text-transform: uppercase; color: #D9B98A; margin-top: 22px; margin-right: -.42em; }
+  .filet { width: 360px; height: 1px; margin: 64px 0 56px; background: linear-gradient(90deg, transparent, #B8955C, transparent); }
+  .devise { font-family: 'Bodoni Moda', serif; font-size: 58px; line-height: 1.3; }
+  .devise i { color: #D9B98A; }
+  .site { position: absolute; bottom: 150px; left: 0; right: 0; text-align: center; font-size: 30px; letter-spacing: .3em; color: #E9DFCF; }
+</style>
+</head>
+<body>
+  <div class="arches"></div>
+  <div class="bloc">
+    <img class="cachet" src="../site/public/img/cachet-cire.png" alt="">
+    <div class="nom">AMANE</div>
+    <div class="metier">Conciergerie privée · Paris</div>
+    <div class="filet"></div>
+    <div class="devise">Arrive as a <i>Guest</i>.<br>Leave with a <i>Story</i>.</div>
+  </div>
+  <div class="site">AMANE.PARIS</div>
+</body>
+</html>

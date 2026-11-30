@@ -79,7 +79,6 @@ export function Nav({ d, lang }: { d: Dict; lang: Lang }) {
     ['#services', d.n1],
     ['#rituel', d.n2],
     ['#flotte', d.n3],
-    ['#jeu', d.jk],
     ['#questions', d.n4],
     ['#demande', d.cta],
   ];

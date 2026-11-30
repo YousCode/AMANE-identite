@@ -228,7 +228,7 @@ export function Questions({ d, lang }: Props) {
         <div>
           <p className="k eb rv">{d.qk}</p>
           <Title id="qt" html={d.qt} />
-          <div className="deroule" aria-label={d.rk}>
+          <div className="deroule" id="rituel" aria-label={d.rk}>
             <p className="k">{d.rk}</p>
             <ol className="steps">
               {d.steps.map(([t, p], i) => (
@@ -323,6 +323,13 @@ export function Footer({ d, lang = 'fr' }: { d: Dict; lang?: string }) {
         <a className="link" href="/mentions-legales/">
           {lang === 'fr' ? 'Mentions légales' : lang === 'es' ? 'Aviso legal' : lang === 'ar' ? 'إشعار قانوني' : 'Legal notice'}
         </a>
+        {/* Affiché par public/mesure.js quand la mesure d'audience est active : changer son choix de cookies. */}
+        <span data-cookies hidden>
+          {' · '}
+          <a className="link" href="#cookies">
+            {lang === 'ar' ? 'ملفات تعريف الارتباط' : 'Cookies'}
+          </a>
+        </span>
       </p>
     </footer>
   );

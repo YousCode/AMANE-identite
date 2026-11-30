@@ -79,7 +79,25 @@ ${alternates}
     <xhtml:link rel="alternate" hreflang="x-default" href="${site}/"/>
   </url>`,
 ).join('\n')}
-${pages.map((p) => `  <url>\n    <loc>${site}${p.path}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`).join('\n')}
+${pages
+  .map((p) => {
+    // Paires fr/en : chaque page cite sa jumelle et elle-même ; la française sert de version par défaut.
+    const alts = p.alt
+      ? [
+          { lang: p.lang, path: p.path },
+          { lang: p.alt.lang, path: p.alt.path },
+        ]
+          .map((a) => `    <xhtml:link rel="alternate" hreflang="${a.lang}" href="${site}${a.path}"/>`)
+          .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${site}${p.lang === 'fr' ? p.path : p.alt.path}"/>`)
+          .join('\n') + '\n'
+      : '';
+    return `  <url>\n    <loc>${site}${p.path}</loc>\n    <lastmod>${today}</lastmod>\n${alts}  </url>`;
+  })
+  .join('\n')}
+  <url>
+    <loc>${site}${legal.path}</loc>
+    <lastmod>${today}</lastmod>
+  </url>
 </urlset>
 `,
 );

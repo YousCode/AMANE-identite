@@ -76,12 +76,17 @@ export function RequestForm({
   const moved = useRef(false);
   const num = numerals(lang);
   const options = [...SERVICES.map((s) => d[s.key][0]), d.other];
-  const set = (k: keyof typeof v) => (e: { target: { value: string } }) => setV((p) => ({ ...p, [k]: e.target.value }));
+  const set = (k: keyof typeof v) => (e: { target: { value: string } }) => {
+    setV((p) => ({ ...p, [k]: e.target.value }));
+    // Le message d'erreur s'efface dès que le champ fautif est corrigé.
+    setError((er) => (er && er.field === k ? null : er));
+  };
 
   // À chaque changement d'étape (ou à l'envoi), le focus suit le contenu qui vient d'apparaître.
   useEffect(() => {
     if (!moved.current) return;
-    panel.current?.querySelector<HTMLElement>('[data-focus]')?.focus({ preventScroll: true });
+    // L'étape visible seulement (les autres sont masquées) : sinon le focus tombe sur la page.
+    panel.current?.querySelector<HTMLElement>('fieldset:not([hidden]) [data-focus], .done [data-focus]')?.focus({ preventScroll: true });
   }, [step, status]);
 
   const go = (n: number) => {
@@ -403,6 +408,7 @@ export function RequestForm({
                   <input
                     id={`${uid}-date`}
                     type="date"
+                    min={dates[0]}
                     data-focus
                     value={v.date}
                     onChange={set('date')}

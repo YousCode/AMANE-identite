@@ -123,7 +123,18 @@ export function render(lang: Lang, site: string) {
 
 /** Pages de service (référencement) : HTML statique complet, une par service. */
 export function renderPages(site: string) {
-  return TOUTES().map((p) => ({ path: chemin(p), html: renderService(p, site, { bodoni, jost }) }));
+  const toutes = TOUTES();
+  return toutes.map((p) => {
+    const lang = p.lang || 'fr';
+    // La même page dans l'autre langue, pour les liens hreflang du plan du site.
+    const twin = p.alt ? toutes.find((x) => x.slug === p.alt && (x.lang || 'fr') !== lang) : undefined;
+    return {
+      path: chemin(p),
+      html: renderService(p, site, { bodoni, jost }),
+      lang,
+      alt: twin ? { lang: twin.lang || 'fr', path: chemin(twin) } : null,
+    };
+  });
 }
 
 /** Mentions légales (/mentions-legales/). */
