@@ -37,3 +37,22 @@ Durée 29,4 s.
 | — | Carton | 4,4 s |
 
 La montée de la musique (décalée de 2,83 s) tombe sur la coupe 10 → 11 ; le creux musical accompagne le couloir.
+
+## v3 (corrections)
+
+Durée 29,5 s. La musique démarre à la première image ; sa montée (18,8 s) tombe sur l'ouverture de la porte de la suite (18,83 s).
+
+| # | Plan | Durée |
+|---|------|-------|
+| 1 | Passerelle du jet, vitesse réelle (accélérée ×1,7) | 2,2 s |
+| 2 | Berline, rue de Rivoli | 2,0 s |
+| 3 | Grand axe haussmannien, la berline arrive de face, tour Eiffel au bout | 2,2 s |
+| 4 | Sortie de voiture, sandale sur un trottoir en pierre propre et sec | 2,0 s |
+| 5 | Boutique | 2,2 s |
+| 6 | Le maître d'hôtel retire le bisht | 2,2 s |
+| 7 | Le serveur pose l'assiette (même angle) | 2,2 s |
+| 8 | Conciergerie | 2,2 s |
+| 9 | Couloir, le prince seul | 1,6 s |
+| 10 | Les portes de la suite s'ouvrent : l'homme casual entre, sans parole | 3,0 s |
+| 11 | L'homme casual à la fenêtre, regard en arrière, sourire, sort sur le balcon (son des voix coupé) | 3,8 s |
+| — | Carton | 4,4 s |
