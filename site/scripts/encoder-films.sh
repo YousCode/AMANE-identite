@@ -48,6 +48,9 @@ encode van            van-nuit__3306d355.mp4 1920 1080
 encode shopping       sacs-shopping__ea0e0782.mp4 1920 1080
 encode salon          salon-toits__664da858.mp4 1920 1080
 encode cour           cour-pavee__f4d315d0.mp4 1920 1080
+# Prologue : Paris la nuit, avenue haussmannienne sous la pluie (caméra fixe). Seule la boucle 4K à 60 i/s
+# existe (_boucles/nuit.mp4 : Kling 3.0 + Topaz, raccord en fondu par films/_nuit/boucle60.sh).
+encode nuit           nuit.mp4 1920 1080
 # Aube au Bourget : boucle continue de 10 s, master 4K à 60 i/s.
 encode arrivee        arrivee-aube.mp4 1920 1080 60
 encode cles           enveloppe-cle__677be6e5.mp4 1920 1080

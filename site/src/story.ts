@@ -46,7 +46,7 @@ export function startStory(): () => void {
     mm.add({ grand: '(min-width: 761px)', petit: '(max-width: 760px)' }, (ctx) => {
       const grand = !!ctx.conditions?.grand;
 
-      // Le prologue (la porte qui s'ouvre au défilement) est mené par src/components/Hero.tsx.
+      // Le prologue (Paris la nuit, au rythme du défilement) est mené par src/components/Hero.tsx.
 
       // ─── Chapitres : quatre entrées, en alternance ───
       $('.chapitre__tete').forEach((tete) => {

@@ -11,7 +11,7 @@ const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 /**
  * Chargement : le monogramme se trace sur deux vantaux bordeaux, qui s'écartent
- * quand la première image de la porte et les polices sont prêtes.
+ * quand l'affiche du prologue (Paris la nuit) et les polices sont prêtes.
  * L'ouverture est déclenchée par la classe « pret » sur <html> ; tout le mouvement est en CSS.
  */
 export function Rideau() {
