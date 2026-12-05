@@ -16,3 +16,24 @@ Tenue : thobe saoudien blanc à poignets mousquetaires (boutons argent/onyx), gh
 
 Musique : orchestrale et orientale (ElevenLabs Music), montée, creux sur l'entrée dans la suite, climax sur le balcon.
 Images : Nano Banana 2.1 (référence de tenue unique) · Animation : Seedance 2.5 · Étalonnage doux : contraste réduit, saturation −16 %, légère douceur optique, grain.
+
+## v2 (corrections)
+
+Durée 29,4 s.
+
+| # | Plan | Durée |
+|---|------|-------|
+| 1 | Passerelle du jet | 2,4 s |
+| 2 | Berline, rue de Rivoli (sans rétroviseur) | 2,0 s |
+| 3 | Pont Alexandre-III, tour Eiffel au loin | 2,2 s |
+| 4 | Sortie de voiture, plan serré sur la sandale | 1,8 s |
+| 5 | Boutique, plongée zénithale | 2,2 s |
+| 6 | Le maître d'hôtel retire le bisht | 2,4 s |
+| 7 | Truffe blanche sur risotto (sans viande), thobe blanc seul | 2,0 s |
+| 8 | Conciergerie, clé et enveloppe | 2,4 s |
+| 9 | Couloir, le prince marche seul | 2,0 s |
+| 10 | Le prince de dos devant les fenêtres de la suite | 1,8 s |
+| 11 | Raccord : même cadre, l'homme casual de la v1 se retourne, sourit, rit, sort sur le balcon | 4,3 s |
+| — | Carton | 4,4 s |
+
+La montée de la musique (décalée de 2,83 s) tombe sur la coupe 10 → 11 ; le creux musical accompagne le couloir.
