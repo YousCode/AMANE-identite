@@ -108,7 +108,7 @@ function head(lang: Lang, site: string) {
       (l) => `<meta property="og:locale:alternate" content="${LANG_META[l].locale}">`,
     ),
     `<meta name="twitter:card" content="summary_large_image">`,
-    `<link rel="preload" as="image" href="/frames/f_001.jpg" fetchpriority="high">`,
+    `<link rel="preload" as="image" href="/img/nuit-poster.jpg" fetchpriority="high">`,
     ...(lang === 'ar'
       ? []
       : [bodoni, jost].map((f) => `<link rel="preload" as="font" type="font/woff2" href="${f}" crossorigin>`)),

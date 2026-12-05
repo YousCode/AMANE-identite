@@ -89,7 +89,7 @@ type Extra = {
   metaDesc: string;
   skip: string;
   langLabel: string;
-  doorAlt: string;
+  heroAlt: string;
   lEmail: string;
   lTel: string;
   contactHint: string;
@@ -131,7 +131,7 @@ type Extra = {
   s11: Triple;
   /** Intitulé de la liste des cabinets partenaires, quand elle est renseignée */
   eList: string;
-  /** Le récit : quatre chapitres entre le prologue (la porte s'ouvre) et l'épilogue (elle se referme) */
+  /** Le récit : quatre chapitres entre le prologue (Paris la nuit) et l'épilogue (la porte se referme) */
   chap: string;
   chapters: [Pair, Pair, Pair, Pair];
   epK: string;
@@ -176,7 +176,7 @@ const extra: Record<Lang, Extra> = {
       "Conciergerie privée de luxe à Paris : chauffeur privé, location de voitures d'exception, van VIP aéroport, séjours, tables et événements. Réponse sous 24 h.",
     skip: 'Aller au contenu',
     langLabel: 'Langue',
-    doorAlt: "Porte cochère bordeaux d'un immeuble haussmannien, à Paris, la nuit",
+    heroAlt: 'Une avenue haussmannienne de Paris, la nuit, après la pluie : réverbères dorés, fenêtres éclairées, chaussée mouillée',
     lEmail: 'E-mail',
     lTel: 'Téléphone',
     contactHint: 'Un e-mail ou un téléphone suffit.',
@@ -288,7 +288,7 @@ const extra: Record<Lang, Extra> = {
       'Private concierge in Paris: exceptional cars, chauffeurs, stays, real estate, tables and events. A single point of contact, by appointment.',
     skip: 'Skip to content',
     langLabel: 'Language',
-    doorAlt: 'Burgundy carriage door of a Haussmann building in Paris, at night',
+    heroAlt: 'A Haussmann avenue in Paris at night, after the rain: golden street lamps, lit windows, a wet road',
     lEmail: 'Email',
     lTel: 'Phone',
     contactHint: 'An email or a phone number is enough.',
@@ -400,7 +400,7 @@ const extra: Record<Lang, Extra> = {
       'Concierge privado en París: coches excepcionales, chóferes, estancias, inmobiliaria, mesas y eventos. Un único interlocutor, con cita previa.',
     skip: 'Ir al contenido',
     langLabel: 'Idioma',
-    doorAlt: 'Portón burdeos de un edificio haussmanniano en París, de noche',
+    heroAlt: 'Una avenida haussmanniana de París de noche, tras la lluvia: farolas doradas, ventanas iluminadas, calzada mojada',
     lEmail: 'Correo electrónico',
     lTel: 'Teléfono',
     contactHint: 'Basta un correo o un teléfono.',
@@ -512,7 +512,7 @@ const extra: Record<Lang, Extra> = {
       'Amane، كونسيرج خاص في باريس: سيارات استثنائية، سائقون، إقامات، عقارات، مطاعم وفعاليات. جهة تواصل واحدة، بمواعيد مسبقة.',
     skip: 'انتقل إلى المحتوى',
     langLabel: 'اللغة',
-    doorAlt: 'بوابة بلون النبيذ لمبنى هوسماني في باريس ليلاً',
+    heroAlt: 'جادة هوسمانية في باريس ليلاً بعد المطر: أعمدة إنارة ذهبية ونوافذ مضاءة وطريق مبتل',
     lEmail: 'البريد الإلكتروني',
     lTel: 'الهاتف',
     contactHint: 'يكفي بريد إلكتروني أو رقم هاتف.',

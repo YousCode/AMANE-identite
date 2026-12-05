@@ -567,18 +567,23 @@ html[dir='rtl'] .menub {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(calc(1 + var(--porte, 0) * 0.06));
+  transform: scale(calc(1 + var(--avance, 0) * 0.06));
   transform-origin: 50% 58%;
 }
-.hero canvas.door {
-  opacity: 0;
+/* Le film du prologue, posé sur son affiche : tant qu'il ne joue pas, l'affiche reste visible dessous. */
+.hero .ville video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .hero .pin::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: calc(1 - var(--porte, 0) * 0.3);
+  opacity: calc(1 - var(--avance, 0) * 0.3);
   background: linear-gradient(
     0deg,
     rgba(var(--lie-rgb), 0.94) 0%,
@@ -5327,7 +5332,7 @@ html[dir='rtl'] .jeton {
 /* ───── Prologue immersif ─────
    La section est plus haute que l'écran ; son image reste collée à l'écran (sticky : natif, rien n'est
    épinglé par script). src/components/Hero.tsx écrit, au défilement :
-   --porte (la porte s'ouvre), --texte (le texte s'efface), --passe (on passe le seuil), --fondu (vers le papier).
+   --avance (on s'approche), --texte (le texte s'efface), --passe (on avance dans l'avenue), --fondu (vers le papier).
    Sans script ou avec « réduire les animations », la classe « immersif » n'est pas posée : un seul écran. */
 .hero.immersif {
   height: 240vh;
@@ -5341,15 +5346,15 @@ html[dir='rtl'] .jeton {
   min-height: 0;
 }
 .hero.immersif .door {
-  transform: scale(calc(1 + var(--porte, 0) * 0.06 + var(--passe, 0) * 0.85));
-  transform-origin: 50% 56%;
+  transform: scale(calc(1 + var(--avance, 0) * 0.06 + var(--passe, 0) * 0.5));
+  transform-origin: 50% 52%;
   will-change: transform;
 }
-.hero.immersif canvas.door {
-  filter: brightness(calc(1 + var(--passe, 0) * 0.22));
+.hero.immersif .ville {
+  filter: brightness(calc(1 + var(--passe, 0) * 0.18));
 }
 .hero.immersif .pin::after {
-  opacity: calc(1 - var(--porte, 0) * 0.45 - var(--passe, 0) * 0.4);
+  opacity: calc(1 - var(--avance, 0) * 0.45 - var(--passe, 0) * 0.4);
 }
 .hero.immersif .copy {
   opacity: calc(1 - var(--texte, 0));
@@ -5359,7 +5364,7 @@ html[dir='rtl'] .jeton {
 .hero.immersif .defiler {
   opacity: calc(1 - var(--texte, 0) * 3);
 }
-/* La cour se fond dans le papier de la maison : la section suivante commence sans couture. */
+/* La ville se fond dans le papier de la maison : la section suivante commence sans couture. */
 .hero.immersif .pin::before {
   content: '';
   position: absolute;
