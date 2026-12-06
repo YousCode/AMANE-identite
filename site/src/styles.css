@@ -570,13 +570,18 @@ html[dir='rtl'] .menub {
   transform: scale(calc(1 + var(--avance, 0) * 0.06));
   transform-origin: 50% 58%;
 }
-/* Le film du prologue, posé sur son affiche : tant qu'il ne joue pas, l'affiche reste visible dessous. */
+/* Le film du prologue, posé sur son affiche : tant qu'il n'est pas prêt, l'affiche reste visible dessous. */
 .hero .ville video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+}
+.hero .ville video.pret {
+  opacity: 1;
 }
 .hero .pin::after {
   content: '';
@@ -5332,7 +5337,8 @@ html[dir='rtl'] .jeton {
 /* ───── Prologue immersif ─────
    La section est plus haute que l'écran ; son image reste collée à l'écran (sticky : natif, rien n'est
    épinglé par script). src/components/Hero.tsx écrit, au défilement :
-   --avance (on s'approche), --texte (le texte s'efface), --passe (on avance dans l'avenue), --fondu (vers le papier).
+   --avance (on s'approche), --texte (le texte s'efface), --fondu (vers le papier) ; le film lui-même avance avec
+   le défilement (src/components/Defile.tsx).
    Sans script ou avec « réduire les animations », la classe « immersif » n'est pas posée : un seul écran. */
 .hero.immersif {
   height: 240vh;
@@ -5346,15 +5352,10 @@ html[dir='rtl'] .jeton {
   min-height: 0;
 }
 .hero.immersif .door {
-  transform: scale(calc(1 + var(--avance, 0) * 0.06 + var(--passe, 0) * 0.5));
-  transform-origin: 50% 52%;
-  will-change: transform;
-}
-.hero.immersif .ville {
-  filter: brightness(calc(1 + var(--passe, 0) * 0.18));
+  transform: none;
 }
 .hero.immersif .pin::after {
-  opacity: calc(1 - var(--avance, 0) * 0.45 - var(--passe, 0) * 0.4);
+  opacity: calc(1 - var(--avance, 0) * 0.75);
 }
 .hero.immersif .copy {
   opacity: calc(1 - var(--texte, 0));
