@@ -2,17 +2,16 @@ import { useEffect, useRef } from 'react';
 import { SLOGAN, type Dict } from '../i18n';
 import { Rich, Title, reducedMotion } from '../ui';
 import { asset } from '../config';
-import { Loop } from './Loop';
+import { Defile } from './Defile';
 
 /**
- * Le film du prologue : Paris la nuit, en boucle sans coupure (public/video/nuit.*, scripts/encoder-films.sh),
- * et sa version cadrée en hauteur pour les téléphones tenus à la verticale (m-nuit).
+ * Le film du prologue : Paris, mené par le défilement (public/video/prologue*.mp4, scripts/encoder-defile.sh),
+ * avec sa version cadrée en hauteur pour les téléphones tenus à la verticale (m-prologue).
  */
-const FILM = 'nuit';
-const FILM_PORTRAIT = 'm-nuit';
+const FILM = 'prologue';
 const POSTER = asset(`img/${FILM}-poster.jpg`);
-const POSTER_PORTRAIT = asset(`img/${FILM_PORTRAIT}-poster.jpg`);
-/** Même règle que Loop.tsx pour choisir la version en hauteur (moins de 761 px de large, écran plus haut que large). */
+const POSTER_PORTRAIT = asset(`img/m-${FILM}-poster.jpg`);
+/** Même règle que Defile.tsx pour choisir la version en hauteur (moins de 761 px de large, écran plus haut que large). */
 const EN_HAUTEUR = '(max-width: 760px) and (orientation: portrait)';
 /** La porte cochère refermée de l'épilogue. */
 const PORTE = asset('frames/f_001.jpg');
@@ -21,14 +20,16 @@ const ease = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 
 /**
- * Prologue : « Arrive as a Guest. » Paris la nuit, un film en boucle, au rythme du défilement du navigateur.
+ * Prologue : « Arrive as a Guest. » Paris, un film qui avance au rythme du défilement du navigateur.
  * La section est plus haute que l'écran et son image reste collée à l'écran (position: sticky, natif :
- * rien n'est épinglé par script, le doigt garde la main). En descendant, on avance dans l'avenue,
- * le texte s'efface, puis la ville se fond dans le papier de la maison.
- * L'affiche (première image du film) s'affiche tout de suite ; le film la remplace dès qu'il joue.
+ * rien n'est épinglé par script, le doigt garde la main). En descendant, le film avance (en remontant,
+ * il recule), le texte s'efface, puis la ville se fond dans le papier de la maison.
+ * L'affiche (première image du film) s'affiche tout de suite ; le film la recouvre dès qu'il est prêt.
  */
 export function Hero({ d }: { d: Dict }) {
   const section = useRef<HTMLElement>(null);
+  /** Où en est le film, de 0 à 1 : lu par Defile à chaque image. */
+  const film = useRef(0);
 
   useEffect(() => {
     const el = section.current;
@@ -39,9 +40,9 @@ export function Hero({ d }: { d: Dict }) {
       raf = 0;
       const r = el.getBoundingClientRect();
       const p = clamp(-r.top / Math.max(1, r.height - innerHeight));
-      // 0 → 0,6 : on s'approche ; 0,45 → 1 : on avance dans l'avenue ; 0,8 → 1 : la ville se fond dans le papier.
+      // 0 → 0,85 : le film défile du début à la fin ; 0,8 → 1 : la ville se fond dans le papier.
+      film.current = clamp(p / 0.85);
       el.style.setProperty('--avance', ease(clamp(p / 0.6)).toFixed(3));
-      el.style.setProperty('--passe', ease(clamp((p - 0.45) / 0.55)).toFixed(3));
       el.style.setProperty('--texte', clamp(p / 0.26).toFixed(3));
       el.style.setProperty('--fondu', clamp((p - 0.8) / 0.2).toFixed(3));
     };
@@ -75,7 +76,7 @@ export function Hero({ d }: { d: Dict }) {
           />
         </picture>
         <div className="door ville">
-          <Loop name={FILM} portrait={FILM_PORTRAIT} />
+          <Defile name={FILM} avance={film} />
         </div>
         <div className="copy">
           <p className="k">{d.hk}</p>

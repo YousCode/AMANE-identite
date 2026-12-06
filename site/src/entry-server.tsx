@@ -109,8 +109,8 @@ function head(lang: Lang, site: string) {
     ),
     `<meta name="twitter:card" content="summary_large_image">`,
     // Affiche du prologue : la version en hauteur pour les téléphones tenus à la verticale (règle de Hero.tsx).
-    `<link rel="preload" as="image" href="/img/nuit-poster.jpg" media="not all and (max-width: 760px) and (orientation: portrait)" fetchpriority="high">`,
-    `<link rel="preload" as="image" href="/img/m-nuit-poster.jpg" media="(max-width: 760px) and (orientation: portrait)" fetchpriority="high">`,
+    `<link rel="preload" as="image" href="/img/prologue-poster.jpg" media="not all and (max-width: 760px) and (orientation: portrait)" fetchpriority="high">`,
+    `<link rel="preload" as="image" href="/img/m-prologue-poster.jpg" media="(max-width: 760px) and (orientation: portrait)" fetchpriority="high">`,
     ...(lang === 'ar'
       ? []
       : [bodoni, jost].map((f) => `<link rel="preload" as="font" type="font/woff2" href="${f}" crossorigin>`)),
