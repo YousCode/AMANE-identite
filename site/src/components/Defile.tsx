@@ -7,7 +7,7 @@ import { reducedMotion } from '../ui';
  * On descend, le film avance ; on remonte, il recule. Une légère inertie lisse les à-coups de la molette.
  *
  * `avance` (0 → 1) est écrit par la section qui l'accueille (Hero.tsx), à chaque image de défilement.
- * Trois fichiers MP4 (H.264, une image clé toutes les 8 images pour que chaque saut soit immédiat),
+ * Trois fichiers MP4 (H.264, une image clé toutes les 12 images pour que chaque saut soit immédiat),
  * écrits par scripts/encoder-defile.sh :
  *   video/<nom>.mp4      1920×1080, le cas général ;
  *   video/<nom>-2k.mp4   2560×1440, écrans d'au moins 2300 pixels réels de large (sans économie de données) ;
