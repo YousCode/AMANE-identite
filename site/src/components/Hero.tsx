@@ -4,9 +4,16 @@ import { Rich, Title, reducedMotion } from '../ui';
 import { asset } from '../config';
 import { Loop } from './Loop';
 
-/** Le film du prologue : Paris la nuit, en boucle sans coupure (public/video/nuit.*, scripts/encoder-films.sh). */
+/**
+ * Le film du prologue : Paris la nuit, en boucle sans coupure (public/video/nuit.*, scripts/encoder-films.sh),
+ * et sa version cadrée en hauteur pour les téléphones tenus à la verticale (m-nuit).
+ */
 const FILM = 'nuit';
+const FILM_PORTRAIT = 'm-nuit';
 const POSTER = asset(`img/${FILM}-poster.jpg`);
+const POSTER_PORTRAIT = asset(`img/${FILM_PORTRAIT}-poster.jpg`);
+/** Même règle que Loop.tsx pour choisir la version en hauteur (moins de 761 px de large, écran plus haut que large). */
+const EN_HAUTEUR = '(max-width: 760px) and (orientation: portrait)';
 /** La porte cochère refermée de l'épilogue. */
 const PORTE = asset('frames/f_001.jpg');
 /** Adoucissement « smootherstep » : le mouvement démarre et s'arrête sans à-coup. */
@@ -55,17 +62,20 @@ export function Hero({ d }: { d: Dict }) {
   return (
     <section className="hero" id="haut" data-tone="dark" ref={section} aria-labelledby="h1">
       <div className="pin">
-        <img
-          className="door"
-          src={POSTER}
-          alt={d.heroAlt}
-          width={1920}
-          height={1080}
-          fetchPriority="high"
-          decoding="async"
-        />
+        <picture>
+          <source media={EN_HAUTEUR} srcSet={POSTER_PORTRAIT} width={1080} height={1920} />
+          <img
+            className="door"
+            src={POSTER}
+            alt={d.heroAlt}
+            width={1920}
+            height={1080}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
         <div className="door ville">
-          <Loop name={FILM} />
+          <Loop name={FILM} portrait={FILM_PORTRAIT} />
         </div>
         <div className="copy">
           <p className="k">{d.hk}</p>
