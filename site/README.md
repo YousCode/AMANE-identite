@@ -34,6 +34,7 @@ npm run format     # met en forme tout le code (Prettier)
 | `public/cartes/jeu/`                                  | Les 54 cartes du jeu Amane et leur dos, rendues depuis le générateur du jeu                                                                                                                                                                                                  |
 | `scripts/encoder-films.sh`                            | Ré-encode les originaux Higgsfield pour le web                                                                                                                                                                                                                               |
 | `src/brand/`                                          | Logos copiés depuis `../logos/svg/` (couleur pilotée par le CSS)                                                                                                                                                                                                             |
+| `public/bureau-demo/`                                 | Démo du bureau du CRM (amane.paris/bureau-demo/), données fictives et API simulée, non indexée. Générée depuis AMANE-crm : `node scripts/bureau-demo.mjs ../amane-identite/site/public/bureau-demo` |
 
 ## Mise en ligne sur OVH : amane.paris
 
