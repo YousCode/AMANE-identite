@@ -79,22 +79,30 @@ const ICO = {
   chauffeur: '<circle cx="50" cy="50" r="33"/><circle cx="50" cy="52" r="8"/><path d="M17.5 46 Q50 36 82.5 46"/><path d="M42 54 L22 64 M58 54 L78 64 M50 60 V83"/>',
   van: '<path d="M8 65 V39 Q8 31 16 31 H68 Q74 31 78 36 L91 52 V65"/><path d="M8 47 H86"/><path d="M40 31 V47 M62 31 V47"/><path d="M34 65 H66 M8 65 H18 M83 65 H91"/><circle cx="26" cy="65.5" r="7.5"/><circle cx="75" cy="65.5" r="7.5"/>',
   shopping: '<path d="M22 37 H78 L82 85 H18 Z"/><path d="M37 46 V30 Q37 17 50 17 Q63 17 63 30 V46"/>',
-  sejours: '<circle cx="30" cy="50" r="15"/><circle cx="30" cy="50" r="5"/><path d="M45 50 H88 M76 50 V61 M86 50 V58"/>',
+  // clé Amane : l'anneau reprend l'arche de la porte cochère, avec la serrure
+  sejours: '<path d="M12 66 V47 A14 14 0 0 1 40 47 V66 Z"/><path d="M40 57 H89 M78 57 V68 M88 57 V65"/><circle cx="26" cy="51" r="3.6" fill="currentColor" stroke="none"/><path d="M26 52 L23.2 60.5 H28.8 Z" fill="currentColor" stroke="none"/>',
   conciergerie: '<path d="M18 68 Q18 37 50 37 Q82 37 82 68 Z"/><path d="M11 76 H89"/><path d="M50 37 V30 M43 28 H57"/><path d="M33 56 Q36 47 44 44"/>',
   demande: '<path d="M14 29 H86 V75 H14 Z"/><path d="M14 29 L50 56 L86 29"/><circle cx="50" cy="56" r="8" fill="currentColor"/>',
 };
 const pictogram = (k) => `<svg viewBox="0 0 100 100" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" style="color:${C.pierre}">${ICO[k]}</svg>`;
-// Fond bordeaux plein (couleur maîtresse), filet pierre à l'intérieur du cercle visible.
-const cover = (inner, size = 470) => page(`<div class="f" style="background:${C.bx}"><div style="position:absolute;left:50%;top:50%;width:930px;height:930px;margin:-465px 0 0 -465px;border-radius:50%;box-shadow:inset 0 0 0 5px rgba(239,231,218,.55)"></div><div style="width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center">${inner}</div></div>`);
+// Bulle « sceau » : centre bordeaux velours (dégradé discret), couronne au motif Arcades ton sur ton,
+// double filet pierre comme le sceau, losange de l'arche en haut. Le pictogramme reste sur fond uni : lisible à 66 px.
+const cover = (inner, size = 430) => page(`<div class="f" style="background:${C.lie}">
+  <div style="position:absolute;left:50%;top:50%;width:1080px;height:1080px;margin:-540px 0 0 -540px;border-radius:50%;background:${C.bx} url(${MOTIF}) center/250px"></div>
+  <div style="position:absolute;left:50%;top:50%;width:1080px;height:1080px;margin:-540px 0 0 -540px;border-radius:50%;background:radial-gradient(circle,transparent 62%,rgba(59,12,21,.55) 100%)"></div>
+  <div style="position:absolute;left:50%;top:50%;width:950px;height:950px;margin:-475px 0 0 -475px;border-radius:50%;box-shadow:inset 0 0 0 9px ${C.pierre}"></div>
+  <div style="position:absolute;left:50%;top:50%;width:740px;height:740px;margin:-370px 0 0 -370px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#6B1C2A 0%,${C.bx} 55%,#4C111C 100%);box-shadow:0 0 0 4px rgba(239,231,218,.75),0 0 0 26px ${C.bx},0 0 0 29px rgba(239,231,218,.35)"></div>
+  <div style="position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-492px 0 0 -17px;background:${C.pierre};transform:rotate(45deg) scaleY(1.25)"></div>
+  <div style="position:relative;width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center">${inner}</div></div>`);
 const HL = [
-  ['maison', 'Maison', cover(`<div style="width:400px;height:460px">${petit(C.pierre)}</div>`, 480)],
-  ['voitures', 'Voitures', cover(pictogram('voitures'), 590)],
-  ['chauffeur', 'Chauffeur', cover(pictogram('chauffeur'))],
-  ['van-vip', 'Van VIP', cover(pictogram('van'), 570)],
-  ['shopping', 'Shopping', cover(pictogram('shopping'))],
-  ['sejours', 'Séjours', cover(pictogram('sejours'), 590)],
-  ['conciergerie', 'Conciergerie', cover(pictogram('conciergerie'))],
-  ['demande', 'Demande', cover(pictogram('demande'))],
+  ['maison', 'Amane', cover(`<div style="width:350px;height:402px;margin-top:-8px">${petit(C.pierre)}</div>`, 440)],
+  ['voitures', 'Cars', cover(pictogram('voitures'), 540)],
+  ['chauffeur', 'Chauffeur', cover(pictogram('chauffeur'), 420)],
+  ['van-vip', 'VIP Van', cover(pictogram('van'), 520)],
+  ['shopping', 'Shopping', cover(pictogram('shopping'), 420)],
+  ['sejours', 'Stays', cover(pictogram('sejours'), 540)],
+  ['conciergerie', 'Concierge', cover(pictogram('conciergerie'), 440)],
+  ['demande', 'Contact', cover(pictogram('demande'), 440)],
 ];
 const covers = HL.map(([k, , h], i) => [`a-la-une-${i + 1}-${k}`, h]);
 
@@ -145,7 +153,7 @@ const annonces = [['annonce-instagram-story', annonce(1920), 1080, 1920], ['anno
   const prev = `<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff;font-family:system-ui;color:#000}</style></head><body><div style="width:600px;padding:28px 0 0">
    <div style="display:flex;gap:28px;align-items:center;padding:0 20px"><div style="width:110px;height:110px;border-radius:50%;background:url(${b64(path.join(OUT, 'photo-de-profil.jpg'), 'image/jpeg')}) center/cover"></div>
    <div><div style="font-size:20px;font-weight:600">amane.agency</div><div style="display:flex;gap:22px;margin-top:10px;font-size:14px"><span><b>9</b> publications</span><span><b>0</b> followers</span></div></div></div>
-   <div style="padding:16px 20px 0;font-size:14px;line-height:1.4"><b>Amane · Conciergerie Paris</b><br><span style="color:#737373">Service de conciergerie</span><br>Voitures d'exception, chauffeurs, séjours.<br>Un seul interlocuteur, à toute heure.<br>Sur rendez-vous · Paris XVI · FR EN ES AR<br><span style="color:#00376b">amane.paris</span></div>
+   <div style="padding:16px 20px 0;font-size:14px;line-height:1.4"><b>Amane · Paris Concierge</b><br><span style="color:#737373">Service de conciergerie</span><br>Private concierge in Paris · Conciergerie privée<br>Cars, chauffeurs, stays. One contact, day and night.<br>By appointment · EN FR ES AR<br><span style="color:#00376b">amane.paris</span></div>
    <div style="display:flex;gap:18px;padding:22px 20px;overflow:hidden">${hl}</div>
    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px">${cells}</div></div></body></html>`;
   const p = await b.newPage({ viewport: { width: 600, height: 400 }, deviceScaleFactor: 2 });
