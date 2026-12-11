@@ -94,15 +94,23 @@ const cover = (inner, size = 430) => page(`<div class="f" style="background:${C.
   <div style="position:absolute;left:50%;top:50%;width:740px;height:740px;margin:-370px 0 0 -370px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#6B1C2A 0%,${C.bx} 55%,#4C111C 100%);box-shadow:0 0 0 4px rgba(239,231,218,.75),0 0 0 26px ${C.bx},0 0 0 29px rgba(239,231,218,.35)"></div>
   <div style="position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-492px 0 0 -17px;background:${C.pierre};transform:rotate(45deg) scaleY(1.25)"></div>
   <div style="position:relative;width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center">${inner}</div></div>`);
+// Bulles photo, carrées 1080 × 1080 : recadrées dans les images Higgsfield à leur résolution native
+// (aucun agrandissement), même étalonnage, liseré bordeaux en bord de cercle pour l'unité de la rangée.
+// [fichier, largeur, hauteur, centre x, centre y, côté du carré pris dans l'original]
+const photoCover = (f, W, H, cx, cy, side) => {
+  const k = 1080 / side, x0 = Math.max(0, Math.min(W - side, cx - side / 2)), y0 = Math.max(0, Math.min(H - side, cy - side / 2));
+  return page(`<div class="f" style="background:url(${IMG(f)}) ${-x0 * k}px ${-y0 * k}px/${W * k}px ${H * k}px no-repeat;filter:saturate(.96) contrast(1.03)">
+    <div style="position:absolute;inset:0;background:radial-gradient(circle,transparent 58%,rgba(59,12,21,.22) 66%,rgba(59,12,21,.5) 71%)"></div></div>`, C.lie);
+};
 const HL = [
-  ['maison', 'Amane', cover(`<div style="width:350px;height:402px;margin-top:-8px">${petit(C.pierre)}</div>`, 440)],
-  ['voitures', 'Cars', cover(pictogram('voitures'), 540)],
-  ['chauffeur', 'Chauffeur', cover(pictogram('chauffeur'), 420)],
-  ['van-vip', 'VIP Van', cover(pictogram('van'), 520)],
-  ['shopping', 'Shopping', cover(pictogram('shopping'), 420)],
-  ['sejours', 'Stays', cover(pictogram('sejours'), 540)],
-  ['conciergerie', 'Concierge', cover(pictogram('conciergerie'), 440)],
-  ['demande', 'Contact', cover(pictogram('demande'), 440)],
+  ['amane', 'Amane', page(`<div class="f" style="background:radial-gradient(circle at 50% 42%,#6E1D2C 0%,${C.bx} 50%,${C.lie} 100%)"><div style="width:470px;height:540px;margin-top:-10px">${petit(C.pierre)}</div></div>`)],
+  ['cars', 'Cars', photoCover('site/public/img/fleet-m5.jpg', 1100, 1460, 560, 900, 1000)],
+  ['chauffeur', 'Chauffeur', photoCover('references/boucles/volant-fin.jpg', 1920, 1080, 1380, 540, 1080)],
+  ['vip-van', 'VIP Van', photoCover('site/public/img/fleet-classev.jpg', 1100, 1460, 560, 940, 1000)],
+  ['shopping', 'Shopping', photoCover('references/boucles/shopping-fin.jpg', 1920, 1084, 1430, 600, 1000)],
+  ['stays', 'Stays', photoCover('references/boucles/m-appartement-fin.jpg', 1920, 3414, 980, 1750, 1500)],
+  ['concierge', 'Concierge', photoCover('references/boucles/table-fin.jpg', 1920, 1084, 760, 640, 880)],
+  ['contact', 'Contact', photoCover('references/boucles/cles-fin.jpg', 1920, 1084, 700, 600, 900)],
 ];
 const covers = HL.map(([k, , h], i) => [`a-la-une-${i + 1}-${k}`, h]);
 
@@ -135,13 +143,13 @@ const annonces = [['annonce-instagram-story', annonce(1920), 1080, 1920], ['anno
     const p = await b.newPage({ viewport: { width: w, height: h } });
     await p.setContent(html, { waitUntil: 'load' });
     await p.evaluate(() => document.fonts.ready);
-    await p.screenshot({ path: file, type: 'jpeg', quality: 95 });
+    await p.screenshot({ path: file, type: 'jpeg', quality: 97 });
     await p.close();
   };
   await shot(avatar, path.join(OUT, 'photo-de-profil.jpg'), 1080, 1080);
   await shot(avatarLogo, path.join(OUT, 'photo-de-profil-variante-logo-complet.jpg'), 1080, 1080);
   for (const [n, h] of posts) await shot(h, path.join(OUT, 'posts', n + '.jpg'), 1080, 1440);
-  for (const [n, h] of covers) await shot(h, path.join(OUT, 'a-la-une', n + '.jpg'), 1080, 1920);
+  for (const [n, h] of covers) await shot(h, path.join(OUT, 'a-la-une', n + '.jpg'), 1080, 1080);
   for (const [n, h] of stories) await shot(h, path.join(OUT, 'stories', n + '.jpg'), 1080, 1920);
   fs.mkdirSync(path.join(OUT, 'annonce'), { recursive: true });
   for (const [n, h, w, hh] of annonces) await shot(h, path.join(OUT, 'annonce', n + '.jpg'), w, hh);
@@ -149,7 +157,7 @@ const annonces = [['annonce-instagram-story', annonce(1920), 1080, 1920], ['anno
   // Aperçu du profil : la grille telle qu'elle apparaîtra (dernier publié en haut à gauche)
   const order = posts.map(([n]) => n).reverse();
   const cells = order.map((n) => `<div style="aspect-ratio:3/4;background:url(${b64(path.join(OUT, 'posts', n + '.jpg'), 'image/jpeg')}) center/cover"></div>`).join('');
-  const hl = covers.map(([n], i) => `<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:96px;height:96px;border-radius:50%;padding:3px;box-shadow:0 0 0 1px #ccc"><div style="width:100%;height:100%;border-radius:50%;background:url(${b64(path.join(OUT, 'a-la-une', n + '.jpg'), 'image/jpeg')}) center/100% auto"></div></div><div style="font:13px system-ui">${HL[i][1]}</div></div>`).join('');
+  const hl = covers.map(([n], i) => `<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:96px;height:96px;border-radius:50%;padding:3px;box-shadow:0 0 0 1px #ccc"><div style="width:100%;height:100%;border-radius:50%;background:url(${b64(path.join(OUT, 'a-la-une', n + '.jpg'), 'image/jpeg')}) center/cover"></div></div><div style="font:13px system-ui">${HL[i][1]}</div></div>`).join('');
   const prev = `<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff;font-family:system-ui;color:#000}</style></head><body><div style="width:600px;padding:28px 0 0">
    <div style="display:flex;gap:28px;align-items:center;padding:0 20px"><div style="width:110px;height:110px;border-radius:50%;background:url(${b64(path.join(OUT, 'photo-de-profil.jpg'), 'image/jpeg')}) center/cover"></div>
    <div><div style="font-size:20px;font-weight:600">amane.agency</div><div style="display:flex;gap:22px;margin-top:10px;font-size:14px"><span><b>9</b> publications</span><span><b>0</b> followers</span></div></div></div>

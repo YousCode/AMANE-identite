@@ -65,22 +65,22 @@ Lieu à indiquer sur chaque post : **Paris, France** (ou Paris 16e).
 
 ## 3. Bulles (stories à la une)
 
-Huit bulles en forme de sceau Amane : centre Velours Garnier `#5B1622` en léger dégradé, couronne au motif Arcades ton sur ton, double filet et losange de l'arche en Pierre de Paris `#EFE7DA`. Les pictogrammes sont au trait, à l'épaisseur de la coupe petite taille du monogramme : lisibles à ~66 px. La clé des séjours a l'anneau en forme d'arche avec la serrure, comme le logo. Titres en anglais : compris partout, et ils tiennent sous la bulle. Contrôle : `bulles-planche.png`.
+Huit bulles **photo**, carrées 1080 × 1080. Chaque photo est recadrée dans les images Higgsfield **à sa résolution d'origine** : aucun agrandissement, donc aucun flou. Elles ont toutes le même étalonnage, avec un léger liseré bordeaux en bord de cercle qui unifie la rangée. La première bulle porte le monogramme sur velours bordeaux, c'est la signature. Titres en anglais : compris partout. Contrôle : `bulles-planche.png`.
 
-Pour chaque bulle : publier d'abord une story, puis profil → **+** (Nouveau) → choisir les stories → nommer → **Modifier la couverture** → importer la couverture. Créer les bulles dans l'ordre ci-dessous (la dernière créée se place à gauche : commencer par **Contact** et finir par **Amane**).
+Pour chaque bulle : publier d'abord une story, puis profil → **+** (Nouveau) → choisir la story → nommer → **Modifier la couverture** → icône galerie → importer le fichier → ne pas zoomer → **OK**. Créer les bulles de **Contact** vers **Amane** : la dernière créée se place à gauche.
 
 | Ordre affiché | Titre | Couverture | Contenu de départ |
 |---|---|---|---|
-| 1 | Amane | `a-la-une/a-la-une-1-maison.jpg` | `annonce/annonce-instagram-story.jpg`, post 03 partagé |
-| 2 | Cars | `a-la-une/a-la-une-2-voitures.jpg` | post 06 partagé (berlines, SUV, supercars) |
+| 1 | Amane | `a-la-une/a-la-une-1-amane.jpg` | `annonce/annonce-instagram-story.jpg`, post 03 partagé |
+| 2 | Cars | `a-la-une/a-la-une-2-cars.jpg` | post 06 partagé, photos de berline, SUV, supercar (`site/public/img/fleet-*.jpg`) |
 | 3 | Chauffeur | `a-la-une/a-la-une-3-chauffeur.jpg` | `stories/story-2-23h.jpg` |
-| 4 | VIP Van | `a-la-une/a-la-une-4-van-vip.jpg` | photo du van (`references/boucles/m-van-fin.jpg`) |
-| 5 | Shopping | `a-la-une/a-la-une-5-shopping.jpg` | photo `references/boucles/shopping-fin.jpg` |
-| 6 | Stays | `a-la-une/a-la-une-6-sejours.jpg` | post 08 partagé |
-| 7 | Concierge | `a-la-une/a-la-une-7-conciergerie.jpg` | post 02 partagé (tables, palaces, billets) |
-| 8 | Contact | `a-la-une/a-la-une-8-demande.jpg` | `stories/story-1-demande.jpg` + sticker **Lien** vers amane.paris |
+| 4 | VIP Van | `a-la-une/a-la-une-4-vip-van.jpg` | `site/public/img/fleet-classev.jpg` |
+| 5 | Shopping | `a-la-une/a-la-une-5-shopping.jpg` | `references/boucles/shopping-fin.jpg` |
+| 6 | Stays | `a-la-une/a-la-une-6-stays.jpg` | post 08 partagé |
+| 7 | Concierge | `a-la-une/a-la-une-7-concierge.jpg` | post 02 partagé (tables, palaces, billets) |
+| 8 | Contact | `a-la-une/a-la-une-8-contact.jpg` | `stories/story-1-demande.jpg` + sticker **Lien** vers amane.paris |
 
-Une bulle n'existe qu'avec au moins une story. Si Instagram sur ordinateur bloque, le faire sur téléphone.
+Une bulle n'existe qu'avec au moins une story.
 
 ## 4. Publier pour le plus beau rendu
 
