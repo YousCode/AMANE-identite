@@ -10,12 +10,25 @@ Tout est prêt à être mis en ligne. Fichiers régénérés par `source/instagr
 |---|---|
 | Nom d'utilisateur | `amane.agency` |
 | Nom (indexé par la recherche Instagram) | `Amane · Conciergerie Paris` |
-| Photo de profil | `photo-de-profil.jpg` |
+| Photo de profil | `photo-de-profil.jpg` (monogramme en coupe « petite taille », voir plus bas) |
 | Type de compte | Professionnel → Entreprise |
 | Catégorie | Service de conciergerie (sinon « Service de voiturier / chauffeur ») |
 | Lien | `https://amane.paris` |
 | Bouton de contact | WhatsApp : 06 63 28 99 18 |
 | Afficher la catégorie sur le profil | oui |
+
+### Photo de profil : la norme des petites tailles
+
+Instagram affiche la même image de 24 à 110 px environ : commentaires et en-tête des posts (~32 px), messages (~56 px), stories (~66 px), profil (~86 à 110 px). Le monogramme d'origine a des filets fins (arche intérieure de 7, double base de 5, hampes fines du A) qui disparaissent sous 56 px.
+
+La photo de profil utilise donc une **coupe optique petite taille**, le même dessin redessiné pour l'écran :
+- arche extérieure doublée (22 → 46), filet intérieur supprimé ;
+- base unique épaissie (14 → 36), second filet supprimé ;
+- losange agrandi ;
+- hampes fines du A et filet-serrure épaissis ;
+- logo agrandi au maximum du cercle (marge de sécurité ~8 %).
+
+Fichiers vectoriels : `logos/svg/amane-monogramme-petite-taille-pierre.svg` et `-bordeaux.svg`. À utiliser pour tout affichage sous 120 px : avatars (Instagram, WhatsApp, Google), favicon ≥ 32 px. En dessous de 24 px, le A seul (`amane-A-*`), comme le prévoit le brand book. Contrôle : `test-tailles-photo-de-profil.png` (avant/après, rendu pixel réel).
 
 Bio (122 caractères, maximum 150) :
 

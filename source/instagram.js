@@ -52,9 +52,24 @@ const posts = [
 ];
 
 // ---------- Photo de profil, 1080 × 1080 (Instagram la recadre en cercle) ----------
+// Monogramme « petite taille » (coupe optique pour avatar et favicon) :
+// arche extérieure épaissie, filet intérieur et double base supprimés, losange agrandi,
+// hampes fines du A et filet-serrure épaissis. Même dessin, lisible jusqu'à 24 px.
+const petit = (col) => SVG('amane-monogramme-pierre.svg')
+  .replace(/#EFE7DA/g, col)
+  .replace('stroke-width="22"', 'stroke-width="46"')
+  .replace(/<path d="M45 1260[^>]*\/>/, '')
+  .replace('<path d="M500 51 l26 34 l-26 34 l-26 -34 Z" stroke="none"/>', '<path d="M500 20 l44 56 l-44 56 l-44 -56 Z" stroke="none"/>')
+  .replace('<rect x="-60" y="1256" width="1120" height="14" stroke="none"/>', '<rect x="-60" y="1250" width="1120" height="36" stroke="none"/>')
+  .replace(/<rect x="-30" y="1282"[^>]*\/>/, '')
+  .replace('<path stroke="none" transform="translate(119.64 492) scale(0.74)"', '<path stroke-width="22" stroke-linejoin="round" transform="translate(119.64 492) scale(0.74)"');
+for (const [n, col] of [['pierre', C.pierre], ['bordeaux', C.bx]])
+  fs.writeFileSync(R(`logos/svg/amane-monogramme-petite-taille-${n}.svg`), petit(col).replace('<svg width="100%" height="100%" ', '<svg '));
+
 // Variante : logo principal (arche + AMANE). Le nom devient minuscule dans le cercle : à garder en second choix.
 const avatarLogo = page(`<div class="f"><div style="width:860px;height:645px;margin-top:-10px">${SVG('amane-logo-principal-pierre.svg')}</div></div>`);
-const avatar = page(`<div class="f"><div style="width:470px;height:540px;margin-top:-20px">${SVG('amane-monogramme-pierre.svg')}</div></div>`);
+// Photo de profil : coupe petite taille, la plus grande possible dans le cercle (marge de sécurité ~8 %).
+const avatar = page(`<div class="f"><div style="width:590px;height:678px;margin-top:-6px">${petit(C.pierre)}</div></div>`);
 
 // ---------- Couvertures « à la une », 1080 × 1920 (seul le cercle central est vu) ----------
 const cover = (inner) => page(`<div class="f" style="background:${C.bx} url(${MOTIF}) center/300px"><div style="width:720px;height:720px;border-radius:50%;background:${C.bx};display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(239,231,218,.35)">${inner}</div></div>`);
