@@ -94,6 +94,13 @@ body{width:1080px;height:1920px;background:${C.bx} url(${MOTIF}) center/360px;co
 .rows{width:100%;margin-top:60px;border-top:1px solid rgba(239,231,218,.35)}
 .r{display:flex;justify-content:space-between;align-items:center;padding:20px 6px;border-bottom:1px solid rgba(239,231,218,.2)}
 .r span{font-size:24px;letter-spacing:.24em;text-transform:uppercase;opacity:.85;text-align:left}
+@font-face{font-family:Jost;font-weight:600;src:url(${F('jost', 'jost-latin-600-normal.woff2')})}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;width:100%}
+.club{display:flex;flex-direction:column;align-items:center}
+.b{width:230px;height:230px;border-radius:50%;display:grid;place-items:center;font-family:Jost;font-weight:600;font-size:70px;letter-spacing:.06em;margin:14px 0 40px}
+.cn{font-family:Bodoni;font-size:46px;line-height:1.05}
+.vs2{font-family:Bodoni;font-style:italic;font-size:52px;opacity:.75;padding-top:100px}
+.dense .b{width:190px;height:190px;font-size:58px;margin-bottom:34px}.dense .vs2{padding-top:80px}
 .dense .rows{margin-top:40px}.dense .r{padding:13px 6px}.dense .eq{font-size:80px!important}.dense .vs{margin:8px 0}
 .r b{font-family:Bodoni;font-weight:400;font-size:60px;white-space:nowrap}
 .r i{font-family:Jost;font-style:normal;font-size:22px;opacity:.7;letter-spacing:.04em;margin-left:6px}
@@ -102,6 +109,28 @@ body{width:1080px;height:1920px;background:${C.bx} url(${MOTIF}) center/360px;co
 .foot .k{font-size:22px;letter-spacing:.2em;opacity:.95}
 .foot .s{font-size:19px;opacity:.6;margin-top:14px;letter-spacing:.04em}
 `;
+
+// Pastilles aux couleurs des clubs (code à 3 lettres, comme à la télévision) : pas de blason officiel.
+const CLUBS = {
+  'Arsenal': ['ARS', '#EF0107', '#FFFFFF', '#FFFFFF'],
+  'Bournemouth': ['BOU', '#111111', '#FFFFFF', '#DA291C'],
+  'Fulham': ['FUL', '#FFFFFF', '#111111', '#111111'],
+  'Brentford': ['BRE', '#E30613', '#FFFFFF', '#FFFFFF'],
+  'Manchester City': ['MCI', '#6CABDD', '#FFFFFF', '#1C2C5B'],
+  'Chelsea': ['CHE', '#034694', '#FFFFFF', '#FFFFFF'],
+  'Liverpool': ['LIV', '#C8102E', '#FFFFFF', '#F6EB61'],
+  'Leeds': ['LEE', '#FFFFFF', '#1D428A', '#FFCD00'],
+  'Crystal Palace': ['CRY', '#1B458F', '#FFFFFF', '#C4122E'],
+  'Manchester United': ['MUN', '#DA291C', '#FFFFFF', '#FBE122'],
+  'Málaga': ['MAL', '#0080C8', '#FFFFFF', '#FFFFFF'],
+  'FC Barcelone': ['BAR', '#A50044', '#FFFFFF', '#004D98'],
+  'Real Madrid': ['RMA', '#FFFFFF', '#00529F', '#FEBE10'],
+  'Osasuna': ['OSA', '#D91A21', '#FFFFFF', '#0A346F'],
+  'Lazio': ['LAZ', '#87D8F7', '#0B2F6B', '#FFFFFF'],
+  'AS Roma': ['ROM', '#8E1F2F', '#F0BC42', '#F0BC42'],
+};
+const badge = (n) => { const [c, bg, fg, ring] = CLUBS[n] || [n.slice(0, 3).toUpperCase(), C.lie, C.pierre, C.pierre];
+  return `<div class="club"><div class="b" style="background:${bg};color:${fg};box-shadow:0 0 0 10px ${ring},0 0 0 14px ${C.pierre},0 18px 40px rgba(0,0,0,.35)">${c}</div><div class="cn">${n}</div></div>`; };
 const LAB = ['1 place', '2 places', '3 places', '4 places'];
 const rowsOf = (p) => p.flatMap((v, i) => v == null ? []
   : Array.isArray(v) ? [[LAB[i], v[0]], [LAB[i] + '<br>mieux placées', v[1]]] : [[LAB[i], v]]);
@@ -113,7 +142,7 @@ const unMatch = (ligue, [n, ...p]) => {
   <div style="width:56px;height:64px;margin-bottom:26px">${SVG('amane-monogramme-pierre.svg')}</div>
   <div class="k">Ce week-end · places disponibles</div>
   <div class="lig">${ligue}</div>
-  <div class="mid"><div class="eq" style="--fs:${fs}px;margin-top:0">${a}</div><div class="vs">contre</div><div class="eq" style="--fs:${fs}px;margin-top:0">${b}</div>
+  <div class="mid"><div class="duel">${badge(a)}<div class="vs2">vs</div>${badge(b)}</div>
   <div class="rows">${rs.map(([l, v]) => `<div class="r"><span>${l}</span><b>${v} €<i>/ place</i></b></div>`).join('')}</div></div>
   <div class="foot"><div class="t">Réservez <em>par message.</em></div>
   <div class="k">WhatsApp +33 6 63 28 99 18</div>
