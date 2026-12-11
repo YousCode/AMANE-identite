@@ -1,0 +1,67 @@
+# Instagram — @amane.agency
+
+Tout est prêt à être mis en ligne. Fichiers régénérés par `source/instagram.js` (`CHROME=/opt/pw-browsers/chromium node instagram.js` si Playwright ne trouve pas son navigateur).
+
+![Aperçu du profil](apercu-profil.jpg)
+
+## 1. Profil
+
+| Champ | Valeur |
+|---|---|
+| Nom d'utilisateur | `amane.agency` |
+| Nom (indexé par la recherche Instagram) | `Amane · Conciergerie Paris` |
+| Photo de profil | `photo-de-profil.jpg` |
+| Type de compte | Professionnel → Entreprise |
+| Catégorie | Service de conciergerie (sinon « Service de voiturier / chauffeur ») |
+| Lien | `https://amane.paris` |
+| Bouton de contact | WhatsApp : 06 63 28 99 18 |
+| Afficher la catégorie sur le profil | oui |
+
+Bio (126 caractères, maximum 150) :
+
+```
+Voitures d'exception, chauffeurs, séjours.
+Un seul interlocuteur, à toute heure.
+Sur rendez-vous · Paris XVI · FR EN ES AR
+```
+
+Pour mettre le lien et WhatsApp : Modifier le profil → Liens → Ajouter un lien externe ; puis Modifier le profil → Options de contact → WhatsApp.
+
+## 2. Les 9 posts, dans l'ordre de publication
+
+Instagram affiche le plus récent en haut à gauche. On publie donc **01 en premier et 09 en dernier** : la grille finit comme sur l'aperçu. Format 3:4 (1080 × 1440) : au moment de la publication, toucher l'icône de recadrage et choisir **Original**, sinon Instagram coupe en carré.
+
+| # | Fichier | Légende |
+|---|---|---|
+| 01 | `posts/01-sur-rendez-vous.jpg` | Sur rendez-vous. Écrivez-nous l'occasion, la date, le nombre de personnes : une seule personne vous répond et vous suit jusqu'au bout. WhatsApp 06 63 28 99 18 · lien en bio. |
+| 02 | `posts/02-photo-salon-prive.jpg` | Une table que l'on n'obtient pas en appelant. Restaurants, salons privés, réservations difficiles : demandez, nous trouvons la porte. |
+| 03 | `posts/03-toutes-les-portes.jpg` | Toutes les portes de Paris. Une seule clé. Amane, conciergerie privée : voitures d'exception, chauffeurs, séjours sur mesure. |
+| 04 | `posts/04-photo-23h.jpg` | 23 h, la portière s'ouvre. Chauffeurs professionnels, discrets et ponctuels, pour une soirée ou une semaine. Français · anglais · arabe. |
+| 05 | `posts/05-sceau.jpg` | Chaque remise est scellée. Le sceau d'Amane ferme les enveloppes que nous remettons à nos clients : la clé, le programme, les adresses. |
+| 06 | `posts/06-photo-remise-de-cle.jpg` | La remise des clés. Berlines, SUV, supercars : livrés à votre adresse, avec ou sans chauffeur. Nous ne publions pas de catalogue, nous choisissons pour l'occasion. |
+| 07 | `posts/07-certaines-portes.jpg` | Certaines portes ne s'ouvrent qu'une fois. Une soirée, un anniversaire, une arrivée à Paris : dites-nous l'occasion, nous composons le reste. |
+| 08 | `posts/08-photo-fenetre-sur-paris.jpg` | Un séjour clé en main : la voiture, le chauffeur, les tables, les adresses. Vous arrivez, tout est prêt. |
+| 09 | `posts/09-monogramme.jpg` | Amane. Conciergerie privée, Paris. Toutes les portes de Paris. |
+
+Hashtags : 3 à 5 maximum, en fin de légende, toujours les mêmes pour rester cohérent :
+`#conciergerieparis #chauffeurprive #paris16 #luxuryconcierge #parisprivate`
+
+Lieu à indiquer sur chaque post : **Paris, France** (ou Paris 16e).
+
+## 3. Stories à la une
+
+Pour chaque story à la une, publier d'abord une story, puis : profil → **+** (Nouveau) → choisir les stories → nommer → **Modifier la couverture** → importer la couverture.
+
+| Titre | Couverture | Stories à y mettre |
+|---|---|---|
+| Maison | `a-la-une/a-la-une-1-maison.jpg` | `stories/story-2-23h.jpg` |
+| Voitures | `a-la-une/a-la-une-2-voitures.jpg` | posts 06 et 04 partagés en story |
+| Chauffeurs | `a-la-une/a-la-une-3-chauffeurs.jpg` | `stories/story-2-23h.jpg` |
+| Séjours | `a-la-une/a-la-une-4-sejours.jpg` | posts 08 et 02 partagés en story |
+| Demande | `a-la-une/a-la-une-5-demande.jpg` | `stories/story-1-demande.jpg` + sticker **Lien** vers amane.paris |
+
+## 4. Après la mise en ligne
+
+1. Mettre `https://instagram.com/amane.agency` dans le footer du site et sur la fiche Google Business Profile (même nom, même adresse, même téléphone : voir `sea/google-business-profile.md`).
+2. Relier le compte à une page Facebook (Paramètres → Centre de comptes) : indispensable pour les publicités et WhatsApp Business.
+3. Rythme : 3 posts par semaine, une story par jour ouvré. Chaque photo garde une touche de bordeaux venue d'un objet (règles du brand book, section 07).
