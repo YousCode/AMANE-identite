@@ -61,17 +61,24 @@ Hashtags : 3 à 5 maximum, en fin de légende, toujours les mêmes pour rester c
 
 Lieu à indiquer sur chaque post : **Paris, France** (ou Paris 16e).
 
-## 3. Stories à la une
+## 3. Bulles (stories à la une)
 
-Pour chaque story à la une, publier d'abord une story, puis : profil → **+** (Nouveau) → choisir les stories → nommer → **Modifier la couverture** → importer la couverture.
+Huit bulles, une par service, aux couleurs d'Amane : fond Velours Garnier `#5B1622`, pictogramme et filet en Pierre de Paris `#EFE7DA`. Les pictogrammes sont dessinés au trait, à la même épaisseur que la coupe petite taille du monogramme, pour rester lisibles à ~66 px. Contrôle : `bulles-planche.png`.
 
-| Titre | Couverture | Stories à y mettre |
-|---|---|---|
-| Maison | `a-la-une/a-la-une-1-maison.jpg` | `stories/story-2-23h.jpg` |
-| Voitures | `a-la-une/a-la-une-2-voitures.jpg` | posts 06 et 04 partagés en story |
-| Chauffeurs | `a-la-une/a-la-une-3-chauffeurs.jpg` | `stories/story-2-23h.jpg` |
-| Séjours | `a-la-une/a-la-une-4-sejours.jpg` | posts 08 et 02 partagés en story |
-| Demande | `a-la-une/a-la-une-5-demande.jpg` | `stories/story-1-demande.jpg` + sticker **Lien** vers amane.paris |
+Pour chaque bulle : publier d'abord une story, puis profil → **+** (Nouveau) → choisir les stories → nommer → **Modifier la couverture** → importer la couverture. Créer les bulles dans l'ordre ci-dessous (la dernière créée se place à gauche : commencer par **Demande** et finir par **Maison**).
+
+| Ordre affiché | Titre | Couverture | Contenu de départ |
+|---|---|---|---|
+| 1 | Maison | `a-la-une/a-la-une-1-maison.jpg` | `annonce/annonce-instagram-story.jpg`, post 03 partagé |
+| 2 | Voitures | `a-la-une/a-la-une-2-voitures.jpg` | post 06 partagé (berlines, SUV, supercars) |
+| 3 | Chauffeur | `a-la-une/a-la-une-3-chauffeur.jpg` | `stories/story-2-23h.jpg` |
+| 4 | Van VIP | `a-la-une/a-la-une-4-van-vip.jpg` | photo du van (`references/boucles/m-van-fin.jpg`) |
+| 5 | Shopping | `a-la-une/a-la-une-5-shopping.jpg` | photo `references/boucles/shopping-fin.jpg` |
+| 6 | Séjours | `a-la-une/a-la-une-6-sejours.jpg` | post 08 partagé |
+| 7 | Conciergerie | `a-la-une/a-la-une-7-conciergerie.jpg` | post 02 partagé (tables, palaces, billets) |
+| 8 | Demande | `a-la-une/a-la-une-8-demande.jpg` | `stories/story-1-demande.jpg` + sticker **Lien** vers amane.paris |
+
+Une bulle n'existe qu'avec au moins une story. Si Instagram sur ordinateur bloque, le faire sur téléphone.
 
 ## 4. Annoncer le compte
 

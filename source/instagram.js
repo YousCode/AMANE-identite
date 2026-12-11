@@ -72,15 +72,31 @@ const avatarLogo = page(`<div class="f"><div style="width:860px;height:645px;mar
 const avatar = page(`<div class="f"><div style="width:590px;height:678px;margin-top:-6px">${petit(C.pierre)}</div></div>`);
 
 // ---------- Couvertures « à la une », 1080 × 1920 (seul le cercle central est vu) ----------
-const cover = (inner) => page(`<div class="f" style="background:${C.bx} url(${MOTIF}) center/300px"><div style="width:720px;height:720px;border-radius:50%;background:${C.bx};display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(239,231,218,.35)">${inner}</div></div>`);
-const letter = (l) => `<div class="t" style="font-size:340px;color:${C.pierre};margin-top:-30px">${l}</div>`;
-const covers = [
-  ['a-la-une-1-maison', cover(`<div style="width:300px;height:345px">${SVG('amane-monogramme-pierre.svg')}</div>`)],
-  ['a-la-une-2-voitures', cover(letter('V'))],
-  ['a-la-une-3-chauffeurs', cover(letter('C'))],
-  ['a-la-une-4-sejours', cover(letter('S'))],
-  ['a-la-une-5-demande', cover(`<div style="width:400px;height:400px">${SVG('amane-sceau-pierre.svg')}</div>`)],
+// Bulles = la zone vue est le carré central (1080 × 1080) recadré en cercle, affiché ~66 px.
+// Pictogrammes au trait, épaisseur calée sur la coupe petite taille du monogramme : lisibles à 56–66 px.
+const ICO = {
+  voitures: '<path d="M7 63 V55 Q8 50 16 49 L29 47 Q37 38 47 37 H63 Q71 38 79 47 L88 49 Q93 51 93 56 V63"/><path d="M33 47 H75"/><path d="M33 63 H67 M7 63 H18 M82 63 H93"/><circle cx="25.5" cy="63.5" r="7.5"/><circle cx="74.5" cy="63.5" r="7.5"/>',
+  chauffeur: '<circle cx="50" cy="50" r="33"/><circle cx="50" cy="52" r="8"/><path d="M17.5 46 Q50 36 82.5 46"/><path d="M42 54 L22 64 M58 54 L78 64 M50 60 V83"/>',
+  van: '<path d="M8 65 V39 Q8 31 16 31 H68 Q74 31 78 36 L91 52 V65"/><path d="M8 47 H86"/><path d="M40 31 V47 M62 31 V47"/><path d="M34 65 H66 M8 65 H18 M83 65 H91"/><circle cx="26" cy="65.5" r="7.5"/><circle cx="75" cy="65.5" r="7.5"/>',
+  shopping: '<path d="M22 37 H78 L82 85 H18 Z"/><path d="M37 46 V30 Q37 17 50 17 Q63 17 63 30 V46"/>',
+  sejours: '<circle cx="30" cy="50" r="15"/><circle cx="30" cy="50" r="5"/><path d="M45 50 H88 M76 50 V61 M86 50 V58"/>',
+  conciergerie: '<path d="M18 68 Q18 37 50 37 Q82 37 82 68 Z"/><path d="M11 76 H89"/><path d="M50 37 V30 M43 28 H57"/><path d="M33 56 Q36 47 44 44"/>',
+  demande: '<path d="M14 29 H86 V75 H14 Z"/><path d="M14 29 L50 56 L86 29"/><circle cx="50" cy="56" r="8" fill="currentColor"/>',
+};
+const pictogram = (k) => `<svg viewBox="0 0 100 100" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" style="color:${C.pierre}">${ICO[k]}</svg>`;
+// Fond bordeaux plein (couleur maîtresse), filet pierre à l'intérieur du cercle visible.
+const cover = (inner, size = 470) => page(`<div class="f" style="background:${C.bx}"><div style="position:absolute;left:50%;top:50%;width:930px;height:930px;margin:-465px 0 0 -465px;border-radius:50%;box-shadow:inset 0 0 0 5px rgba(239,231,218,.55)"></div><div style="width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center">${inner}</div></div>`);
+const HL = [
+  ['maison', 'Maison', cover(`<div style="width:400px;height:460px">${petit(C.pierre)}</div>`, 480)],
+  ['voitures', 'Voitures', cover(pictogram('voitures'), 590)],
+  ['chauffeur', 'Chauffeur', cover(pictogram('chauffeur'))],
+  ['van-vip', 'Van VIP', cover(pictogram('van'), 570)],
+  ['shopping', 'Shopping', cover(pictogram('shopping'))],
+  ['sejours', 'Séjours', cover(pictogram('sejours'), 590)],
+  ['conciergerie', 'Conciergerie', cover(pictogram('conciergerie'))],
+  ['demande', 'Demande', cover(pictogram('demande'))],
 ];
+const covers = HL.map(([k, , h], i) => [`a-la-une-${i + 1}-${k}`, h]);
 
 // ---------- Stories, 1080 × 1920 (texte hors des 250 px du haut et du bas) ----------
 const stories = [
@@ -125,12 +141,12 @@ const annonces = [['annonce-instagram-story', annonce(1920), 1080, 1920], ['anno
   // Aperçu du profil : la grille telle qu'elle apparaîtra (dernier publié en haut à gauche)
   const order = posts.map(([n]) => n).reverse();
   const cells = order.map((n) => `<div style="aspect-ratio:3/4;background:url(${b64(path.join(OUT, 'posts', n + '.jpg'), 'image/jpeg')}) center/cover"></div>`).join('');
-  const hl = covers.map(([n], i) => `<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:96px;height:96px;border-radius:50%;padding:3px;box-shadow:0 0 0 1px #ccc"><div style="width:100%;height:100%;border-radius:50%;background:url(${b64(path.join(OUT, 'a-la-une', n + '.jpg'), 'image/jpeg')}) center/150%"></div></div><div style="font:13px system-ui">${['Maison', 'Voitures', 'Chauffeurs', 'Séjours', 'Demande'][i]}</div></div>`).join('');
+  const hl = covers.map(([n], i) => `<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:96px;height:96px;border-radius:50%;padding:3px;box-shadow:0 0 0 1px #ccc"><div style="width:100%;height:100%;border-radius:50%;background:url(${b64(path.join(OUT, 'a-la-une', n + '.jpg'), 'image/jpeg')}) center/100% auto"></div></div><div style="font:13px system-ui">${HL[i][1]}</div></div>`).join('');
   const prev = `<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff;font-family:system-ui;color:#000}</style></head><body><div style="width:600px;padding:28px 0 0">
    <div style="display:flex;gap:28px;align-items:center;padding:0 20px"><div style="width:110px;height:110px;border-radius:50%;background:url(${b64(path.join(OUT, 'photo-de-profil.jpg'), 'image/jpeg')}) center/cover"></div>
    <div><div style="font-size:20px;font-weight:600">amane.agency</div><div style="display:flex;gap:22px;margin-top:10px;font-size:14px"><span><b>9</b> publications</span><span><b>0</b> followers</span></div></div></div>
    <div style="padding:16px 20px 0;font-size:14px;line-height:1.4"><b>Amane · Conciergerie Paris</b><br><span style="color:#737373">Service de conciergerie</span><br>Voitures d'exception, chauffeurs, séjours.<br>Un seul interlocuteur, à toute heure.<br>Sur rendez-vous · Paris XVI · FR EN ES AR<br><span style="color:#00376b">amane.paris</span></div>
-   <div style="display:flex;gap:18px;padding:22px 20px">${hl}</div>
+   <div style="display:flex;gap:18px;padding:22px 20px;overflow:hidden">${hl}</div>
    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px">${cells}</div></div></body></html>`;
   const p = await b.newPage({ viewport: { width: 600, height: 400 }, deviceScaleFactor: 2 });
   await p.setContent(prev, { waitUntil: 'load' });
