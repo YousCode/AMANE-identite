@@ -17,7 +17,7 @@ Tout est prêt à être mis en ligne. Fichiers régénérés par `source/instagr
 | Bouton de contact | WhatsApp : 06 63 28 99 18 |
 | Afficher la catégorie sur le profil | oui |
 
-Bio (126 caractères, maximum 150) :
+Bio (122 caractères, maximum 150) :
 
 ```
 Voitures d'exception, chauffeurs, séjours.
