@@ -78,6 +78,52 @@ const slides = [
   ['billetterie-2-liga-serie-a', page(`<div class="t">LaLiga <em>&amp;</em> Serie A</div><div class="k">Billetterie · Espagne · Italie</div>`, LIGUES['liga-serie-a'].map((l) => ligue(l)).join(''))],
 ];
 
+// ---------- Une story par match (formules disponibles uniquement) ----------
+const CSS1 = `
+@font-face{font-family:Bodoni;src:url(${F('bodoni-moda', 'bodoni-moda-latin-400-normal.woff2')})}
+@font-face{font-family:Bodoni;font-style:italic;src:url(${F('bodoni-moda', 'bodoni-moda-latin-400-italic.woff2')})}
+@font-face{font-family:Jost;font-weight:400;src:url(${F('jost', 'jost-latin-400-normal.woff2')})}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:${C.bx} url(${MOTIF}) center/360px;color:${C.pierre};font-family:Jost}
+.card{position:absolute;left:60px;right:60px;top:210px;bottom:210px;background:${C.bx};box-shadow:0 0 0 2px rgba(239,231,218,.3);padding:64px 70px 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.k{text-transform:uppercase;letter-spacing:.36em;font-size:22px;opacity:.8}
+.lig{font-family:Bodoni;font-style:italic;font-size:46px;color:${C.or};margin:26px 0 0}
+.eq{font-family:Bodoni;font-size:var(--fs);line-height:1.02;margin-top:46px}
+.vs{font-family:Bodoni;font-style:italic;font-size:44px;opacity:.7;margin:14px 0}
+.mid{flex:1;width:100%;display:flex;flex-direction:column;justify-content:center}
+.rows{width:100%;margin-top:60px;border-top:1px solid rgba(239,231,218,.35)}
+.r{display:flex;justify-content:space-between;align-items:center;padding:20px 6px;border-bottom:1px solid rgba(239,231,218,.2)}
+.r span{font-size:24px;letter-spacing:.24em;text-transform:uppercase;opacity:.85;text-align:left}
+.dense .rows{margin-top:40px}.dense .r{padding:13px 6px}.dense .eq{font-size:80px!important}.dense .vs{margin:8px 0}
+.r b{font-family:Bodoni;font-weight:400;font-size:60px;white-space:nowrap}
+.r i{font-family:Jost;font-style:normal;font-size:22px;opacity:.7;letter-spacing:.04em;margin-left:6px}
+.foot{padding:36px 0 46px}
+.foot .t{font-family:Bodoni;font-size:44px;margin-bottom:18px}
+.foot .k{font-size:22px;letter-spacing:.2em;opacity:.95}
+.foot .s{font-size:19px;opacity:.6;margin-top:14px;letter-spacing:.04em}
+`;
+const LAB = ['1 place', '2 places', '3 places', '4 places'];
+const rowsOf = (p) => p.flatMap((v, i) => v == null ? []
+  : Array.isArray(v) ? [[LAB[i], v[0]], [LAB[i] + '<br>mieux placées', v[1]]] : [[LAB[i], v]]);
+const unMatch = (ligue, [n, ...p]) => {
+  const [a, b] = n.split(' – ');
+  const rs = rowsOf(p);
+  const fs = Math.max(a.length, b.length) > 14 ? 80 : 92;
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${CSS1}</style></head><body class="${rs.length > 4 ? 'dense' : ''}"><div class="card">
+  <div style="width:56px;height:64px;margin-bottom:26px">${SVG('amane-monogramme-pierre.svg')}</div>
+  <div class="k">Ce week-end · places disponibles</div>
+  <div class="lig">${ligue}</div>
+  <div class="mid"><div class="eq" style="--fs:${fs}px;margin-top:0">${a}</div><div class="vs">contre</div><div class="eq" style="--fs:${fs}px;margin-top:0">${b}</div>
+  <div class="rows">${rs.map(([l, v]) => `<div class="r"><span>${l}</span><b>${v} €<i>/ place</i></b></div>`).join('')}</div></div>
+  <div class="foot"><div class="t">Réservez <em>par message.</em></div>
+  <div class="k">WhatsApp +33 6 63 28 99 18</div>
+  <div class="s">Places côte à côte · sous réserve de disponibilité</div></div></div></body></html>`;
+};
+const toutes = [pl, ...LIGUES['liga-serie-a']];
+const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+let k = 0;
+for (const l of toutes) for (const m of l.matchs) slides.push([`match-${String(++k).padStart(2, '0')}-${slug(m[0])}`, unMatch(l.titre, m)]);
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch({ executablePath: process.env.CHROME || undefined });
