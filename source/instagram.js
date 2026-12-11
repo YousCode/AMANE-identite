@@ -52,6 +52,8 @@ const posts = [
 ];
 
 // ---------- Photo de profil, 1080 × 1080 (Instagram la recadre en cercle) ----------
+// Variante : logo principal (arche + AMANE). Le nom devient minuscule dans le cercle : à garder en second choix.
+const avatarLogo = page(`<div class="f"><div style="width:860px;height:645px;margin-top:-10px">${SVG('amane-logo-principal-pierre.svg')}</div></div>`);
 const avatar = page(`<div class="f"><div style="width:470px;height:540px;margin-top:-20px">${SVG('amane-monogramme-pierre.svg')}</div></div>`);
 
 // ---------- Couvertures « à la une », 1080 × 1920 (seul le cercle central est vu) ----------
@@ -98,6 +100,7 @@ const annonces = [['annonce-instagram-story', annonce(1920), 1080, 1920], ['anno
     await p.close();
   };
   await shot(avatar, path.join(OUT, 'photo-de-profil.jpg'), 1080, 1080);
+  await shot(avatarLogo, path.join(OUT, 'photo-de-profil-variante-logo-complet.jpg'), 1080, 1080);
   for (const [n, h] of posts) await shot(h, path.join(OUT, 'posts', n + '.jpg'), 1080, 1440);
   for (const [n, h] of covers) await shot(h, path.join(OUT, 'a-la-une', n + '.jpg'), 1080, 1920);
   for (const [n, h] of stories) await shot(h, path.join(OUT, 'stories', n + '.jpg'), 1080, 1920);
