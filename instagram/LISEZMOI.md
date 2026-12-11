@@ -72,15 +72,17 @@ Pour chaque bulle : publier d'abord une story, puis profil → **+** (Nouveau) �
 | Ordre affiché | Titre | Couverture | Contenu de départ |
 |---|---|---|---|
 | 1 | Amane | `a-la-une/a-la-une-1-amane.jpg` | `annonce/annonce-instagram-story.jpg`, post 03 partagé |
-| 2 | Cars | `a-la-une/a-la-une-2-cars.jpg` | post 06 partagé, photos de berline, SUV, supercar (`site/public/img/fleet-*.jpg`) |
+| 2 | Cars | `a-la-une/a-la-une-2-cars.jpg` | post 06 partagé en story |
 | 3 | Chauffeur | `a-la-une/a-la-une-3-chauffeur.jpg` | `stories/story-2-23h.jpg` |
-| 4 | VIP Van | `a-la-une/a-la-une-4-vip-van.jpg` | `site/public/img/fleet-classev.jpg` |
-| 5 | Shopping | `a-la-une/a-la-une-5-shopping.jpg` | `references/boucles/shopping-fin.jpg` |
-| 6 | Stays | `a-la-une/a-la-une-6-stays.jpg` | post 08 partagé |
-| 7 | Concierge | `a-la-une/a-la-une-7-concierge.jpg` | post 02 partagé (tables, palaces, billets) |
+| 4 | VIP Van | `a-la-une/a-la-une-4-vip-van.jpg` | `stories/story-3-vip-van.jpg` |
+| 5 | Shopping | `a-la-une/a-la-une-5-shopping.jpg` | `stories/story-4-shopping.jpg` |
+| 6 | Stays | `a-la-une/a-la-une-6-stays.jpg` | `stories/story-5-stays.jpg` |
+| 7 | Concierge | `a-la-une/a-la-une-7-concierge.jpg` | `stories/story-6-concierge.jpg` |
 | 8 | Contact | `a-la-une/a-la-une-8-contact.jpg` | `stories/story-1-demande.jpg` + sticker **Lien** vers amane.paris |
 
-Une bulle n'existe qu'avec au moins une story.
+Une bulle n'existe qu'avec au moins une story. Chaque story de départ est au format 1080 × 1920, texte hors des zones cachées.
+
+Pas-à-pas sur téléphone, avec chaque image et un bouton « Copier » pour chaque légende : page privée « Mise en ligne @amane.agency » sur claude.ai (sources dans `source/maquettes/kit-telephone.html`).
 
 ## 4. Publier pour le plus beau rendu
 

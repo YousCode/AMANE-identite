@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mise en ligne @amane.agency</title>
+<meta name="claude:search" content="Pas-à-pas pour mettre en ligne un compte Instagram depuis un téléphone : photo de profil, bio, neuf posts dans l'ordre, huit bulles à la une avec leurs couvertures. Chaque image s'enregistre d'un appui long et chaque légende se copie d'un bouton. Les étapes se cochent au fil de la publication, sur un fond bordeaux et pierre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F1E8,#1a0a0e);--card:light-dark(#fff,#2a1016);--ink:light-dark(#15110F,#EFE7DA);--mute:light-dark(#6b5f58,#b9a99c);--bx:#5B1622;--lie:#3B0C15;--pierre:#EFE7DA;--line:light-dark(#e4dacb,#4a2029)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+header{background:var(--bx);color:var(--pierre);padding:28px 18px 26px}
+header .in{max-width:760px;margin:auto;display:flex;gap:18px;align-items:center}
+header img{width:76px;height:76px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(239,231,218,.25)}
+header h1{font-size:clamp(26px,6.5vw,38px)}
+header p{margin:6px 0 0;opacity:.85}
+.bar{height:6px;background:var(--lie)}.bar i{display:block;height:100%;background:#B8955C;width:0;transition:width .3s}
+nav{position:sticky;top:0;z-index:5;background:var(--lie);display:flex;overflow-x:auto;gap:4px;padding:8px 12px}
+nav a{flex:none;color:var(--pierre);text-decoration:none;padding:8px 12px;border-radius:20px;font-size:15px}
+nav a:focus-visible,button:focus-visible{outline:2px solid #B8955C;outline-offset:2px}
+main{max-width:760px;margin:auto;padding:8px 14px 60px}
+section{padding-top:30px;scroll-margin-top:56px}
+h2{font-size:32px;margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;display:grid;gap:12px}
+.card.done{opacity:.55}
+.top{display:flex;gap:12px;align-items:center}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--bx);color:var(--pierre);display:grid;place-items:center;font-family:'Bodoni Moda',serif;font-size:19px}
+.top h3{font-size:22px;flex:1}
+label.ck{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute);cursor:pointer;min-height:44px}
+label.ck input{width:24px;height:24px;accent-color:var(--bx)}
+.pics{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.pics figure{margin:0;flex:none;scroll-snap-align:start;width:min(62vw,300px)}
+.pics img{width:100%;display:block;border-radius:8px;border:1px solid var(--line);-webkit-touch-callout:default}
+.pics img.round{border-radius:50%}
+.pics.duo{overflow:visible;align-items:center}.pics.duo figure{width:calc(50% - 5px)}
+.pics figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.txt{white-space:pre-wrap;font-family:Jost,system-ui,sans-serif;background:light-dark(#F6F1E8,#1a0a0e);border-radius:8px;padding:12px;font-size:15px;margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:500 15px Jost,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--bx);color:var(--pierre);cursor:pointer}
+button.ok{background:#2f6b45}
+ol.steps{margin:0;padding-left:20px}ol.steps li{margin:4px 0}
+.tip{border-left:3px solid var(--bx);padding:4px 0 4px 12px;margin:10px 0;color:var(--ink)}
+.kv{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:6px 10px;align-items:center}
+.kv b{font-weight:500;color:var(--mute);font-size:14px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in"><img src="img/profil.jpg" alt="Photo de profil Amane"><div><h1>Mise en ligne de @amane.agency</h1><p>Profil, 9 posts, 8 bulles. Suis les étapes dans l'ordre et coche au fur et à mesure.</p></div></div></header>
+<div class="bar"><i id="prog"></i></div>
+<nav class="scroll"><a href="#avant">0 · Avant</a><a href="#profil">1 · Profil</a><a href="#posts">2 · Posts</a><a href="#bulles">3 · Bulles</a><a href="#annonce">4 · Annoncer</a></nav>
+<main>
+
+<section id="avant">
+<h2>Avant de commencer</h2>
+<p class="lead">Cinq minutes, pour que les photos restent nettes.</p>
+<div class="card" data-id="avant">
+<ol class="steps">
+<li><b>Enregistre les images</b> : sur cette page, garde le doigt appuyé sur une image, puis touche <b>Enregistrer dans Photos</b>. Si le menu n'apparaît pas, ouvre la page dans Safari ou Chrome (bouton de partage, puis Ouvrir dans le navigateur), ou utilise le fichier zip envoyé dans la conversation.</li>
+<li>Instagram → <b>Paramètres → Utilisation des données et qualité des médias</b> → active <b>Importer en qualité maximale</b>.</li>
+<li>Connecte-toi au <b>Wi-Fi</b>.</li>
+<li>Ne fais jamais passer les images par WhatsApp : il les compresse.</li>
+</ol>
+<label class="ck"><input type="checkbox"> Fait</label>
+</div>
+</section>
+
+<section id="profil">
+<h2>1 · Le profil</h2>
+<p class="lead">Profil → Modifier le profil. Chaque texte se copie d'un bouton.</p>
+<div id="profilList"></div>
+</section>
+
+<section id="posts">
+<h2>2 · Les 9 posts</h2>
+<p class="lead">Publie dans l'ordre, de 01 à 09, le même jour et à la suite. Le 09 finira en haut à gauche de la grille.</p>
+<div class="tip">À chaque post : touche <b>+</b> → Publication → choisis l'image → touche l'icône de recadrage en bas à gauche et choisis <b>Original</b> (sinon Instagram coupe en carré) → <b>pas de filtre</b> → Suivant → colle la légende → Lieu : <b>Paris, France</b> → Partager.</div>
+<div id="postList"></div>
+</section>
+
+<section id="bulles">
+<h2>3 · Les 8 bulles</h2>
+<p class="lead">Une bulle n'existe qu'avec au moins une story. Crée-les dans cet ordre, de Contact jusqu'à Amane : la dernière créée se place à gauche, Amane finit donc en premier.</p>
+<div class="tip">Pour chaque bulle :
+<ol class="steps">
+<li>Publie la story : <b>+</b> → Story → choisis l'image → sans zoomer → <b>Votre story</b>.</li>
+<li>Va sur ton profil → touche <b>+ Nouveau</b> sous la bio → coche cette story → Suivant.</li>
+<li>Tape le nom de la bulle → <b>Modifier la couverture</b> → icône galerie → choisis la couverture ronde → ne zoome pas → OK → Ajouter.</li>
+</ol></div>
+<div id="bulleList"></div>
+</section>
+
+<section id="annonce">
+<h2>4 · Annoncer le compte</h2>
+<p class="lead">Seulement quand les 9 posts et les 8 bulles sont en ligne.</p>
+<div id="annList"></div>
+</section>
+</main>
+<footer>Amane · Conciergerie privée · Paris</footer>
+
+<script>
+{
+const H = '#parisconcierge #luxuryconcierge #parischauffeur #conciergerieparis #paris';
+const profil = [
+  {t:'Photo de profil', pics:[['profil.jpg','Photo de profil',1]], steps:'Modifier la photo → Choisir dans la galerie → ne zoome pas, le logo est déjà centré pour le cercle.'},
+  {t:'Nom d\'utilisateur et nom', kv:[['Utilisateur','amane.agency'],['Nom','Amane · Paris Concierge']]},
+  {t:'Bio', copy:'Private concierge in Paris · Conciergerie privée\nCars, chauffeurs, stays. One contact, day and night.\nBy appointment · EN FR ES AR'},
+  {t:'Lien', steps:'Liens → Ajouter un lien externe → colle l\'adresse ci-dessous, titre : Amane.', copy:'https://amane.paris'},
+  {t:'Compte professionnel', steps:'Paramètres → Type de compte et outils → Passer à un compte professionnel → Entreprise → catégorie Service de conciergerie → affiche la catégorie sur le profil.'},
+  {t:'Bouton WhatsApp', steps:'Modifier le profil → Options de contact → WhatsApp → entre le numéro et valide le code reçu.', copy:'+33 6 63 28 99 18'},
+];
+const P = [
+  ['01-sur-rendez-vous','Sur rendez-vous',"Sur rendez-vous. Écrivez-nous l'occasion, la date, le nombre de personnes : une seule personne vous répond et vous suit jusqu'au bout. WhatsApp +33 6 63 28 99 18 · lien en bio.","By appointment. Tell us the occasion, the date, how many guests: one person answers and stays with you until the end. WhatsApp +33 6 63 28 99 18 · link in bio."],
+  ['02-photo-salon-prive','Salon privé',"Une table que l'on n'obtient pas en appelant. Restaurants, salons privés, réservations difficiles : demandez, nous trouvons la porte.","A table you won't get by calling. Restaurants, private rooms, hard-to-get reservations: ask, we find the door."],
+  ['03-toutes-les-portes','Toutes les portes',"Toutes les portes de Paris. Une seule clé. Amane, conciergerie privée : voitures d'exception, chauffeurs, séjours sur mesure.","Every door in Paris. One key. Amane, private concierge: exceptional cars, chauffeurs, tailor-made stays."],
+  ['04-photo-23h','23 h',"23 h, la portière s'ouvre. Chauffeurs professionnels, discrets et ponctuels, pour une soirée ou une semaine. Français · anglais · arabe.","11 pm, the door opens. Professional chauffeurs, discreet and on time, for one evening or a whole week. French · English · Arabic."],
+  ['05-sceau','Le sceau',"Chaque remise est scellée. Le sceau d'Amane ferme les enveloppes que nous remettons à nos clients : la clé, le programme, les adresses.","Every handover is sealed. The Amane seal closes the envelopes we hand to our clients: the key, the schedule, the addresses."],
+  ['06-photo-remise-de-cle','Remise de clé',"La remise des clés. Berlines, SUV, supercars : livrés à votre adresse, avec ou sans chauffeur. Nous ne publions pas de catalogue, nous choisissons pour l'occasion.","The key handover. Sedans, SUVs, supercars: delivered to your door, with or without a chauffeur. No catalogue: we choose for the occasion."],
+  ['07-certaines-portes','Certaines portes',"Certaines portes ne s'ouvrent qu'une fois. Une soirée, un anniversaire, une arrivée à Paris : dites-nous l'occasion, nous composons le reste.","Some doors only open once. An evening, a birthday, an arrival in Paris: tell us the occasion, we arrange the rest."],
+  ['08-photo-fenetre-sur-paris','Fenêtre sur Paris',"Un séjour clé en main : la voiture, le chauffeur, les tables, les adresses. Vous arrivez, tout est prêt.","A turnkey stay: the car, the chauffeur, the tables, the addresses. You arrive, everything is ready."],
+  ['09-monogramme','Monogramme',"Amane. Conciergerie privée, Paris. Toutes les portes de Paris.","Amane. Private concierge, Paris. Every door in Paris."],
+];
+const B = [
+  ['Contact','a-la-une-8-contact','story-1-demande','Avant de publier la story : touche l\'icône sticker → <b>Lien</b> → colle https://amane.paris → place le sticker au centre, un peu au-dessus du bas.'],
+  ['Concierge','a-la-une-7-concierge','story-6-concierge',''],
+  ['Stays','a-la-une-6-stays','story-5-stays',''],
+  ['Shopping','a-la-une-5-shopping','story-4-shopping',''],
+  ['VIP Van','a-la-une-4-vip-van','story-3-vip-van',''],
+  ['Chauffeur','a-la-une-3-chauffeur','story-2-23h',''],
+  ['Cars','a-la-une-2-cars',null,'Story : ouvre ton post <b>06 · Remise de clé</b> → avion en papier → <b>Ajouter le post à votre story</b> → Votre story.'],
+  ['Amane','a-la-une-1-amane','annonce-instagram-story','C\'est la dernière : elle se place tout à gauche.'],
+];
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let n = 0;
+const fig = ([f,cap,round]) => `<figure><img src="img/${f}" alt="${esc(cap)}" class="${round?'round':''}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`;
+const copyBlock = (txt,lab='Copier') => `<pre class="txt">${esc(txt)}</pre><div class="row"><button data-copy="${esc(txt)}">${lab}</button></div>`;
+const card = (id, num, title, inner) => `<div class="card" data-id="${id}"><div class="top"><span class="num">${num}</span><h3>${esc(title)}</h3></div>${inner}<label class="ck"><input type="checkbox"> Fait</label></div>`;
+
+document.getElementById('profilList').innerHTML = profil.map((p,i)=>card('profil'+i, i+1, p.t,
+  (p.pics?`<div class="pics">${p.pics.map(fig).join('')}</div>`:'') +
+  (p.steps?`<div>${esc(p.steps)}</div>`:'') +
+  (p.kv?`<div class="kv">${p.kv.map(([k,v])=>`<b>${esc(k)}</b><span class="row"><span>${esc(v)}</span><button data-copy="${esc(v)}">Copier</button></span>`).join('')}</div>`:'') +
+  (p.copy?copyBlock(p.copy):''))).join('');
+
+document.getElementById('postList').innerHTML = P.map(([f,t,fr,en],i)=>card('post'+i, String(i+1).padStart(2,'0'), t,
+  `<div class="pics">${fig([f+'.jpg','Post '+String(i+1).padStart(2,'0')])}</div>` + copyBlock(fr+'\n\n'+en+'\n\n'+H,'Copier la légende'))).join('');
+
+document.getElementById('bulleList').innerHTML = B.map(([name,cov,story,note],i)=>card('bulle'+i, i+1, name,
+  `<div class="pics duo">${story?fig([story+'.jpg','1. Story à publier']):''}${fig([cov+'.jpg','2. Couverture de la bulle',1])}</div>` +
+  (note?`<div>${note}</div>`:'') +
+  `<div class="kv"><b>Nom de la bulle</b><span class="row"><span>${esc(name)}</span><button data-copy="${esc(name)}">Copier</button></span></div>`)).join('');
+
+document.getElementById('annList').innerHTML =
+  card('ann0', 1, 'Statut WhatsApp et clients', `<div class="pics">${fig(['annonce-instagram-story.jpg','Format story'])}${fig(['annonce-instagram-carre.jpg','Format carré'])}</div><div>Publie le format story en statut WhatsApp et envoie le carré à tes clients avec ce message :</div>` + copyBlock("Amane est maintenant sur Instagram : @amane.agency\nhttps://instagram.com/amane.agency")) +
+  card('ann1', 2, 'Sur le site', `<div>Ajoute le lien Instagram dans le pied de page de amane.paris.</div>` + copyBlock('https://instagram.com/amane.agency'));
+
+// Copie
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-copy]'); if (!b) return;
+  const t = b.dataset.copy, lab = b.textContent;
+  let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (_) {
+    const pre = b.closest('.card').querySelector('pre');
+    if (pre) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  }
+  b.textContent = ok ? 'Copié ✓' : 'Texte sélectionné : copie-le';
+  b.classList.toggle('ok', ok);
+  setTimeout(() => { b.textContent = lab; b.classList.remove('ok'); }, 1800);
+});
+
+// Cases cochées, gardées sur ce téléphone
+const KEY = 'amane-ig-fait';
+let done = {}; try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) {}
+const cards = [...document.querySelectorAll('.card[data-id]')];
+const prog = document.getElementById('prog');
+const sync = () => { const c = cards.filter(x => done[x.dataset.id]).length; prog.style.width = (100 * c / cards.length) + '%'; };
+for (const c of cards) {
+  const box = c.querySelector('.ck input');
+  box.checked = !!done[c.dataset.id]; c.classList.toggle('done', box.checked);
+  box.addEventListener('change', () => { done[c.dataset.id] = box.checked; c.classList.toggle('done', box.checked); try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (_) {} sync(); });
+}
+sync();
+}
+</script>
+</body>
+</html>

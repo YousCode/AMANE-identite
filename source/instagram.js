@@ -114,6 +114,7 @@ const HL = [
 ];
 const covers = HL.map(([k, , h], i) => [`a-la-une-${i + 1}-${k}`, h]);
 
+const storyPhoto = (src, pos, txt) => page(`<div class="f ph grain" style="background-image:url(${IMG(src)});background-position:${pos}"><div style="position:absolute;inset:auto 0 0 0;height:1000px;background:linear-gradient(transparent,rgba(21,17,15,.45) 45%,rgba(21,17,15,.78))"></div><div style="position:absolute;left:0;right:0;bottom:410px;display:flex;flex-direction:column;align-items:center"><div class="t" style="font-size:74px;color:${C.pierre};text-shadow:0 2px 30px rgba(0,0,0,.6)">${txt}</div></div>${foot(C.pierre, 'Amane · Paris', 255)}</div>`);
 // ---------- Stories, 1080 × 1920 (texte hors des 250 px du haut et du bas) ----------
 const stories = [
   ['story-1-demande', page(`<div class="f" style="background:${C.bx} url(${MOTIF}) center/360px"><div style="background:${C.bx};padding:110px 80px;width:860px;display:flex;flex-direction:column;align-items:center;box-shadow:0 0 0 2px rgba(239,231,218,.3)">
@@ -122,6 +123,13 @@ const stories = [
     <div class="k" style="font-size:30px;color:${C.pierre};letter-spacing:.24em">WhatsApp 06 63 28 99 18</div>
     <div class="k" style="font-size:26px;color:${C.pierre};opacity:.75;margin-top:26px">amane.paris · @amane.agency</div></div></div>`)],
   ['story-2-23h', page(`<div class="f ph grain" style="background-image:url(${IMG('references/boucles/m-chauffeur-fin.jpg')});background-position:center"><div style="position:absolute;left:0;right:0;bottom:520px;display:flex;flex-direction:column;align-items:center"><div class="t" style="font-size:74px;color:${C.pierre};text-shadow:0 2px 30px rgba(0,0,0,.6)">Une voiture vous attend,<br><em>à vingt-trois heures.</em></div></div>${foot(C.pierre, 'Amane · Paris', 270)}</div>`)],
+  ['story-3-vip-van', storyPhoto('references/boucles/m-van-fin.jpg', 'center', 'Toute la famille,<br><em>une seule voiture.</em>')],
+  ['story-4-shopping', page(`<div class="f" style="background:${C.bx} url(${MOTIF}) center/360px"><div style="background:${C.bx};padding:70px 50px 90px;width:960px;display:flex;flex-direction:column;align-items:center;box-shadow:0 0 0 2px rgba(239,231,218,.3)">
+    <div style="width:860px;height:486px;background:url(${IMG('references/boucles/shopping-fin.jpg')}) center/cover"></div>
+    <div class="t" style="font-size:72px;color:${C.pierre};margin:70px 0 50px">Le chauffeur attend,<br><em>les sacs suivent.</em></div>
+    <div class="k" style="font-size:22px;color:${C.pierre};opacity:.75">Shopping accompagné · Paris</div></div></div>`)],
+  ['story-5-stays', storyPhoto('references/boucles/m-appartement-fin.jpg', 'center', 'Vous arrivez,<br><em>tout est prêt.</em>')],
+  ['story-6-concierge', storyPhoto('references/boucles/m-table-fin.jpg', 'center', 'Une table<br><em>qui ne se réserve pas.</em>')],
 ];
 
 // ---------- Annonce du compte : logo Amane + glyphe Instagram (à partager sur WhatsApp, site, e-mail) ----------
