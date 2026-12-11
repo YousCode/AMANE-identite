@@ -75,6 +75,16 @@ const stories = [
   ['story-2-23h', page(`<div class="f ph grain" style="background-image:url(${IMG('references/boucles/m-chauffeur-fin.jpg')});background-position:center"><div style="position:absolute;left:0;right:0;bottom:520px;display:flex;flex-direction:column;align-items:center"><div class="t" style="font-size:74px;color:${C.pierre};text-shadow:0 2px 30px rgba(0,0,0,.6)">Une voiture vous attend,<br><em>à vingt-trois heures.</em></div></div>${foot(C.pierre, 'Amane · Paris', 270)}</div>`)],
 ];
 
+// ---------- Annonce du compte : logo Amane + glyphe Instagram (à partager sur WhatsApp, site, e-mail) ----------
+// Glyphe Instagram en blanc uni, sans déformation (règles de marque de Meta : noir, blanc ou dégradé officiel).
+const IG = `<svg viewBox="0 0 100 100" width="100%" height="100%" fill="none" stroke="#FFFFFF" stroke-width="8"><rect x="6" y="6" width="88" height="88" rx="26"/><circle cx="50" cy="50" r="21"/><circle cx="75.5" cy="24.5" r="5.2" fill="#FFFFFF" stroke="none"/></svg>`;
+const annonce = (h) => page(`<div class="f" style="background:${C.bx} url(${MOTIF}) center/360px"><div style="background:${C.bx};width:860px;padding:${h > 1500 ? 120 : 80}px 70px;display:flex;flex-direction:column;align-items:center;box-shadow:0 0 0 2px rgba(239,231,218,.3)">
+  <div style="width:${h > 1500 ? 230 : 170}px;height:${h > 1500 ? 265 : 196}px">${SVG('amane-monogramme-pierre.svg')}</div>
+  <div class="t" style="font-size:${h > 1500 ? 84 : 66}px;color:${C.pierre};margin:${h > 1500 ? 70 : 44}px 0 ${h > 1500 ? 60 : 40}px">Amane est <em>sur Instagram.</em></div>
+  <div style="display:flex;align-items:center;gap:30px"><div style="width:${h > 1500 ? 84 : 70}px;height:${h > 1500 ? 84 : 70}px">${IG}</div><div style="font-family:Jost;font-weight:400;font-size:${h > 1500 ? 54 : 46}px;color:#FFFFFF;letter-spacing:.04em">@amane.agency</div></div>
+  <div class="k" style="font-size:22px;color:${C.pierre};opacity:.7;margin-top:${h > 1500 ? 60 : 40}px">Conciergerie privée · Paris</div></div></div>`);
+const annonces = [['annonce-instagram-story', annonce(1920), 1080, 1920], ['annonce-instagram-carre', annonce(1080), 1080, 1080]];
+
 (async () => {
   fs.mkdirSync(path.join(OUT, 'posts'), { recursive: true });
   fs.mkdirSync(path.join(OUT, 'a-la-une'), { recursive: true });
@@ -91,6 +101,8 @@ const stories = [
   for (const [n, h] of posts) await shot(h, path.join(OUT, 'posts', n + '.jpg'), 1080, 1440);
   for (const [n, h] of covers) await shot(h, path.join(OUT, 'a-la-une', n + '.jpg'), 1080, 1920);
   for (const [n, h] of stories) await shot(h, path.join(OUT, 'stories', n + '.jpg'), 1080, 1920);
+  fs.mkdirSync(path.join(OUT, 'annonce'), { recursive: true });
+  for (const [n, h, w, hh] of annonces) await shot(h, path.join(OUT, 'annonce', n + '.jpg'), w, hh);
 
   // Aperçu du profil : la grille telle qu'elle apparaîtra (dernier publié en haut à gauche)
   const order = posts.map(([n]) => n).reverse();

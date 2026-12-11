@@ -60,7 +60,16 @@ Pour chaque story à la une, publier d'abord une story, puis : profil → **+** 
 | Séjours | `a-la-une/a-la-une-4-sejours.jpg` | posts 08 et 02 partagés en story |
 | Demande | `a-la-une/a-la-une-5-demande.jpg` | `stories/story-1-demande.jpg` + sticker **Lien** vers amane.paris |
 
-## 4. Après la mise en ligne
+## 4. Annoncer le compte
+
+Logo Amane + logo Instagram + @amane.agency, à partager une fois le profil en ligne :
+
+- `annonce/annonce-instagram-story.jpg` (1080 × 1920) : statut WhatsApp, story, message aux clients.
+- `annonce/annonce-instagram-carre.jpg` (1080 × 1080) : WhatsApp, e-mail, site.
+
+Le logo Instagram reste en blanc uni et n'est pas déformé (règles de marque de Meta). Il n'est pas sur la photo de profil : à l'intérieur d'Instagram il ferait doublon et réduirait le monogramme, qui est déjà petit dans le cercle.
+
+## 5. Après la mise en ligne
 
 1. Mettre `https://instagram.com/amane.agency` dans le footer du site et sur la fiche Google Business Profile (même nom, même adresse, même téléphone : voir `sea/google-business-profile.md`).
 2. Relier le compte à une page Facebook (Paramètres → Centre de comptes) : indispensable pour les publicités et WhatsApp Business.
