@@ -153,7 +153,8 @@ const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().rep
 let k = 0;
 for (const l of toutes) for (const m of l.matchs) slides.push([`match-${String(++k).padStart(2, '0')}-${slug(m[0])}`, unMatch(l.titre, m)]);
 
-(async () => {
+module.exports = { LIGUES, CLUBS };
+if (require.main === module) (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch({ executablePath: process.env.CHROME || undefined });
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
