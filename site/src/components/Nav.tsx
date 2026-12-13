@@ -3,6 +3,7 @@ import { LANGS, LANG_META, type Dict, type Lang } from '../i18n';
 import { MarkA } from '../brand';
 import { WHATSAPP } from '../config';
 import { smooth, useScrollFrame } from '../ui';
+import { WaLogo } from './WaLogo';
 
 type Tone = 'dark' | 'bx' | 'page';
 
@@ -167,10 +168,7 @@ export function Nav({ d, lang }: { d: Dict; lang: Lang }) {
             aria-label={d.wa}
             tabIndex={fabOn ? 0 : -1}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-              <path d="M4.5 19.5l1.1-3.6A7.8 7.8 0 1 1 8.4 18.6z" strokeLinejoin="round" />
-            </svg>
-            <i aria-hidden="true" />
+            <WaLogo />
           </a>
         )}
       </div>

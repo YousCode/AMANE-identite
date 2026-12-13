@@ -5,7 +5,7 @@ import { asset } from '../config';
 import { Defile } from './Defile';
 
 /**
- * Le film du prologue : Paris, mené par le défilement (public/video/prologue*.mp4, scripts/encoder-defile.sh),
+ * Le film du prologue : la porte cochère d'un hôtel particulier, qui s'ouvre au fil du défilement (public/video/prologue*.mp4, scripts/encoder-defile.sh),
  * avec sa version cadrée en hauteur pour les téléphones tenus à la verticale (m-prologue).
  */
 const FILM = 'prologue';
@@ -13,14 +13,13 @@ const POSTER = asset(`img/${FILM}-poster.jpg`);
 const POSTER_PORTRAIT = asset(`img/m-${FILM}-poster.jpg`);
 /** Même règle que Defile.tsx pour choisir la version en hauteur (moins de 761 px de large, écran plus haut que large). */
 const EN_HAUTEUR = '(max-width: 760px) and (orientation: portrait)';
-/** La porte cochère refermée de l'épilogue. */
-const PORTE = asset('frames/f_001.jpg');
+/** L'épilogue montre la même porte, refermée : la première image du film du prologue. */
 /** Adoucissement « smootherstep » : le mouvement démarre et s'arrête sans à-coup. */
 const ease = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 
 /**
- * Prologue : « Arrive as a Guest. » Paris, un film qui avance au rythme du défilement du navigateur.
+ * Prologue : « Arrive as a Guest. » On s'avance vers une porte cochère, qui s'ouvre au rythme du défilement.
  * La section est plus haute que l'écran et son image reste collée à l'écran (position: sticky, natif :
  * rien n'est épinglé par script, le doigt garde la main). En descendant, le film avance (en remontant,
  * il recule), le texte s'efface, puis la ville se fond dans le papier de la maison.
@@ -96,14 +95,17 @@ export function Hero({ d }: { d: Dict }) {
 }
 
 /**
- * Épilogue : « Leave with a Story. » La porte, refermée, et la devise qui s'achève,
+ * Épilogue : « Leave with a Story. » La porte du prologue, refermée, et la devise qui s'achève,
  * juste avant le formulaire.
  */
 export function Epilogue({ d }: { d: Dict }) {
   return (
     <section className="hero epilogue" id="epilogue" data-tone="dark" aria-labelledby="ep-t">
       <div className="pin">
-        <img className="door" src={PORTE} alt="" width={1280} height={726} loading="lazy" decoding="async" />
+        <picture>
+          <source media={EN_HAUTEUR} srcSet={POSTER_PORTRAIT} width={1080} height={1920} />
+          <img className="door" src={POSTER} alt="" width={1920} height={1080} loading="lazy" decoding="async" />
+        </picture>
         <div className="copy">
           <p className="k rv">{d.epK}</p>
           <Title as="h2" id="ep-t" className="devise" lang="en" html={SLOGAN[1]} />

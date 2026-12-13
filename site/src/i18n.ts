@@ -116,6 +116,8 @@ type Extra = {
   stepNames: [string, string, string];
   /** Au-dessus des lignes WhatsApp, téléphone et e-mail, à côté du formulaire. */
   direct: string;
+  /** Les engagements de la maison, sous le texte de la demande. */
+  aEng: [string, string, string];
   /** Devant « I / III » dans la progression du formulaire. */
   etape: string;
   next: string;
@@ -176,7 +178,7 @@ const extra: Record<Lang, Extra> = {
       "Conciergerie privée de luxe à Paris : chauffeur privé, location de voitures d'exception, van VIP aéroport, séjours, tables et événements. Réponse sous 24 h.",
     skip: 'Aller au contenu',
     langLabel: 'Langue',
-    heroAlt: 'Une avenue haussmannienne de Paris, la nuit, après la pluie : réverbères dorés, fenêtres éclairées, chaussée mouillée',
+    heroAlt: 'La porte cochère bordeaux d’un hôtel particulier haussmannien, à Paris, à l’heure bleue, entre deux lanternes allumées',
     lEmail: 'E-mail',
     lTel: 'Téléphone',
     contactHint: 'Un e-mail ou un téléphone suffit.',
@@ -198,6 +200,7 @@ const extra: Record<Lang, Extra> = {
     waHi: 'Bonjour Amane, je vous écris depuis amane.paris.',
     stepNames: ['L’occasion', 'Le moment', 'Vous joindre'],
     direct: 'Ou directement',
+    aEng: ['Une réponse sous 24 heures, souvent dans l’heure', 'Un interlocuteur unique, du premier message au retour', 'Une discrétion absolue sur chaque demande'],
     etape: 'Étape',
     next: 'Continuer',
     back: 'Retour',
@@ -288,7 +291,7 @@ const extra: Record<Lang, Extra> = {
       'Private concierge in Paris: exceptional cars, chauffeurs, stays, real estate, tables and events. A single point of contact, by appointment.',
     skip: 'Skip to content',
     langLabel: 'Language',
-    heroAlt: 'A Haussmann avenue in Paris at night, after the rain: golden street lamps, lit windows, a wet road',
+    heroAlt: 'The burgundy carriage door of a Haussmann mansion in Paris at blue hour, between two lit lanterns',
     lEmail: 'Email',
     lTel: 'Phone',
     contactHint: 'An email or a phone number is enough.',
@@ -310,6 +313,7 @@ const extra: Record<Lang, Extra> = {
     waHi: "Hello Amane, I'm writing from amane.paris.",
     stepNames: ['The occasion', 'The moment', 'Reaching you'],
     direct: 'Or directly',
+    aEng: ['A reply within 24 hours, often within the hour', 'One point of contact, from the first message to your return', 'Complete discretion on every request'],
     etape: 'Step',
     next: 'Continue',
     back: 'Back',
@@ -400,7 +404,7 @@ const extra: Record<Lang, Extra> = {
       'Concierge privado en París: coches excepcionales, chóferes, estancias, inmobiliaria, mesas y eventos. Un único interlocutor, con cita previa.',
     skip: 'Ir al contenido',
     langLabel: 'Idioma',
-    heroAlt: 'Una avenida haussmanniana de París de noche, tras la lluvia: farolas doradas, ventanas iluminadas, calzada mojada',
+    heroAlt: 'La puerta cochera burdeos de un palacete haussmanniano en París, a la hora azul, entre dos faroles encendidos',
     lEmail: 'Correo electrónico',
     lTel: 'Teléfono',
     contactHint: 'Basta un correo o un teléfono.',
@@ -422,6 +426,7 @@ const extra: Record<Lang, Extra> = {
     waHi: 'Hola Amane, les escribo desde amane.paris.',
     stepNames: ['La ocasión', 'El momento', 'Su contacto'],
     direct: 'O directamente',
+    aEng: ['Una respuesta en 24 horas, a menudo en menos de una hora', 'Un único interlocutor, del primer mensaje a su regreso', 'Discreción absoluta en cada solicitud'],
     etape: 'Paso',
     next: 'Continuar',
     back: 'Atrás',
@@ -512,7 +517,7 @@ const extra: Record<Lang, Extra> = {
       'Amane، كونسيرج خاص في باريس: سيارات استثنائية، سائقون، إقامات، عقارات، مطاعم وفعاليات. جهة تواصل واحدة، بمواعيد مسبقة.',
     skip: 'انتقل إلى المحتوى',
     langLabel: 'اللغة',
-    heroAlt: 'جادة هوسمانية في باريس ليلاً بعد المطر: أعمدة إنارة ذهبية ونوافذ مضاءة وطريق مبتل',
+    heroAlt: 'بوابة عربات بلون العنابي لقصر هوسماني في باريس عند الساعة الزرقاء، بين فانوسين مضاءين',
     lEmail: 'البريد الإلكتروني',
     lTel: 'الهاتف',
     contactHint: 'يكفي بريد إلكتروني أو رقم هاتف.',
@@ -534,6 +539,7 @@ const extra: Record<Lang, Extra> = {
     waHi: 'مرحبًا Amane، أكتب إليكم من amane.paris.',
     stepNames: ['المناسبة', 'الموعد', 'للتواصل معك'],
     direct: 'أو مباشرةً',
+    aEng: ['رد خلال 24 ساعة، وغالبًا خلال ساعة', 'محاور واحد، من الرسالة الأولى حتى عودتكم', 'تكتّم تام في كل طلب'],
     etape: 'الخطوة',
     next: 'متابعة',
     back: 'رجوع',

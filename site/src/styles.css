@@ -520,26 +520,22 @@ html[dir='rtl'] .menub {
 }
 .fab .fab__wa {
   position: relative;
-  width: 48px;
+  width: 52px;
+  min-height: 52px;
   padding: 0;
-}
-.fab__wa svg {
-  width: 22px;
-  height: 22px;
-}
-/* Un point d'or : la bulle suffit à reconnaître WhatsApp, la charte reste bordeaux et or. */
-.fab__wa i {
-  position: absolute;
-  top: 10px;
-  inset-inline-end: 10px;
-  width: 8px;
-  height: 8px;
+  border: 0;
   border-radius: 50%;
-  background: var(--or);
-  box-shadow: 0 0 0 2px var(--bx);
+  background: none;
+  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.55);
 }
-.fab.onbx .fab__wa i {
-  box-shadow: 0 0 0 2px var(--pierre);
+.fab .fab__wa:hover {
+  background: none;
+}
+/* Le logo officiel de WhatsApp, à sa taille : la pastille verte suffit à le reconnaître. */
+.fab__wa .walogo {
+  display: block;
+  width: 52px;
+  height: 52px;
 }
 
 /* ───── Ouverture : la porte cochère ───── */
@@ -589,13 +585,10 @@ html[dir='rtl'] .menub {
   inset: 0;
   pointer-events: none;
   opacity: calc(1 - var(--avance, 0) * 0.3);
-  background: linear-gradient(
-    0deg,
-    rgba(var(--lie-rgb), 0.94) 0%,
-    rgba(var(--lie-rgb), 0.72) 26%,
-    rgba(var(--lie-rgb), 0.18) 56%,
-    rgba(var(--noir-rgb), 0.42) 100%
-  );
+  /* Un voile neutre, sans teinte : l'image garde ses vraies couleurs, le texte reste lisible. */
+  background:
+    linear-gradient(0deg, rgba(var(--noir-rgb), 0.86) 0%, rgba(var(--noir-rgb), 0.58) 26%, rgba(var(--noir-rgb), 0) 56%),
+    linear-gradient(180deg, rgba(var(--noir-rgb), 0.5) 0%, rgba(var(--noir-rgb), 0) 20%);
 }
 .hero .copy {
   position: relative;
@@ -707,6 +700,55 @@ html[dir='rtl'] .hero .defiler {
   }
   100% {
     transform: translateY(100%);
+  }
+}
+
+/* Ordinateur : le texte du prologue en bas à gauche, comme une campagne ; la porte, au centre, reste dégagée
+   pendant qu'elle s'ouvre. Un voile plus dense à gauche porte le texte. */
+@media (min-width: 1021px) {
+  #haut .pin {
+    align-items: flex-start;
+    text-align: start;
+    padding-inline: var(--cl) var(--cr);
+  }
+  #haut .copy {
+    justify-items: start;
+    max-width: min(46rem, 52vw);
+  }
+  #haut .devise {
+    font-size: clamp(56px, 6.2vw, max(104px, 5.4vw));
+  }
+  #haut .k::before {
+    display: inline-block;
+    width: 44px;
+    height: 1px;
+    margin: 0 16px 0 0;
+    vertical-align: middle;
+  }
+  html[dir='rtl'] #haut .k::before {
+    margin: 0 0 0 16px;
+  }
+  #haut .pin::after {
+    background:
+      radial-gradient(120% 90% at 0% 100%, rgba(var(--noir-rgb), 0.82) 0%, rgba(var(--noir-rgb), 0.45) 38%, rgba(var(--noir-rgb), 0) 66%),
+      linear-gradient(0deg, rgba(var(--noir-rgb), 0.5) 0%, rgba(var(--noir-rgb), 0) 30%),
+      linear-gradient(180deg, rgba(var(--noir-rgb), 0.5) 0%, rgba(var(--noir-rgb), 0) 20%);
+  }
+  html[dir='rtl'] #haut .pin::after {
+    background:
+      radial-gradient(120% 90% at 100% 100%, rgba(var(--noir-rgb), 0.82) 0%, rgba(var(--noir-rgb), 0.45) 38%, rgba(var(--noir-rgb), 0) 66%),
+      linear-gradient(0deg, rgba(var(--noir-rgb), 0.5) 0%, rgba(var(--noir-rgb), 0) 30%),
+      linear-gradient(180deg, rgba(var(--noir-rgb), 0.5) 0%, rgba(var(--noir-rgb), 0) 20%);
+  }
+  /* L'invitation à descendre passe dans l'angle opposé */
+  #haut .defiler {
+    left: auto;
+    right: var(--cr);
+    transform: none;
+  }
+  html[dir='rtl'] #haut .defiler {
+    right: auto;
+    left: var(--cl);
   }
 }
 
@@ -4294,12 +4336,38 @@ html[dir='rtl'] .btn {
    à droite une carte de papier. En tête de la carte, la demande se compose à mesure des réponses ;
    à l'envoi, le cachet de cire tombe dessus. L'entrée est menée par src/story.ts. */
 .sec.demande {
+  position: relative;
+  isolation: isolate;
   overflow: clip;
   color: var(--pierre);
   background:
     radial-gradient(90% 70% at 0% 0%, rgba(var(--bx-rgb), 0.95), rgba(var(--bx-rgb), 0) 62%),
     radial-gradient(60% 50% at 100% 100%, rgba(var(--or-rgb), 0.1), rgba(var(--or-rgb), 0) 70%),
     var(--lie);
+}
+/* Derrière, la porte s'est ouverte : la cour éclairée, à peine devinée sous le bordeaux. */
+.sec.demande::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(var(--noir-rgb), 0.9) 0%, rgba(var(--noir-rgb), 0.62) 45%, rgba(var(--noir-rgb), 0.8) 100%),
+    linear-gradient(180deg, var(--lie) 0%, rgba(var(--noir-rgb), 0) 22%, rgba(var(--noir-rgb), 0) 70%, var(--lie) 100%),
+    url(/img/demande-cour.jpg) center 40% / cover no-repeat;
+  opacity: 0.9;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .sec.demande::before {
+    bottom: auto;
+    height: 420px;
+    background:
+      linear-gradient(180deg, rgba(var(--noir-rgb), 0.55) 0%, rgba(var(--noir-rgb), 0.78) 100%),
+      url(/img/m-demande-cour.jpg) center 30% / cover no-repeat;
+    -webkit-mask: linear-gradient(180deg, transparent 0, #000 18%, #000 45%, transparent 100%);
+    mask: linear-gradient(180deg, transparent 0, #000 18%, #000 45%, transparent 100%);
+  }
 }
 .demande__grille {
   display: grid;
@@ -4325,19 +4393,82 @@ html[dir='rtl'] .btn {
   color: rgba(var(--pierre-rgb), 0.84);
 }
 
-/* Les lignes directes : une ligne par moyen, un filet d'or entre elles, une flèche qui avance au survol. */
-.lignes {
-  margin-top: clamp(36px, 4.4vw, 64px);
+/* Nos engagements : trois lignes courtes, un losange d'or devant chacune. */
+.engagements {
+  display: grid;
+  gap: 14px;
+  margin-top: clamp(28px, 3.2vw, 44px);
+  padding-top: clamp(24px, 2.8vw, 34px);
+  border-top: 1px solid rgba(var(--or-rgb), 0.3);
+  max-width: 40ch;
 }
-.lignes > .k {
+.engagements li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(var(--pierre-rgb), 0.86);
+}
+.engagements li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-inline-start: 2px;
+  background: var(--or);
+  transform: translateY(-2px) rotate(45deg);
+}
+
+/* Ou directement : WhatsApp, le logo seul (aucun numéro affiché), et l'e-mail s'il y en a un. */
+.direct {
+  margin-top: clamp(30px, 3.6vw, 52px);
+}
+.direct > .k {
   color: rgba(var(--pierre-rgb), 0.6);
 }
-.lignes ul {
-  margin-top: 14px;
-  border-top: 1px solid rgba(var(--or-rgb), 0.38);
+.direct__liens {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  margin-top: 16px;
 }
-.lignes li {
-  border-bottom: 1px solid rgba(var(--or-rgb), 0.38);
+.direct__liens .ligne {
+  justify-self: stretch;
+  border-block: 1px solid rgba(var(--or-rgb), 0.38);
+}
+.pastille-wa {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 14px 30px -12px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(var(--or-rgb), 0.35),
+    0 0 0 6px rgba(var(--or-rgb), 0.08);
+  transition:
+    transform 0.45s var(--ease),
+    box-shadow 0.45s var(--ease);
+}
+.pastille-wa .walogo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pastille-wa:hover,
+.pastille-wa:focus-visible {
+  transform: translateY(-3px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 20px 36px -14px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(var(--or-rgb), 0.6),
+    0 0 0 8px rgba(37, 211, 102, 0.14);
+}
+.pastille-wa:focus-visible {
+  outline: 2px solid var(--or);
+  outline-offset: 6px;
 }
 .ligne {
   display: grid;
@@ -4605,8 +4736,8 @@ html[dir='rtl'] .ligne:focus-visible .ligne__fleche {
 .recap {
   display: grid;
   justify-items: center;
-  gap: 6px;
-  padding-top: 26px;
+  gap: 4px;
+  padding-top: 22px;
   text-align: center;
 }
 .recap .k {
@@ -4615,7 +4746,7 @@ html[dir='rtl'] .ligne:focus-visible .ligne__fleche {
 .recap__service {
   font-family: var(--display);
   font-style: italic;
-  font-size: clamp(30px, 2.8vw, 46px);
+  font-size: clamp(26px, 2.2vw, 36px);
   line-height: 1.1;
   color: var(--bx);
   text-wrap: balance;
@@ -4624,8 +4755,8 @@ html[dir='rtl'] .recap__service {
   font-style: normal;
 }
 .recap__details {
-  max-width: 40ch;
-  font-size: 15px;
+  max-width: 44ch;
+  font-size: 14px;
   color: var(--gris);
   text-wrap: balance;
 }
@@ -4635,9 +4766,9 @@ html[dir='rtl'] .recap__service {
 /* Filet, losange, filet */
 .ornement {
   position: relative;
-  width: min(260px, 70%);
+  width: min(180px, 56%);
   height: 9px;
-  margin-top: clamp(12px, 1.6vw, 20px);
+  margin-top: 8px;
   background: linear-gradient(90deg, transparent, var(--or) 22%, var(--or) 42%, transparent 42%, transparent 58%, var(--or) 58%, var(--or) 78%, transparent)
     center / 100% 1px no-repeat;
 }
@@ -4762,57 +4893,26 @@ html[dir='rtl'] .etapes li::after {
 }
 
 /* ───── La demande, version ludique ─────
-   Les services sont distribués comme des cartes, chacune avec son enseigne ; le concierge répond d'un mot ;
+   Les services arrivent un à un ; le concierge répond d'un mot ;
    un jeton d'or avance sur la piste ; les places se remplissent ; le cachet fait jaillir des paillettes. */
 
-/* La donne : les tuiles arrivent une à une, de biais, comme des cartes qu'on distribue */
+/* Les tuiles arrivent une à une, en montant doucement */
 .etape:not([hidden]) .choix--tuiles label {
   animation: donne 0.55s calc(0.05s + var(--i, 0) * 0.045s) cubic-bezier(0.2, 1.1, 0.35, 1) both;
 }
 @keyframes donne {
   from {
     opacity: 0;
-    transform: translateY(18px) rotate(-5deg) scale(0.94);
+    transform: translateY(10px);
   }
 }
 .choix--tuiles span {
   overflow: hidden;
-  padding-inline-end: 34px;
+  padding-inline-end: 14px;
 }
-/* L'enseigne, dans l'angle : discrète, elle s'anime au survol et rougit d'or au choix */
-.enseigne {
-  position: absolute;
-  inset-inline-end: 12px;
-  top: 8px;
-  font-style: normal;
-  font-size: 15px;
-  line-height: 1;
-  color: rgba(var(--or-rgb), 0.75);
-  transition:
-    transform 0.45s cubic-bezier(0.3, 1.6, 0.4, 1),
-    color 0.35s var(--ease);
-}
-.choix--tuiles label:hover .enseigne {
-  transform: rotate(-14deg) scale(1.2);
-}
-.choix--tuiles input:checked + span .enseigne {
-  color: var(--or);
-  animation: enseigne 0.6s cubic-bezier(0.3, 1.6, 0.4, 1) both;
-}
-@keyframes enseigne {
-  0% {
-    transform: scale(0.4) rotate(-90deg);
-  }
-  60% {
-    transform: scale(1.45) rotate(10deg);
-  }
-  100% {
-    transform: scale(1.15) rotate(0);
-  }
-}
-/* La carte choisie se soulève, un reflet d'or la traverse */
+/* La tuile choisie se soulève à peine, un reflet d'or la traverse */
 .choix--tuiles input:checked + span {
-  transform: translateY(-3px) rotate(-0.6deg);
+  transform: translateY(-1px);
 }
 .choix--tuiles input:checked + span::after {
   content: '';
@@ -5066,7 +5166,6 @@ html[dir='rtl'] .jeton {
 
 @media (prefers-reduced-motion: reduce) {
   .etape:not([hidden]) .choix--tuiles label,
-  .choix--tuiles input:checked + span .enseigne,
   .choix--tuiles input:checked + span::after,
   .recap__mot,
   .jeton,
@@ -5121,7 +5220,11 @@ html[dir='rtl'] .jeton {
   .demande__cote .lead {
     margin-bottom: clamp(4px, 2vw, 12px);
   }
-  .lignes {
+  .engagements {
+    order: -1;
+    margin-bottom: clamp(8px, 2vw, 16px);
+  }
+  .direct {
     order: 2;
     margin-top: 0;
   }
@@ -5155,7 +5258,7 @@ html[dir='rtl'] .jeton {
     padding-top: 18px;
   }
   .recap__service {
-    font-size: 30px;
+    font-size: 26px;
   }
   .progression__ou {
     display: block;
@@ -5175,13 +5278,8 @@ html[dir='rtl'] .jeton {
     min-height: 58px;
     padding: 8px 10px;
     padding-inline-start: 34px;
-    padding-inline-end: 24px;
+    padding-inline-end: 10px;
     font-size: 16px;
-  }
-  .enseigne {
-    inset-inline-end: 8px;
-    top: 6px;
-    font-size: 13px;
   }
   .choix--tuiles span::before {
     inset-inline-start: 11px;
