@@ -3,6 +3,7 @@ import { REQUEST_IDS, SERVICES, numerals, type Dict, type Lang } from '../i18n';
 import { CONTACT_EMAIL, WHATSAPP, asset } from '../config';
 import { WA_HELLO, waLink } from '../whatsapp';
 import { MarkA } from '../brand';
+import { WaLogo } from './WaLogo';
 import { Title, reducedMotion } from '../ui';
 
 type Status = 'idle' | 'sending' | 'ok';
@@ -13,8 +14,6 @@ const PAX = ['1', '2', '3', '4', '5', '6', '7', '8+'];
 const LOCALE: Record<Lang, string> = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', ar: 'ar' };
 const digits = (s: string) => (s.match(/\p{Nd}/gu) ?? []).length;
 
-/** Les services sont distribués comme les cartes du jeu Amane : chaque tuile porte une enseigne. */
-const ENSEIGNES = ['♠', '♥', '♦', '♣'];
 /** Un mot de la maison à chaque choix, comme une réponse du concierge. */
 const MOTS: Record<Lang, string[]> = {
   fr: ['Excellent choix.', 'Avec plaisir.', 'C’est noté.', 'Belle idée.'],
@@ -40,12 +39,6 @@ const raccourcis = () => {
   const j = new Date().getDay();
   return [jour(0), jour(1), jour(j === 6 || j === 0 ? 0 : 6 - j)];
 };
-/** 33663289918 → « +33 6 63 28 99 18 » (numéro français) ; les autres restent groupés par deux. */
-const phone = (n: string) =>
-  n.startsWith('33') && n.length === 11
-    ? `+33 ${n[2]} ${n.slice(3).replace(/(\d{2})(?=\d)/g, '$1 ')}`
-    : `+${n.replace(/(\d{2})(?=\d)/g, '$1 ')}`;
-
 /**
  * La demande, en trois temps courts : l'occasion, le moment, le contact.
  * La carte est un carton d'invitation : un médaillon au monogramme posé sur son bord, et en tête la demande qui se compose
@@ -86,7 +79,9 @@ export function RequestForm({
   useEffect(() => {
     if (!moved.current) return;
     // L'étape visible seulement (les autres sont masquées) : sinon le focus tombe sur la page.
-    panel.current?.querySelector<HTMLElement>('fieldset:not([hidden]) [data-focus], .done [data-focus]')?.focus({ preventScroll: true });
+    panel.current
+      ?.querySelector<HTMLElement>('fieldset:not([hidden]) [data-focus], .done [data-focus]')
+      ?.focus({ preventScroll: true });
   }, [step, status]);
 
   const go = (n: number) => {
@@ -227,39 +222,39 @@ export function RequestForm({
           <p className="k eb rv">{d.ak}</p>
           <Title id="at" html={d.at} />
           <p className="lead rv">{d.ap}</p>
+          <ul className="engagements rv">
+            {d.aEng.map((e) => (
+              <li key={e}>{e}</li>
+            ))}
+          </ul>
 
           {(WHATSAPP || CONTACT_EMAIL) && (
-            <div className="lignes">
+            <div className="direct">
               <p className="k">{d.direct}</p>
-              <ul>
+              <div className="direct__liens">
+                {/* WhatsApp, sans numéro affiché : le logo seul, comme sur l'écran d'accueil d'un téléphone. */}
                 {WHATSAPP && (
-                  <li>
-                    <a className="ligne ligne--wa" href={waLink(WA_HELLO[lang](options[service] ?? d.other))} target="_blank" rel="noopener">
-                      <span className="ligne__nom">WhatsApp</span>
-                      <span className="ligne__val" dir="ltr">{phone(WHATSAPP)}</span>
-                      <i className="ligne__fleche" aria-hidden="true" />
-                    </a>
-                  </li>
-                )}
-                {WHATSAPP && (
-                  <li>
-                    <a className="ligne" href={`tel:+${WHATSAPP}`}>
-                      <span className="ligne__nom">{d.lTel}</span>
-                      <span className="ligne__val" dir="ltr">{phone(WHATSAPP)}</span>
-                      <i className="ligne__fleche" aria-hidden="true" />
-                    </a>
-                  </li>
+                  <a
+                    className="pastille-wa"
+                    href={waLink(WA_HELLO[lang](options[service] ?? d.other))}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={d.wa}
+                    title={d.wa}
+                  >
+                    <WaLogo />
+                  </a>
                 )}
                 {CONTACT_EMAIL && (
-                  <li>
-                    <a className="ligne" href={`mailto:${CONTACT_EMAIL}`}>
-                      <span className="ligne__nom">{d.lEmail}</span>
-                      <span className="ligne__val" dir="ltr">{CONTACT_EMAIL}</span>
-                      <i className="ligne__fleche" aria-hidden="true" />
-                    </a>
-                  </li>
+                  <a className="ligne" href={`mailto:${CONTACT_EMAIL}`}>
+                    <span className="ligne__nom">{d.lEmail}</span>
+                    <span className="ligne__val" dir="ltr">
+                      {CONTACT_EMAIL}
+                    </span>
+                    <i className="ligne__fleche" aria-hidden="true" />
+                  </a>
                 )}
-              </ul>
+              </div>
             </div>
           )}
         </div>
@@ -273,7 +268,11 @@ export function RequestForm({
             <i className="medaillon__onde" />
             {/* Des paillettes d'or jaillissent du cachet à l'envoi */}
             {Array.from({ length: 12 }, (_, k) => (
-              <i className="paillette" key={k} style={{ '--a': `${k * 30 + (k % 2) * 12}deg`, '--k': k } as CSSProperties} />
+              <i
+                className="paillette"
+                key={k}
+                style={{ '--a': `${k * 30 + (k % 2) * 12}deg`, '--k': k } as CSSProperties}
+              />
             ))}
           </span>
           <div className="recap" aria-hidden="true">
@@ -288,14 +287,16 @@ export function RequestForm({
               </p>
             )}
             <p className="recap__details">
-              {recap.length
-                ? recap.map((x, i) => (
-                    <span key={x} style={{ '--i': i } as CSSProperties}>
-                      {i > 0 && <b> · </b>}
-                      {x}
-                    </span>
-                  ))
-                : <span key="vide">{d.cardEmpty}</span>}
+              {recap.length ? (
+                recap.map((x, i) => (
+                  <span key={x} style={{ '--i': i } as CSSProperties}>
+                    {i > 0 && <b> · </b>}
+                    {x}
+                  </span>
+                ))
+              ) : (
+                <span key="vide">{d.cardEmpty}</span>
+              )}
             </p>
             <span className="ornement" />
           </div>
@@ -373,12 +374,7 @@ export function RequestForm({
                           setChoix((c) => c + 1);
                         }}
                       />
-                      <span>
-                        {o}
-                        <em className="enseigne" aria-hidden="true">
-                          {ENSEIGNES[i % ENSEIGNES.length]}
-                        </em>
-                      </span>
+                      <span>{o}</span>
                     </label>
                   ))}
                 </div>
