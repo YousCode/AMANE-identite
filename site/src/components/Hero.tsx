@@ -5,10 +5,10 @@ import { asset } from '../config';
 import { Defile } from './Defile';
 
 /**
- * Le film du prologue : la porte cochère d'un hôtel particulier, qui s'ouvre au fil du défilement (public/video/prologue*.mp4, scripts/encoder-defile.sh),
- * avec sa version cadrée en hauteur pour les téléphones tenus à la verticale (m-prologue).
+ * Le film du prologue : la porte cochère d'un hôtel particulier, qui s'ouvre au fil du défilement (public/video/porte*.mp4, scripts/encoder-defile.sh),
+ * avec sa version cadrée en hauteur pour les téléphones tenus à la verticale (m-porte).
  */
-const FILM = 'prologue';
+const FILM = 'porte';
 const POSTER = asset(`img/${FILM}-poster.jpg`);
 const POSTER_PORTRAIT = asset(`img/m-${FILM}-poster.jpg`);
 /** Même règle que Defile.tsx pour choisir la version en hauteur (moins de 761 px de large, écran plus haut que large). */
