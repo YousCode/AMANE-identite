@@ -303,7 +303,7 @@ export function startStory(): () => void {
       // ─── La demande : la carte se lève vers vous, puis se compose ; les lignes directes arrivent de côté ───
       const demande = document.getElementById('demande');
       if (demande) {
-        const carte = own(demande.querySelector('.card'))[0];
+        const carte = own(demande.querySelector<HTMLElement>('.card'))[0];
         const lignes = own($('.lignes li', demande));
         const vers = document.documentElement.dir === 'rtl' ? 1 : -1;
         // Une fois arrivé, chaque élément rend la main au CSS (survol, sélection, étapes).
@@ -312,24 +312,42 @@ export function startStory(): () => void {
           defaults: { ease: 'power3.out' },
           scrollTrigger: { trigger: demande, start: 'top 72%', once: true },
         });
-        if (carte) {
-          tl.from(
-            carte,
-            grand
-              ? { opacity: 0, y: 120, rotateX: 16, transformPerspective: 1400, transformOrigin: '50% 100%', duration: 1.3, ...net }
-              : { opacity: 0, y: 60, duration: 1, ...net },
+        // Le parchemin se déroule au rythme du défilement : le rouleau du bas reste vers le bas de l'écran
+        // et la feuille en sort. Une fois déroulé, il le reste, et le cachet de cire Amane s'y pose.
+        const parchemin = carte?.closest<HTMLElement>('.parchemin');
+        if (carte && parchemin) {
+          let fini = false;
+          const deroule = gsap.fromTo(
+            parchemin,
+            { '--deroule': 0 },
+            {
+              '--deroule': 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: carte,
+                start: 'top 84%',
+                end: 'bottom 84%',
+                scrub: 0.6,
+                onLeave: () => finir(),
+              },
+            },
           );
-          // Le médaillon se pose sur le bord, puis la carte se compose ligne à ligne.
-          tl.from(
-            carte.querySelector('.medaillon'),
-            { opacity: 0, scale: 0.4, rotate: -40, duration: 0.9, ease: 'back.out(1.6)', clearProps: 'opacity,scale,rotate' },
-            '-=0.7',
-          );
-          tl.from(
-            $('.recap > *, .progression, .etape:not([hidden]) legend, .choix--tuiles label, .etape:not([hidden]) > .f, .send', carte),
-            { opacity: 0, y: 18, duration: 0.7, stagger: 0.035, ...net },
-            '-=0.6',
-          );
+          const finir = () => {
+            if (fini) return;
+            fini = true;
+            deroule.scrollTrigger?.kill();
+            deroule.kill();
+            gsap.to(parchemin, {
+              '--deroule': 1,
+              duration: 0.7,
+              ease: 'power2.out',
+              onComplete: () => {
+                carte.dataset.cachet = '';
+              },
+            });
+          };
+          // Au clavier ou par un lien direct vers un champ : le parchemin s'ouvre d'un coup.
+          carte.addEventListener('focusin', finir, { once: true });
         }
         tl.from(lignes, { opacity: 0, x: 44 * vers, duration: 0.9, stagger: 0.12, ...net }, 0.25);
       }
