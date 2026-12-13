@@ -5568,3 +5568,303 @@ html[dir='rtl'] .jeton {
     0 24px 40px -26px rgba(var(--lie-rgb), 0.7);
   animation: ecrire 0.8s var(--ease) both;
 }
+
+/* ───── Le parchemin tient dans l'écran ─────
+   --vue : la hauteur disponible sous la barre de navigation. La feuille n'en dépasse jamais :
+   en-tête en ligne (médaillon, puis la demande), services en pastilles, champs resserrés.
+   Sur un très petit écran, seule la feuille défile, à l'intérieur du parchemin. */
+.demande {
+  --vue: calc(100svh - var(--navh) - 28px);
+}
+.scene-parchemin {
+  min-width: 0;
+}
+/* Pendant le déroulement (src/story.ts), la scène s'allonge et le parchemin reste fixé à l'écran. */
+.scene-parchemin[data-deroulable] {
+  height: calc(var(--vue) + 55svh);
+}
+.scene-parchemin[data-deroulable] .parchemin {
+  position: sticky;
+  top: calc(var(--navh) + 14px);
+}
+.parchemin {
+  max-height: var(--vue);
+}
+.parchemin .card {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 18px;
+  row-gap: clamp(12px, 2.2svh, 22px);
+  padding: clamp(20px, 3.4svh, 36px) clamp(18px, 3vw, 40px) clamp(16px, 3svh, 30px);
+  max-height: calc(var(--vue) - var(--rh));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--or-rgb), 0.5) transparent;
+}
+.parchemin .card > form,
+.parchemin .card > .done {
+  grid-column: 1 / -1;
+}
+.parchemin .card > .medaillon {
+  justify-self: start;
+  align-self: center;
+  width: 64px;
+  height: 64px;
+}
+.parchemin .medaillon > svg:first-child {
+  height: 28px;
+}
+.parchemin .cire {
+  inset: -14px;
+}
+.parchemin .recap {
+  justify-items: start;
+  align-self: center;
+  gap: 2px;
+  text-align: start;
+}
+.parchemin .recap__service {
+  font-size: clamp(22px, 1.9vw, 30px);
+}
+.parchemin .recap__details {
+  max-width: none;
+  font-size: 13px;
+}
+.parchemin .recap__mot {
+  font-size: 13px;
+}
+.parchemin .ornement {
+  display: none;
+}
+.parchemin form {
+  gap: clamp(12px, 2.2svh, 22px);
+}
+.parchemin .etape {
+  gap: clamp(10px, 1.9svh, 18px);
+}
+.parchemin .etapes li {
+  padding-top: 10px;
+}
+/* Les services : des pastilles qui s'enchaînent sur la ligne */
+.parchemin .choix--tuiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.parchemin .choix--tuiles span {
+  min-height: 36px;
+  padding: 5px 13px;
+  padding-inline-start: 30px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.parchemin .choix--tuiles span::before {
+  inset-inline-start: 11px;
+  width: 11px;
+  height: 11px;
+  margin-top: -5.5px;
+}
+.parchemin .f input {
+  min-height: 40px;
+  padding: 6px 0;
+}
+.parchemin .f textarea {
+  min-height: 0;
+  height: clamp(48px, 9svh, 84px);
+  padding: 6px 0;
+  resize: none;
+}
+.parchemin .fr2 {
+  gap: 16px;
+}
+.parchemin .quand {
+  margin: 2px 0 4px;
+}
+.parchemin .places {
+  margin-top: 8px;
+}
+.parchemin .progression {
+  gap: 6px;
+}
+.demande .parchemin .send {
+  padding-top: clamp(10px, 1.8svh, 20px);
+}
+.parchemin .done {
+  gap: 10px;
+  padding: 0;
+}
+/* Écran d'ordinateur peu haut (portable 13 pouces) : on resserre encore. */
+@media (min-width: 761px) and (max-height: 760px) {
+  .parchemin .card > .medaillon {
+    width: 54px;
+    height: 54px;
+  }
+  .parchemin .medaillon > svg:first-child {
+    height: 24px;
+  }
+  .parchemin .recap__service {
+    font-size: 24px;
+  }
+  .parchemin .choix--tuiles span {
+    min-height: 32px;
+    padding-block: 3px;
+    font-size: 14px;
+  }
+  .parchemin .f textarea {
+    height: 40px;
+  }
+  .parchemin .f input {
+    min-height: 36px;
+  }
+  .parchemin .etapes li {
+    padding-top: 8px;
+  }
+  .parchemin .choix.serre span,
+  .parchemin .quand button {
+    min-height: 34px;
+  }
+  .parchemin .places {
+    margin-top: 4px;
+  }
+}
+.parchemin .done__cachet {
+  width: min(140px, 40%);
+}
+.parchemin .done h3 {
+  font-size: clamp(24px, 2.4vw, 32px);
+}
+@media (max-width: 760px) {
+  .demande {
+    --vue: calc(100svh - var(--navh) - 20px);
+  }
+  .scene-parchemin[data-deroulable] .parchemin {
+    top: calc(var(--navh) + 10px);
+  }
+  .parchemin .card {
+    column-gap: 14px;
+    padding: 18px 14px 16px;
+  }
+  .parchemin .card > .medaillon {
+    width: 52px;
+    height: 52px;
+  }
+  .parchemin .medaillon > svg:first-child {
+    height: 24px;
+  }
+  .parchemin .recap__service {
+    font-size: 22px;
+  }
+  .parchemin .recap .k {
+    font-size: 10px;
+  }
+  .parchemin .choix--tuiles {
+    gap: 5px;
+  }
+  /* Au téléphone : deux colonnes de tuiles basses ; la tuile choisie se remplit de bordeaux,
+     le petit rond n'est plus utile. */
+  .parchemin .choix--tuiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .parchemin .choix--tuiles span {
+    min-height: 34px;
+    padding: 4px 9px;
+    font-size: 13px;
+    line-height: 1.15;
+    white-space: normal;
+  }
+  .parchemin .cire {
+    inset: -10px;
+  }
+  .parchemin .card {
+    column-gap: 18px;
+    row-gap: 10px;
+  }
+  .parchemin form {
+    gap: clamp(10px, 1.6svh, 16px);
+  }
+  .parchemin .etape {
+    gap: 10px;
+  }
+  /* Le moment : les raccourcis sur une ligne, les huit nombres de passagers aussi */
+  .parchemin .quand {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .parchemin .quand button {
+    min-height: 34px;
+    padding: 0 11px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .parchemin .choix.serre {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .parchemin .choix.serre label {
+    display: flex;
+  }
+  .parchemin .choix.serre span {
+    flex: 1;
+    min-width: 0;
+    min-height: 38px;
+    padding: 0;
+    font-size: 16px;
+  }
+  .parchemin .places {
+    min-height: 24px;
+    margin-top: 6px;
+  }
+  .parchemin .priv {
+    font-size: 12.5px;
+  }
+  /* Le retour et le bouton sur une même ligne */
+  .demande .parchemin .send {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+  }
+  .demande .parchemin .send .err {
+    flex-basis: 100%;
+  }
+  .demande .parchemin .send .btn {
+    order: 2;
+    flex: 1;
+    width: auto;
+  }
+  .demande .parchemin .send .link {
+    order: 1;
+  }
+  .demande .parchemin .send .wa-alt {
+    flex-basis: 100%;
+  }
+  .parchemin .choix--tuiles span::before {
+    display: none;
+  }
+  /* « Étape I / III · L'occasion » dit déjà où l'on est : la légende reste pour les lecteurs d'écran. */
+  .parchemin .etape legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .parchemin .recap__details {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .parchemin .recap {
+    min-width: 0;
+  }
+  .parchemin .f textarea {
+    height: 42px;
+  }
+  .parchemin .fr2 {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}

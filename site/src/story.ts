@@ -312,11 +312,14 @@ export function startStory(): () => void {
           defaults: { ease: 'power3.out' },
           scrollTrigger: { trigger: demande, start: 'top 72%', once: true },
         });
-        // Le parchemin se déroule au rythme du défilement : le rouleau du bas reste vers le bas de l'écran
-        // et la feuille en sort. Une fois déroulé, il le reste, et le cachet de cire Amane s'y pose.
+        // Le parchemin monte fermé, se fixe à l'écran et s'y déroule au rythme du défilement.
+        // Une fois déroulé, il le reste, et le cachet de cire Amane s'y pose.
         const parchemin = carte?.closest<HTMLElement>('.parchemin');
-        if (carte && parchemin) {
+        const scene = carte?.closest<HTMLElement>('.scene-parchemin');
+        if (carte && parchemin && scene) {
           let fini = false;
+          // La scène s'allonge : le parchemin, fixé à l'écran, a le temps de se dérouler (styles.css, « Le parchemin »).
+          scene.dataset.deroulable = '';
           const deroule = gsap.fromTo(
             parchemin,
             { '--deroule': 0 },
@@ -324,9 +327,9 @@ export function startStory(): () => void {
               '--deroule': 1,
               ease: 'none',
               scrollTrigger: {
-                trigger: carte,
-                start: 'top 84%',
-                end: 'bottom 84%',
+                trigger: scene,
+                start: 'top 70%',
+                end: 'bottom bottom',
                 scrub: 0.6,
                 onLeave: () => finir(),
               },
