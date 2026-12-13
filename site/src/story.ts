@@ -351,6 +351,12 @@ export function startStory(): () => void {
           };
           // Au clavier ou par un lien direct vers un champ : le parchemin s'ouvre d'un coup.
           carte.addEventListener('focusin', finir, { once: true });
+          // Arrivée par un lien « Faire une demande » (menu, bouton, page de service) : le parchemin s'ouvre en entier.
+          const parLien = (e: MouseEvent) => {
+            if ((e.target as Element | null)?.closest?.('a[href$="#demande"]')) finir();
+          };
+          document.addEventListener('click', parLien);
+          if (location.hash === '#demande') finir();
         }
         tl.from(lignes, { opacity: 0, x: 44 * vers, duration: 0.9, stagger: 0.12, ...net }, 0.25);
       }
