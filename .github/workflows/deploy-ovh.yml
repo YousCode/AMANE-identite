@@ -114,8 +114,9 @@ jobs:
           protocol: ${{ vars.OVH_FTP_PROTOCOL || secrets.OVH_FTP_PROTOCOL || 'ftps' }}
           local-dir: site/dist-ovh/
           server-dir: www/
-          # Lancé à la main avec « repartir de zéro » : www/ est vidé avant l'envoi (le site est absent une minute).
-          dangerous-clean-slate: ${{ github.event_name == 'workflow_dispatch' && inputs.repartir_de_zero }}
+          # « Repartir de zéro » : www/ est vidé avant l'envoi (le site est absent une minute). Deux façons :
+          # lancement à la main avec la case cochée, ou un push sur main dont le message contient [repartir-de-zero].
+          dangerous-clean-slate: ${{ (github.event_name == 'workflow_dispatch' && inputs.repartir_de_zero) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[repartir-de-zero]')) }}
 
       # La configuration du formulaire : écrite par PHP lui-même (var_export), donc sans risque
       # qu'un caractère d'une valeur casse le fichier. Elle n'est jamais dans www/.
