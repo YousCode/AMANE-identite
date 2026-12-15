@@ -283,6 +283,7 @@ const extra: Record<Lang, Extra> = {
       dev: 'Développement',
       seo: 'Référencement',
       social: 'Réseaux sociaux',
+      crm: 'CRM sur mesure',
     },
   },
   en: {
@@ -396,6 +397,7 @@ const extra: Record<Lang, Extra> = {
       dev: 'Development',
       seo: 'SEO',
       social: 'Social media',
+      crm: 'Bespoke CRM',
     },
   },
   es: {
@@ -509,6 +511,7 @@ const extra: Record<Lang, Extra> = {
       dev: 'Desarrollo',
       seo: 'SEO',
       social: 'Redes sociales',
+      crm: 'CRM a medida',
     },
   },
   ar: {
@@ -609,6 +612,7 @@ const extra: Record<Lang, Extra> = {
       dev: 'التطوير',
       seo: 'تحسين الظهور في محركات البحث',
       social: 'وسائل التواصل',
+      crm: 'نظام CRM مخصّص',
     },
   },
 };

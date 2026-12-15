@@ -194,7 +194,8 @@ export function Realisations({ d, lang }: { d: Dict; lang: Lang }) {
  * Un site dans la vitrine : une fenêtre de navigateur en relief, avec deux fenêtres fantômes derrière elle.
  * En défilant, la fenêtre se redresse et la page du site défile à l'intérieur (si la capture est plus haute
  * que la fenêtre). Le mouvement suit le défilement du navigateur sans jamais le retenir (styles.css,
- * « Vitrine des sites »). À la souris, la fenêtre suit légèrement le pointeur.
+ * « Vitrine des sites »). À la souris, la fenêtre suit légèrement le pointeur. Quand elle arrive à l'écran,
+ * le cachet de cire Amane, celui du parchemin de la demande, tombe sur son coin.
  */
 function Vitrine({
   r,
@@ -244,6 +245,11 @@ function Vitrine({
                 <img src={asset(r.img)} alt="" loading="lazy" decoding="async" />
               </span>
             </button>
+            {/* Le cachet de cire Amane tombe sur la fenêtre quand elle arrive : la maison signe son travail
+                (styles.css, « Vitrine : le cachet »). */}
+            <span className="vitrine__sceau" aria-hidden="true">
+              <i />
+            </span>
           </div>
         </div>
       </div>
