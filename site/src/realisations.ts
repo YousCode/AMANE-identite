@@ -15,7 +15,7 @@ import type { Lang } from './i18n';
  *  client   pour qui elle a été faite. Ne citer un client ou un partenaire qu'avec son accord.
  *           Seulement des travaux pour des clients : les créations de la maison pour elle-même n'y figurent pas.
  *  roles    ce que la maison a fait, affiché en petites bulles. Clés traduites dans `wRoles`
- *           (da, film, montage, photo, identite, illustration, design, dev, seo, social) ;
+ *           (da, film, montage, photo, identite, illustration, design, dev, seo, social, crm) ;
  *           tout autre texte est affiché tel quel.
  *  avec     avec qui le projet a été mené (partenaires, studios, agences), affiché en bulles « Avec … »
  *  note     une phrase sur le projet, par langue ; le français sert de repli.
@@ -63,13 +63,12 @@ export const REALISATIONS: Realisation[] = [
     title: 'nopaperplease.com',
     client: 'NoPaperPlease',
     year: '2026',
-    roles: ['design', 'dev'],
-    avec: ['Beva Studio'],
+    roles: ['design', 'dev', 'crm'],
     note: {
-      fr: 'La plateforme qui dépose les œuvres à la Sacem : bulletins, contrats, signatures électroniques et dépôt, automatisés.',
-      en: 'The platform that registers musical works with Sacem: forms, contracts, e-signatures and filing, all automated.',
-      es: 'La plataforma que registra las obras en la Sacem: boletines, contratos, firmas electrónicas y depósito, automatizados.',
-      ar: 'المنصّة التي تودِع الأعمال الموسيقية لدى «ساسيم»: الاستمارات والعقود والتوقيع الإلكتروني والإيداع، بشكل آلي.',
+      fr: 'La nouvelle plateforme qui dépose les œuvres à la Sacem : l’artiste crée, crédite, répartit et signe, NoPaperPlease dépose. Et derrière, le CRM où l’équipe suit chaque dossier.',
+      en: 'The new platform that registers works with Sacem: the artist creates, credits, splits and signs, NoPaperPlease files. Behind it, the CRM where the team follows every case.',
+      es: 'La nueva plataforma que registra las obras en la Sacem: el artista crea, acredita, reparte y firma, NoPaperPlease deposita. Y detrás, el CRM donde el equipo sigue cada expediente.',
+      ar: 'المنصّة الجديدة التي تودِع الأعمال لدى «ساسيم»: الفنان يُنشئ ويُسنِد ويوزّع الحقوق ويوقّع، و«نو بيبر بليز» تودِع. ومن خلفها نظام CRM يتابع فيه الفريق كل ملف.',
     },
     img: 'realisations/nopaperplease.jpg',
     href: 'https://nopaperplease.com/',
