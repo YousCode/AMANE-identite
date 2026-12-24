@@ -70,17 +70,20 @@ const POSTS = {
   ],
 };
 
-if (require.main === module) (async () => {
+const render = async (posts, out) => {
   const br = await chromium.launch({ executablePath: process.env.CHROME || undefined });
   const p = await br.newPage({ viewport: { width: 1080, height: 1440 } });
-  for (const [dir, slides] of Object.entries(POSTS)) {
-    fs.mkdirSync(path.join(OUT, dir), { recursive: true });
+  for (const [dir, slides] of Object.entries(posts)) {
+    fs.mkdirSync(path.join(out, dir), { recursive: true });
     for (const [i, h] of slides.entries()) {
       await p.setContent(h, { waitUntil: 'load' });
       await p.evaluate(() => document.fonts.ready);
-      await p.screenshot({ path: path.join(OUT, dir, `slide-${i + 1}.jpg`), type: 'jpeg', quality: 95 });
+      await p.screenshot({ path: path.join(out, dir, `slide-${i + 1}.jpg`), type: 'jpeg', quality: 95 });
     }
   }
   await br.close();
-  console.log('ok →', OUT);
-})();
+  console.log('ok →', out);
+};
+
+module.exports = { split, plain, contact, SVG, C, B, R, render };
+if (require.main === module) render(POSTS, OUT);
